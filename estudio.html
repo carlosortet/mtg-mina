@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTG Mina · Estudio del diente de excavadora</title><link rel="stylesheet" href="style.css">
+<style>body{max-width:980px;margin:0 auto;padding:20px}article{overflow-wrap:anywhere}article h1{font-size:24px}article h2{font-size:13px;margin-top:28px}
+article table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}article td,article th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+article th{color:var(--y)}article li{margin:4px 0}article a{color:var(--c)}article p,article li{line-height:1.55}</style></head>
+<body><p><a href="./" style="color:var(--c)">← Volver al simulador</a><select id="idioma" style="float:right" aria-label="Idioma" translate="no"><option value="de">Deutsch</option><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="ru">Русский</option></select></p><article id="a">Cargando…</article>
+<script type="module">
+import {MINAS,fuenteMina} from './lugares.js'
+import {RIVALES} from './competencia.js'
+const md=await (await fetch('estudio.md')).text()
+const inl=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>')
+let h='',L=md.split('\n'),i=0
+while(i<L.length){const l=L[i]
+  if(l.startsWith('|')){const rows=[];while(i<L.length&&L[i].startsWith('|'))rows.push(L[i++]);const cells=r=>r.slice(1,-1).split('|').map(x=>inl(x.trim()))
+    h+='<table><tr>'+cells(rows[0]).map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.slice(2).map(r=>'<tr>'+cells(r).map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</table>';continue}
+  if(/^(- |\d+\. )/.test(l)){const ol=/^\d/.test(l),it=[];while(i<L.length&&/^(- |\d+\. )/.test(L[i]))it.push(L[i++].replace(/^(- |\d+\. )/,''));h+=`<${ol?'ol':'ul'}>${it.map(x=>`<li>${inl(x)}</li>`).join('')}</${ol?'ol':'ul'}>`;continue}
+  if(l.startsWith('# '))h+=`<h1>${inl(l.slice(2))}</h1>`;else if(l.startsWith('## '))h+=`<h2>${inl(l.slice(3))}</h2>`;else if(l.trim())h+=`<p>${inl(l)}</p>`
+  i++}
+document.getElementById('a').innerHTML=h+'<h2>Fuentes de los escenarios y perfiles</h2>'+Object.entries(MINAS).map(([id,m])=>`<p><b>${m.nombre}</b> · ${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">${new URL(fuenteMina(m)).hostname.replace("www.","")} ↗</a> · <a href="./?mina=${id}">Abrir escenario</a></p>`).join('')+Object.values(RIVALES).map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener">${s.nombre} · ficha del fabricante (PDF) ↗</a></p>`).join('')
+import {iniciaIdiomas} from './idiomas.js'
+iniciaIdiomas()
+</script></body></html>

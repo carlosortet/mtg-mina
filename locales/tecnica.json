@@ -1,0 +1,506 @@
+{
+ "TWINMET # para labio laminado de # mm": [
+  "TWINMET # for laminated lip # mm",
+  "TWINMET # für laminierte Schneide # mm",
+  "TWINMET # pour lèvre laminée # mm",
+  "TWINMET # для ламинированной кромки # мм"
+ ],
+ "TM# · # piezas": [
+  "TM# · # pieces",
+  "TM# · # Teile",
+  "TM# · # pièces",
+  "TM# · # деталей"
+ ],
+ "# piezas": [
+  "# pieces",
+  "# Teile",
+  "# pièces",
+  "# деталей"
+ ],
+ "Portadiente soldable": [
+  "Weldable tooth holder",
+  "Schweißbarer Zahnhalter",
+  "Porte-dent soudable",
+  "Сварной держатель зуба"
+ ],
+ "Anclaje sin martillo": [
+  "Hammerless locking",
+  "Schlagfreie Verriegelung",
+  "Verrouillage sans marteau",
+  "Блокировка без молотка"
+ ],
+ "Pasador y retenedor": [
+  "Pin and retainer",
+  "Stift und Halter",
+  "Goupille et retenue",
+  "Штифт и фиксатор"
+ ],
+ "Punta reversible": [
+  "Reversible tip",
+  "Umkehrbarer Meißel",
+  "Pointe réversible",
+  "Обратимый наконечник"
+ ],
+ "Confirmar cierre y retención": [
+  "Confirm closure and retention",
+  "Verschluss und Halterung bestätigen",
+  "Confirmer fermeture et retenue",
+  "Подтвердить закрытие и удержание"
+ ],
+ "Sin adaptador intermedio": [
+  "No intermediate adapter",
+  "Kein Zwischenadapter",
+  "Pas d'adaptateur intermédiaire",
+  "Без промежуточного адаптера"
+ ],
+ "Requiere verificar el espesor del labio": [
+  "Requires lip thickness verification",
+  "Überprüfung der Schneiddicke erforderlich",
+  "Vérification de l'épaisseur de lèvre requise",
+  "Требуется проверка толщины кромки"
+ ],
+ "Portadiente y diente reversible": [
+  "Reversible tooth holder and tip",
+  "Umkehrbarer Zahnhalter und Meißel",
+  "Porte-dent et pointe réversibles",
+  "Обратимый держатель зуба и наконечник"
+ ],
+ "Verifica el labio antes de comprar. La selección por peso es orientativa.": [
+  "Verify lip before purchase. Weight selection is indicative.",
+  "Schneide vor dem Kauf überprüfen. Gewichtsauswahl ist orientierend.",
+  "Vérifiez la lèvre avant achat. La sélection par poids est indicative.",
+  "Проверьте кромку перед покупкой. Выбор по весу ориентировочный."
+ ],
+ "Talla estimada": [
+  "Estimated size",
+  "Geschätzte Größe",
+  "Taille estimée",
+  "Предполагаемый размер"
+ ],
+ "Referencia orientativa": [
+  "Reference guidance",
+  "Referenzleitfaden",
+  "Référence orientative",
+  "Справочное руководство"
+ ],
+ "Consultar catálogo ↗": [
+  "View catalog ↗",
+  "Katalog anzeigen ↗",
+  "Consulter catalogue ↗",
+  "Просмотреть каталог ↗"
+ ],
+ "¿Por qué TM# y TM#/# requieren listas de repuestos diferentes?": [
+  "Why do TM# and TM#/# require different spare parts lists?",
+  "Warum benötigen TM# und TM#/# unterschiedliche Ersatzteilelisten?",
+  "Pourquoi TM# et TM#/# nécessitent-ils des listes de pièces de rechange différentes?",
+  "Почему TM# и TM#/# требуют разных списков запасных частей?"
+ ],
+ "Para labio laminado, TM# utiliza dos piezas y un espesor de # mm. TM#/# combina una nariz de talla # con un intermedio y una punta de talla # para labios de # o # mm. En labios fundidos, la punta maciza MT#U tampoco necesita intermedio. Pide la referencia completa, incluido el anclaje.": [
+  "For laminated lip, TM# uses two pieces and # mm thickness. TM#/# combines size # nose with intermediate and size # tip for # or # mm lips. On cast lips, solid tip MT#U also needs no intermediate. Request complete reference including locking system.",
+  "Für laminierte Schneide verwendet TM# zwei Teile und # mm Dicke. TM#/# kombiniert Größe # Nase mit Zwischenteil und Größe # Meißel für # oder # mm Schneiden. Bei gegossenen Schneiden benötigt auch Vollmeißel MT#U kein Zwischenteil. Vollständige Referenz einschließlich Verriegelung anfordern.",
+  "Pour lèvre laminée, TM# utilise deux pièces et épaisseur # mm. TM#/# combine nez taille # avec intermédiaire et pointe taille # pour lèvres # ou # mm. Sur lèvres coulées, pointe massive MT#U ne nécessite pas non plus d'intermédiaire. Demander référence complète incluant système de verrouillage.",
+  "Для ламинированной кромки TM# использует две детали и толщину # мм. TM#/# объединяет нос размера # с промежуточной деталью и наконечником размера # для кромок # или # мм. На литых кромках сплошной наконечник MT#U также не требует промежуточной детали. Запросите полную ссылку включая систему блокировки."
+ ],
+ "Minería pesada": [
+  "Heavy mining",
+  "Schwerer Bergbau",
+  "Exploitation minière lourde",
+  "Тяжелая добыча"
+ ],
+ "# o # piezas según la talla y el montaje. Dientes reversibles. El labio fundido es un # % más delgado y un # % más ligero y admite un # % más de carga según MTG.": [
+  "# or # pieces per size and setup. Reversible tips. Cast lip is # % thinner and # % lighter and supports # % more load per MTG.",
+  "# oder # Teile je nach Größe und Montage. Umkehrbare Meißel. Gegossene Schneide ist # % dünner und # % leichter und trägt # % mehr Last nach MTG.",
+  "# ou # pièces selon taille et montage. Pointes réversibles. Lèvre coulée est # % plus fine et # % plus légère et supporte # % plus de charge selon MTG.",
+  "# или # деталей в зависимости от размера и установки. Обратимые наконечники. Литая кромка на # % тоньше и на # % легче и выдерживает на # % больше нагрузки согласно MTG."
+ ],
+ "El coste se calcula con el desgaste consumido de los juegos, incluidos los cambios y la parte usada del último, más máquina con operador durante corte, espera y mantenimiento y daños esperados en trituradora. No incluye transporte, adaptación de labio, sensores ni monetización de lesiones.": [
+  "Cost calculated from consumed wear of sets including changes and used portion of last set, plus machine with operator during cutting, waiting and maintenance and expected crusher damage. Excludes transport, lip adaptation, sensors and injury monetization.",
+  "Kosten berechnet aus verbrauchtem Verschleiß von Sätzen einschließlich Wechsel und genutztem Teil des letzten Satzes, plus Maschine mit Bediener während Schneiden, Warten und Wartung und erwarteter Brecherschaden. Ausgenommen Transport, Schneideanpassung, Sensoren und Schadensersatz für Verletzungen.",
+  "Coût calculé à partir de l'usure consommée des jeux incluant changements et portion utilisée du dernier jeu, plus machine avec opérateur pendant coupe, attente et maintenance et dommages broyeur attendus. Exclut transport, adaptation lèvre, capteurs et monétisation des blessures.",
+  "Стоимость рассчитана на основе потребленного износа наборов, включая замены и использованную часть последнего набора, плюс машина с оператором во время резки, ожидания и обслуживания и ожидаемые повреждения дробилки. Исключает транспорт, адаптацию кромки, датчики и монетизацию травм."
+ ],
+ "MTG usa tres puntos para penetración y abrasión y cuatro para impacto. El gráfico los presenta en una escala común de # a # sin normalizarlos.": [
+  "MTG uses three points for penetration and abrasion and four for impact. Chart presents them on common scale # to # without normalizing.",
+  "MTG verwendet drei Punkte für Eindringung und Verschleiß und vier für Schlag. Diagramm zeigt sie auf gemeinsamer Skala # bis # ohne Normalisierung.",
+  "MTG utilise trois points pour pénétration et abrasion et quatre pour impact. Graphique les présente sur échelle commune # à # sans normaliser.",
+  "MTG использует три точки для проникновения и абразии и четыре для удара. График представляет их на общей шкале # до # без нормализации."
+ ],
+ "El primer juego cubre el objetivo.": [
+  "First set covers target.",
+  "Erster Satz deckt Ziel ab.",
+  "Premier jeu couvre l'objectif.",
+  "Первый набор охватывает цель."
+ ],
+ "Ampliar a # t para ver el primer cambio": [
+  "Expand to # t to see first change",
+  "Auf # t erweitern um ersten Wechsel zu sehen",
+  "Étendre à # t pour voir premier changement",
+  "Расширить до # т для просмотра первого изменения"
+ ],
+ "El cazo de referencia tiene # dientes.": [
+  "Reference bucket has # teeth.",
+  "Referenzbucket hat # Zähne.",
+  "Bucket de référence a # dents.",
+  "Эталонный ковш имеет # зубьев."
+ ],
+ "# puntos hasta el umbral. Queda vida de corte al completar el objetivo. Longitud esquemática.": [
+  "# points to threshold. Cutting life remains when completing target. Schematic length.",
+  "# Punkte bis Schwelle. Schneidlebensdauer bleibt beim Erreichen des Ziels. Schematische Länge.",
+  "# points jusqu'au seuil. Vie de coupe reste en complétant l'objectif. Longueur schématique.",
+  "# точек до порога. Жизнь резания остается при завершении цели. Схематическая длина."
+ ],
+ "# puntos hasta el umbral. Próximo cambio en unas # h de corte. Longitud esquemática.": [
+  "# points to threshold. Next change in about # h cutting. Schematic length.",
+  "# Punkte bis Schwelle. Nächster Wechsel in etwa # h Schneiden. Schematische Länge.",
+  "# points jusqu'au seuil. Prochain changement en environ # h de coupe. Longueur schématique.",
+  "# точек до порога. Следующее изменение примерно через # ч резания. Схематическая длина."
+ ],
+ "Poca penetración": [
+  "Low penetration",
+  "Geringe Eindringung",
+  "Faible pénétration",
+  "Низкое проникновение"
+ ],
+ "# dientes: configuración de referencia": [
+  "# teeth: reference setup",
+  "# Zähne: Referenzkonfiguration",
+  "# dents : configuration de référence",
+  "# зубьев: эталонная конфигурация"
+ ],
+ "Mismo coste previsto que el equipo actual.": [
+  "Same expected cost as current equipment.",
+  "Gleiche erwartete Kosten wie aktuelle Ausrüstung.",
+  "Même coût prévu que l'équipement actuel.",
+  "Такая же ожидаемая стоимость, как текущее оборудование."
+ ],
+ "Proyección sin el límite de # días": [
+  "Projection without # day limit",
+  "Projektion ohne # Tagelimit",
+  "Projection sans limite de # jours",
+  "Проекция без ограничения # дней"
+ ],
+ "Referencia fija": [
+  "Fixed reference",
+  "Feste Referenz",
+  "Référence fixe",
+  "Фиксированная ссылка"
+ ],
+ "Sin opciones libres de avisos. Menor coste": [
+  "No free warning options. Lower cost",
+  "Keine kostenlosen Warnoptionen. Niedrigere Kosten",
+  "Pas d'options d'avertissement gratuites. Coût inférieur",
+  "Нет бесплатных опций предупреждения. Более низкая стоимость"
+ ],
+ "Diente adecuado para": [
+  "Suitable tooth for",
+  "Geeigneter Zahn für",
+  "Dent appropriée pour",
+  "Подходящий зуб для"
+ ],
+ "⚠ Revisa los avisos bajo la tabla": [
+  "⚠ Review warnings below table",
+  "⚠ Überprüfen Sie Warnungen unter Tabelle",
+  "⚠ Examinez les avertissements sous le tableau",
+  "⚠ Просмотрите предупреждения под таблицей"
+ ],
+ "Costo": [
+  "Cost",
+  "Kosten",
+  "Coût",
+  "Стоимость"
+ ],
+ "# t movidas en # h": [
+  "# t moved in # h",
+  "# t bewegt in # h",
+  "# t déplacées en # h",
+  "# т перемещено за # ч"
+ ],
+ "# t movidas en # días": [
+  "# t moved in # days",
+  "# t bewegt in # Tagen",
+  "# t déplacées en # jours",
+  "# т перемещено за # дней"
+ ],
+ "# cambios de # min": [
+  "# changes of # min",
+  "# Wechsel von # min",
+  "# changements de # min",
+  "# изменений по # мин"
+ ],
+ "# h de parada": [
+  "# h downtime",
+  "# h Ausfallzeit",
+  "# h d'arrêt",
+  "# ч простоя"
+ ],
+ "Desgaste máximo al cierre del último juego: # %": [
+  "Maximum wear at last set closure: # %",
+  "Maximaler Verschleiß beim Schließen des letzten Satzes: # %",
+  "Usure maximale à la fermeture du dernier jeu : # %",
+  "Максимальный износ при закрытии последнего набора: # %"
+ ],
+ "# lesiones esperadas": [
+  "# expected injuries",
+  "# erwartete Verletzungen",
+  "# blessures attendues",
+  "# ожидаемых травм"
+ ],
+ "Repuestos # €": [
+  "Spare parts # €",
+  "Ersatzteile # €",
+  "Pièces de rechange # €",
+  "Запасные части # €"
+ ],
+ "Total # €": [
+  "Total # €",
+  "Gesamt # €",
+  "Total # €",
+  "Итого # €"
+ ],
+ "Sin límite de plazo": [
+  "No time limit",
+  "Kein Zeitlimit",
+  "Sans limite de plazo",
+  "Без ограничения по времени"
+ ],
+ "Relevo # s": [
+  "Truck changeover # s",
+  "Lastwagen-Entlastung # s",
+  "Relève camion # s",
+  "Разгрузка грузовика # s"
+ ],
+ "Cazo de # m³": [
+  "# m³ bucket",
+  "# m³ Bucket",
+  "Bucket de # m³",
+  "Ковш # м³"
+ ],
+ "Camión de # t": [
+  "# t truck",
+  "# t Lastwagen",
+  "Camion de # t",
+  "Грузовик # т"
+ ],
+ "Digging Insights activo": [
+  "Digging Insights active",
+  "Digging Insights aktiv",
+  "Digging Insights actif",
+  "Digging Insights активен"
+ ],
+ "Digging Insights inactivo": [
+  "Digging Insights inactive",
+  "Digging Insights inaktiv",
+  "Digging Insights inactif",
+  "Digging Insights неактивен"
+ ],
+ "Máquina y operador # €/h": [
+  "Machine and operator # €/h",
+  "Maschine und Bediener # €/h",
+  "Machine et opérateur # €/h",
+  "Машина и оператор # €/ч"
+ ],
+ "Diente base # €": [
+  "Base tooth # €",
+  "Basiszahn # €",
+  "Dent de base # €",
+  "Базовый зуб # €"
+ ],
+ "Daño por incidente en trituradora # €": [
+  "Crusher incident damage # €",
+  "Brecherschaden # €",
+  "Dommage incident broyeur # €",
+  "Повреждение дробилки # €"
+ ],
+ "Previsión A/B para # t": [
+  "A/B forecast for # t",
+  "A/B Prognose für # t",
+  "Prévision A/B pour # t",
+  "Прогноз A/B для # т"
+ ],
+ "Comparativa A/B": [
+  "A/B comparison",
+  "A/B Vergleich",
+  "Comparaison A/B",
+  "Сравнение A/B"
+ ],
+ "Ejercicio piloto de #advance. No es una aplicación oficial de MTG.": [
+  "#advance pilot exercise. Not an official MTG application.",
+  "#advance Pilotübung. Keine offizielle MTG-Anwendung.",
+  "Exercice pilote #advance. Pas une application officielle MTG.",
+  "Пилотное упражнение #advance. Не официальное приложение MTG."
+ ],
+ "Estimaciones orientativas. Comprueba los valores de operación, costes y riesgo. Validar con datos de campo.": [
+  "Indicative estimates. Verify operation values, costs and risk. Validate with field data.",
+  "Orientierungsschätzungen. Betriebswerte, Kosten und Risiko überprüfen. Mit Felddaten validieren.",
+  "Estimations indicatives. Vérifiez valeurs opération, coûts et risque. Validez avec données terrain.",
+  "Ориентировочные оценки. Проверьте значения операции, затраты и риск. Подтвердите полевыми данными."
+ ],
+ "Límite de tiempo": [
+  "Time limit",
+  "Zeitlimit",
+  "Limite de temps",
+  "Ограничение по времени"
+ ],
+ "Transportes": [
+  "Transport",
+  "Transport",
+  "Transports",
+  "Транспорт"
+ ],
+ "# t por camión": [
+  "# t per truck",
+  "# t pro Lastwagen",
+  "# t par camion",
+  "# т на грузовик"
+ ],
+ "# dientes por juego": [
+  "# teeth per set",
+  "# Zähne pro Satz",
+  "# dents par jeu",
+  "# зубьев на набор"
+ ],
+ "Cazo equipado": [
+  "Equipped bucket",
+  "Ausgestatteter Bucket",
+  "Bucket équipé",
+  "Оборудованный ковш"
+ ],
+ "# t de # t": [
+  "# t of # t",
+  "# t von # t",
+  "# t de # t",
+  "# т из # т"
+ ],
+ "# min de parada": [
+  "# min downtime",
+  "# min Ausfallzeit",
+  "# min d'arrêt",
+  "# мин простоя"
+ ],
+ "# días hasta el objetivo": [
+  "# days to target",
+  "# Tage bis Ziel",
+  "# jours jusqu'à l'objectif",
+  "# дней до цели"
+ ],
+ "Diente no adecuado para": [
+  "Unsuitable tooth for",
+  "Ungeeigneter Zahn für",
+  "Dent non appropriée pour",
+  "Неподходящий зуб для"
+ ],
+ "Comparar con el actual": [
+  "Compare with current",
+  "Mit aktuellem vergleichen",
+  "Comparer avec actuel",
+  "Сравнить с текущим"
+ ],
+ "Confirma talla y adaptador con el fabricante.": [
+  "Confirm size and adapter with manufacturer.",
+  "Größe und Adapter mit Hersteller bestätigen.",
+  "Confirmez taille et adaptateur avec fabricant.",
+  "Подтвердите размер и адаптер у производителя."
+ ],
+ "Diagrama de fijación": [
+  "Locking diagram",
+  "Verriegelungsdiagramm",
+  "Diagramme de verrouillage",
+  "Диаграмма блокировки"
+ ],
+ "Código de punta": [
+  "Tip code",
+  "Meißelcode",
+  "Code de pointe",
+  "Код наконечника"
+ ],
+ "Parada programada": [
+  "Scheduled downtime",
+  "Geplante Ausfallzeit",
+  "Arrêt programmé",
+  "Запланированный простой"
+ ],
+ "Ensayo": [
+  "Trial",
+  "Versuch",
+  "Essai",
+  "Испытание"
+ ],
+ "Se requiere confirmar el montaje.": [
+  "Setup confirmation required.",
+  "Konfigurationsbestätigung erforderlich.",
+  "Confirmation de montage requise.",
+  "Требуется подтверждение установки."
+ ],
+ "# dientes cambiados": [
+  "# teeth changed",
+  "# Zähne gewechselt",
+  "# dents changées",
+  "# зубьев заменено"
+ ],
+ "Relevo de camión": [
+  "Truck changeover",
+  "Lastwagen-Entlastung",
+  "Relève de camion",
+  "Разгрузка грузовика"
+ ],
+ "Acceso limitado": [
+  "Limited access",
+  "Eingeschränkter Zugriff",
+  "Accès limité",
+  "Ограниченный доступ"
+ ],
+ "Enlace a la fuente": [
+  "Link to source",
+  "Link zur Quelle",
+  "Lien vers la source",
+  "Ссылка на источник"
+ ],
+ "Talla estimada por peso": [
+  "Estimated size by weight",
+  "Geschätzte Größe nach Gewicht",
+  "Taille estimée par poids",
+  "Предполагаемый размер по весу"
+ ],
+ "Pasador a martillo": [
+  "Hammer-driven pin",
+  "Stift zu Hammer",
+  "Goupille à marteau",
+  "Штифт к молотку"
+ ],
+ "# min/punta": [
+  "# min/tip",
+  "# min/Meißel",
+  "# min/pointe",
+  "# мин/наконечник"
+ ],
+ "Riesgo": [
+  "Risk",
+  "Risiko",
+  "Risque",
+  "Риск"
+ ],
+ "# h en cambios de camión": [
+  "# h in truck changes",
+  "# h bei Lastwagenwechseln",
+  "# h en changements de camion",
+  "# ч при замене грузовиков"
+ ],
+ "Fuente de datos": [
+  "Data source",
+  "Datenquelle",
+  "Source de données",
+  "Источник данных"
+ ],
+ "desgaste prorrateado": [
+  "prorated wear",
+  "anteiliger Verschleiß",
+  "usure au prorata",
+  "пропорциональный износ"
+ ],
+ "Coste de dientes consumidos": [
+  "Tooth wear cost",
+  "Kosten verbrauchter Zähne",
+  "Coût des dents consommées",
+  "Стоимость потребленных зубьев"
+ ]
+}

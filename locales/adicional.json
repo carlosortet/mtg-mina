@@ -1,0 +1,1238 @@
+{
+ "# cambio": [
+  "# change",
+  "# Wechsel",
+  "# changement",
+  "# замена"
+ ],
+ "# h de ~# días": [
+  "# h of ~# days",
+  "# h von ~# Tagen",
+  "# h sur ~# jours",
+  "# ч из ~# дней"
+ ],
+ "# días de ~# días": [
+  "# days of ~# days",
+  "# Tage von ~# Tagen",
+  "# jours sur ~# jours",
+  "# дней из ~# дней"
+ ],
+ "# h de ~# h": [
+  "# h of ~# h",
+  "# h von ~# h",
+  "# h sur ~# h",
+  "# ч из ~# ч"
+ ],
+ "# min de ~# h": [
+  "# min of ~# h",
+  "# min von ~# h",
+  "# min sur ~# h",
+  "# мин из ~# ч"
+ ],
+ "# min de ~# min": [
+  "# min of ~# min",
+  "# min von ~# min",
+  "# min sur ~# min",
+  "# мин из ~# мин"
+ ],
+ "# días parado": [
+  "# days idle",
+  "# Tage Stillstand",
+  "# jours arrêt",
+  "# дней простоя"
+ ],
+ "# h parado": [
+  "# h idle",
+  "# h Stillstand",
+  "# h arrêt",
+  "# ч простоя"
+ ],
+ "−# % por pérdida de filo": [
+  "−# % due to edge loss",
+  "−# % durch Verschleißverlust",
+  "−# % par perte de tranchant",
+  "−# % из-за потери кромки"
+ ],
+ "# dientes de juego": [
+  "# teeth in set",
+  "# Zähne im Satz",
+  "# dents en jeu",
+  "# зубьев в комплекте"
+ ],
+ "# €/t en dientes": [
+  "# €/t in teeth",
+  "# €/t in Zähnen",
+  "# €/t en dents",
+  "# €/т в зубьях"
+ ],
+ "# min de relevo": [
+  "# min replacement",
+  "# min Wechsel",
+  "# min relève",
+  "# мин замены"
+ ],
+ "# días de relevo": [
+  "# days replacement",
+  "# Tage Wechsel",
+  "# jours relève",
+  "# дней замены"
+ ],
+ "# t de # t (# %)": [
+  "# t of # t (# %)",
+  "# t von # t (# %)",
+  "# t sur # t (# %)",
+  "# т из # т (# %)"
+ ],
+ "# h de parada": [
+  "# h downtime",
+  "# h Ausfallzeit",
+  "# h arrêt",
+  "# ч простоя"
+ ],
+ "# días de parada": [
+  "# days downtime",
+  "# Tage Ausfallzeit",
+  "# jours arrêt",
+  "# дней простоя"
+ ],
+ "Convencional": [
+  "Conventional",
+  "Konventionell",
+  "Conventionnel",
+  "Обычный"
+ ],
+ "punta redondeada al desgastarse": [
+  "rounded tip when worn",
+  "Spitze beim Verschleiß gerundet",
+  "pointe arrondie à l'usure",
+  "закругленный наконечник при износе"
+ ],
+ "cae con el redondeo": [
+  "fails with rounding",
+  "fällt mit Rundung aus",
+  "tombe avec l'arrondi",
+  "выходит из строя при округлении"
+ ],
+ "El gráfico registra la parada completa. El cazo muestra el cambio punta a punta.": [
+  "Graph records full downtime. Bucket shows tooth-to-tooth change.",
+  "Diagramm erfasst vollständigen Stillstand. Cazo zeigt Zahn-zu-Zahn-Wechsel.",
+  "Le graphique enregistre l'arrêt complet. Le cazo affiche le changement dent à dent.",
+  "График записывает полный простой. Ковш показывает замену зуб за зубом."
+ ],
+ "# puntos hasta el umbral. Queda vida de corte al completar el objetivo.": [
+  "# points to threshold. Cutting life remains when objective complete.",
+  "# Punkte bis Schwellenwert. Schneidlebensdauer bleibt bei Zielabschluss.",
+  "# points jusqu'au seuil. Vie de coupe restante à l'objectif atteint.",
+  "# точек до порога. Остается режущая жизнь при завершении цели."
+ ],
+ "# puntos hasta el umbral. Próximo cambio estimado en # t.": [
+  "# points to threshold. Next change estimated at # t.",
+  "# Punkte bis Schwellenwert. Nächster Wechsel geschätzt bei # t.",
+  "# points jusqu'au seuil. Prochain changement estimé à # t.",
+  "# точек до порога. Следующая замена ожидается в # т."
+ ],
+ "# opciones sin avisos para todo el objetivo. Mismo coste previsto que el equipo actual.": [
+  "# options without alerts for entire objective. Same cost as current equipment.",
+  "# Optionen ohne Warnungen für gesamtes Ziel. Gleiche Kosten wie aktuelle Ausrüstung.",
+  "# options sans alertes pour l'objectif entier. Même coût que l'équipement actuel.",
+  "# вариантов без предупреждений на весь объект. Такая же стоимость, как текущее оборудование."
+ ],
+ "# opciones sin avisos para todo el objetivo. Ahorro previsto de # € frente al actual.": [
+  "# options without alerts for entire objective. Estimated savings of # € vs current.",
+  "# Optionen ohne Warnungen für gesamtes Ziel. Geschätzte Einsparungen von # € gegenüber aktuell.",
+  "# options sans alertes pour l'objectif entier. Économies estimées de # € vs actuel.",
+  "# вариантов без предупреждений на весь объект. Предполагаемая экономия # € против текущего."
+ ],
+ "# opciones sin avisos para todo el objetivo. El actual cuesta # € menos, pero presenta avisos.": [
+  "# options without alerts for entire objective. Current costs # € less but has alerts.",
+  "# Optionen ohne Warnungen für gesamtes Ziel. Aktuell kostet # € weniger, hat aber Warnungen.",
+  "# options sans alertes pour l'objectif entier. L'actuel coûte # € moins mais a des alertes.",
+  "# вариантов без предупреждений на весь объект. Текущий стоит на # € меньше, но имеет предупреждения."
+ ],
+ "Estimación con los precios introducidos y riesgos supuestos. Verifica talla y adaptación del labio antes de decidir.": [
+  "Estimate with entered prices and assumed risks. Verify size and lip fit before deciding.",
+  "Schätzung mit eingegebenen Preisen und angenommenen Risiken. Größe und Lippenpassung vor Entscheidung überprüfen.",
+  "Estimation avec prix saisis et risques supposés. Vérifiez la taille et l'adaptation du labio avant de décider.",
+  "Оценка с введенными ценами и предполагаемыми рисками. Проверьте размер и посадку губы перед решением."
+ ],
+ "Comparar con el actual": [
+  "Compare with current",
+  "Mit aktuell vergleichen",
+  "Comparer avec l'actuel",
+  "Сравнить с текущим"
+ ],
+ "Ninguna combinación pasa todos los criterios. Revisa las advertencias de penetración, abrasión e impacto.": [
+  "No combination passes all criteria. Review penetration, abrasion and impact alerts.",
+  "Keine Kombination erfüllt alle Kriterien. Überprüfen Sie Penetrations-, Verschleiß- und Aufprallwarnungen.",
+  "Aucune combinaison ne satisfait tous les critères. Vérifiez les alertes de pénétration, abrasion et impact.",
+  "Ни одна комбинация не соответствует всем критериям. Проверьте предупреждения о проникновении, абразии и ударе."
+ ],
+ "Mediciones aplicadas": [
+  "Measurements applied",
+  "Angewendete Messungen",
+  "Mesures appliquées",
+  "Применены измерения"
+ ],
+ "editar datos de campo": [
+  "edit field data",
+  "Felddaten bearbeiten",
+  "modifier données de terrain",
+  "редактировать данные поля"
+ ],
+ "Actual fijada como A": [
+  "Current set as A",
+  "Aktuell als A festgelegt",
+  "Actuel défini comme A",
+  "Текущий установлен как A"
+ ],
+ "✓ Actual fijada como A": [
+  "✓ Current set as A",
+  "✓ Aktuell als A festgelegt",
+  "✓ Actuel défini comme A",
+  "✓ Текущий установлен как A"
+ ],
+ "Referencia A": [
+  "Reference A",
+  "Referenz A",
+  "Référence A",
+  "Ссылка A"
+ ],
+ "Han cambiado las condiciones del trabajo. Vuelve a fijar A para comparar en las nuevas condiciones.": [
+  "Work conditions changed. Reset A to compare in new conditions.",
+  "Arbeitsbedingungen geändert. Setzen Sie A zurück, um unter neuen Bedingungen zu vergleichen.",
+  "Les conditions de travail ont changé. Réinitialisez A pour comparer dans les nouvelles conditions.",
+  "Условия работы изменились. Сбросьте A для сравнения в новых условиях."
+ ],
+ "Cambia el sistema o el diente para probar otra opción B.": [
+  "Change system or tooth to try another option B.",
+  "Ändern Sie System oder Zahn, um eine andere Option B zu versuchen.",
+  "Changez le système ou la dent pour essayer une autre option B.",
+  "Измените систему или зуб, чтобы попробовать другой вариант B."
+ ],
+ "Presupuesto": [
+  "Budget",
+  "Budget",
+  "Budget",
+  "Бюджет"
+ ],
+ "Ahorro total con A": [
+  "Total savings with A",
+  "Gesamteinsparungen mit A",
+  "Économies totales avec A",
+  "Общая экономия с A"
+ ],
+ "plazo # días": [
+  "deadline # days",
+  "Frist # Tage",
+  "délai # jours",
+  "срок # дней"
+ ],
+ "# días de plazo": [
+  "# days deadline",
+  "# Tage Frist",
+  "# jours délai",
+  "# дней срока"
+ ],
+ "El plazo de # días terminará antes de llegar al objetivo. Se moverán unas # t.": [
+  "Deadline of # days will end before reaching objective. ~# t will be moved.",
+  "Frist von # Tagen endet vor Zielreichung. ~# t werden bewegt.",
+  "Le délai de # jours se terminera avant d'atteindre l'objectif. ~# t seront déplacées.",
+  "Срок # дней закончится до достижения цели. Будет перемещено ~# т."
+ ],
+ "La caja admite menos que una palada completa. La simulación limita la carga a la capacidad del camión.": [
+  "Box holds less than full bucket. Simulation limits load to truck capacity.",
+  "Box hält weniger als voller Cazo. Simulation begrenzt Last auf Lkw-Kapazität.",
+  "La boîte contient moins qu'un cazo complet. La simulation limite la charge à la capacité du camion.",
+  "Ящик вмещает менее полного ковша. Симуляция ограничивает нагрузку грузоподъемностью грузовика."
+ ],
+ "Se ha alcanzado el objetivo": [
+  "Objective reached",
+  "Ziel erreicht",
+  "Objectif atteint",
+  "Цель достигнута"
+ ],
+ "Accidente": [
+  "Accident",
+  "Unfall",
+  "Accident",
+  "Авария"
+ ],
+ "ambulancia en camino": [
+  "ambulance en route",
+  "Krankenwagen unterwegs",
+  "ambulance en route",
+  "скорая помощь в пути"
+ ],
+ "# aviso": [
+  "# alert",
+  "# Warnung",
+  "# alerte",
+  "# предупреждение"
+ ],
+ "# avisos": [
+  "# alerts",
+  "# Warnungen",
+  "# alertes",
+  "# предупреждений"
+ ],
+ "cambio a martillo": [
+  "change to hammer",
+  "Wechsel zu Hammer",
+  "changement à marteau",
+  "переход на молоток"
+ ],
+ "# min de parada": [
+  "# min downtime",
+  "# min Ausfallzeit",
+  "# min arrêt",
+  "# мин простоя"
+ ],
+ "Relevo": [
+  "Replacement",
+  "Wechsel",
+  "Relève",
+  "Замена"
+ ],
+ "camión #": [
+  "truck #",
+  "Lkw #",
+  "camion #",
+  "грузовик #"
+ ],
+ "# días de trabajo": [
+  "# days work",
+  "# Tage Arbeit",
+  "# jours travail",
+  "# дней работы"
+ ],
+ "# días de operación": [
+  "# days operation",
+  "# Tage Betrieb",
+  "# jours opération",
+  "# дней работы"
+ ],
+ "# diente": [
+  "# tooth",
+  "# Zahn",
+  "# dent",
+  "# зуб"
+ ],
+ "# t de roca": [
+  "# t rock",
+  "# t Gestein",
+  "# t roche",
+  "# т породы"
+ ],
+ "aprox.": [
+  "approx.",
+  "ca.",
+  "approx.",
+  "прибл."
+ ],
+ "Abrasión": [
+  "Abrasion",
+  "Verschleiß",
+  "Abrasion",
+  "Абразия"
+ ],
+ "Apto para": [
+  "Suitable for",
+  "Geeignet für",
+  "Approprié pour",
+  "Подходит для"
+ ],
+ "No adecuado para": [
+  "Not suitable for",
+  "Nicht geeignet für",
+  "Non approprié pour",
+  "Не подходит для"
+ ],
+ "⚠ No adecuado para": [
+  "⚠ Not suitable for",
+  "⚠ Nicht geeignet für",
+  "⚠ Non approprié pour",
+  "⚠ Не подходит для"
+ ],
+ "⚠ Diente no adecuado para": [
+  "⚠ Tooth not suitable for",
+  "⚠ Zahn nicht geeignet für",
+  "⚠ Dent non appropriée pour",
+  "⚠ Зуб не подходит для"
+ ],
+ "✓ Diente adecuado para": [
+  "✓ Tooth suitable for",
+  "✓ Zahn geeignet für",
+  "✓ Dent appropriée pour",
+  "✓ Зуб подходит для"
+ ],
+ "✓ Adecuado para": [
+  "✓ Suitable for",
+  "✓ Geeignet für",
+  "✓ Approprié pour",
+  "✓ Подходит для"
+ ],
+ "Vida del juego en": [
+  "Set life in",
+  "Satzlebensdauer in",
+  "Vie du jeu en",
+  "Жизнь комплекта в"
+ ],
+ "exigencia de": [
+  "demand of",
+  "Anforderung von",
+  "exigence de",
+  "требование"
+ ],
+ "Cazo equipado:": [
+  "Bucket equipped:",
+  "Cazo ausgestattet:",
+  "Cazo équipé:",
+  "Ковш оборудован:"
+ ],
+ "Opción A": [
+  "Option A",
+  "Option A",
+  "Option A",
+  "Вариант A"
+ ],
+ "Diagrama": [
+  "Diagram",
+  "Diagramm",
+  "Diagramme",
+  "Диаграмма"
+ ],
+ "Ver ficha": [
+  "View sheet",
+  "Blatt anzeigen",
+  "Voir fiche",
+  "Просмотреть лист"
+ ],
+ "Evaluación": [
+  "Evaluation",
+  "Bewertung",
+  "Évaluation",
+  "Оценка"
+ ],
+ "# dientes cambiados": [
+  "# teeth changed",
+  "# Zähne gewechselt",
+  "# dents changées",
+  "# зубьев заменено"
+ ],
+ "datos de campo": [
+  "field data",
+  "Felddaten",
+  "données de terrain",
+  "данные поля"
+ ],
+ "Se usan ajustes de campo.": [
+  "Field settings are used.",
+  "Feldeinstellungen werden verwendet.",
+  "Les paramètres de terrain sont utilisés.",
+  "Используются полевые настройки."
+ ],
+ "Ajustes de campo": [
+  "Field settings",
+  "Feldeinstellungen",
+  "Paramètres de terrain",
+  "Полевые настройки"
+ ],
+ "unidades": [
+  "units",
+  "Einheiten",
+  "unités",
+  "единицы"
+ ],
+ "Sin límite de plazo": [
+  "No deadline",
+  "Keine Frist",
+  "Sans limite de délai",
+  "Без срока"
+ ],
+ "Se excluyen los costes de transporte.": [
+  "Transport costs excluded.",
+  "Transportkosten ausgeschlossen.",
+  "Frais de transport exclus.",
+  "Транспортные расходы исключены."
+ ],
+ "Cargar frente": [
+  "Load face",
+  "Arbeitsfläche laden",
+  "Charger fronte",
+  "Загрузить забой"
+ ],
+ "tiempo": [
+  "time",
+  "Zeit",
+  "temps",
+  "время"
+ ],
+ "Programa": [
+  "Schedule",
+  "Zeitplan",
+  "Programme",
+  "График"
+ ],
+ "# min de parada añadidos": [
+  "# min downtime added",
+  "# min Ausfallzeit hinzugefügt",
+  "# min arrêt ajoutés",
+  "# мин простоя добавлено"
+ ],
+ "Operación": [
+  "Operation",
+  "Betrieb",
+  "Opération",
+  "Работа"
+ ],
+ "Resultados simulados. Incluye ajustes de campo. Parar y consignar la máquina, asegurar el cazo y verificar la retención según el manual de la talla.": [
+  "Simulated results. Includes field settings. Stop and secure machine, secure bucket and verify retention per size manual.",
+  "Simulierte Ergebnisse. Enthält Feldeinstellungen. Maschine stoppen und sichern, Cazo sichern und Rückhalt gemäß Größenhandbuch überprüfen.",
+  "Résultats simulés. Inclut les paramètres de terrain. Arrêtez et sécurisez la machine, sécurisez le cazo et vérifiez la rétention selon le manuel de taille.",
+  "Смоделированные результаты. Включает полевые настройки. Остановите и закрепите машину, закрепите ковш и проверьте удержание согласно руководству размера."
+ ],
+ "Sin cambio": [
+  "No change",
+  "Kein Wechsel",
+  "Pas de changement",
+  "Без изменений"
+ ],
+ "Alta abrasión": [
+  "High abrasion",
+  "Hoher Verschleiß",
+  "Haute abrasion",
+  "Высокая абразия"
+ ],
+ "Frente": [
+  "Face",
+  "Fläche",
+  "Fronte",
+  "Забой"
+ ],
+ "diente # de # (central)": [
+  "tooth # of # (center)",
+  "Zahn # von # (Mitte)",
+  "dent # sur # (centre)",
+  "зуб # из # (центр)"
+ ],
+ "# ciclos": [
+  "# cycles",
+  "# Zyklen",
+  "# cycles",
+  "# циклов"
+ ],
+ "de # días": [
+  "of # days",
+  "von # Tagen",
+  "de # jours",
+  "из # дней"
+ ],
+ "simulación": [
+  "simulation",
+  "Simulation",
+  "simulation",
+  "симуляция"
+ ],
+ "Selecciona una opción": [
+  "Select an option",
+  "Wählen Sie eine Option",
+  "Sélectionnez une option",
+  "Выберите вариант"
+ ],
+ "confirmar": [
+  "confirm",
+  "bestätigen",
+  "confirmer",
+  "подтвердить"
+ ],
+ "Diente desgastado": [
+  "Worn tooth",
+  "Abgenutzter Zahn",
+  "Dent usée",
+  "Изношенный зуб"
+ ],
+ "Especificaciones": [
+  "Specifications",
+  "Spezifikationen",
+  "Spécifications",
+  "Характеристики"
+ ],
+ "# puntos hasta el umbral. Próximo cambio en unas # t.": [
+  "# points to threshold. Next change in ~# t.",
+  "# Punkte bis Schwellenwert. Nächster Wechsel in ~# t.",
+  "# points jusqu'au seuil. Prochain changement en ~# t.",
+  "# точек до порога. Следующая замена в ~# т."
+ ],
+ "# días en relevos": [
+  "# days in replacements",
+  "# Tage in Wechseln",
+  "# jours en relevés",
+  "# дней в заменах"
+ ],
+ "# días hasta el objetivo": [
+  "# days to objective",
+  "# Tage bis Ziel",
+  "# jours jusqu'à l'objectif",
+  "# дней до цели"
+ ],
+ "# días simulados": [
+  "# days simulated",
+  "# Tage simuliert",
+  "# jours simulés",
+  "# дней смоделировано"
+ ],
+ "← Volver al simulador": [
+  "← Back to simulator",
+  "← Zurück zum Simulator",
+  "← Retour au simulateur",
+  "← Вернуться к симулятору"
+ ],
+ "Estudio: el diente de excavadora (GET) y cómo decide el trabajo": [
+  "Study: excavator bucket tooth (GET) and how work decides",
+  "Studie: Baggerzahn (GET) und wie Arbeit entscheidet",
+  "Étude: dent de godet d'excavatrice (GET) et comment le travail décide",
+  "Исследование: зуб ковша экскаватора (GET) и как работа решает"
+ ],
+ "Fuentes: web mtgcorp.com/es (páginas raspadas en": [
+  "Sources: web mtgcorp.com/es (pages scraped in",
+  "Quellen: Web mtgcorp.com/es (Seiten gescraped in",
+  "Sources: web mtgcorp.com/es (pages extraites dans",
+  "Источники: web mtgcorp.com/es (страницы извлечены в"
+ ],
+ "fuentes/web/": [
+  "sources/web/",
+  "sources/web/",
+  "sources/web/",
+  "sources/web/"
+ ],
+ "), catálogos MTG Construcción y Canteras # y Minería #, flyers VEEMET #, VEEMET RS #, COMET #, TWINMET, PROMET, instrucciones de seguridad GEN.#, soldadura GEN.#, folleto Digging Insights # (": [
+  "), MTG Construction and Quarries catalogs # and Mining #, VEEMET # flyers, VEEMET RS #, COMET #, TWINMET, PROMET, GEN.# safety instructions, GEN.# welding, Digging Insights # brochure (",
+  "), MTG Bau- und Steinbruchkataloge # und Bergbau #, VEEMET # Flyer, VEEMET RS #, COMET #, TWINMET, PROMET, GEN.# Sicherheitsanweisungen, GEN.# Schweißen, Digging Insights # Broschüre (",
+  "), catalogues MTG Construction et Carrières # et Exploitation minière #, dépliants VEEMET #, VEEMET RS #, COMET #, TWINMET, PROMET, instructions de sécurité GEN.#, soudage GEN.#, brochure Digging Insights # (",
+  "), каталоги MTG Construction and Quarries # и Mining #, листовки VEEMET #, VEEMET RS #, COMET #, TWINMET, PROMET, инструкции по безопасности GEN.#, сварка GEN.#, брошюра Digging Insights # ("
+ ],
+ "fuentes/*.txt": [
+  "sources/*.txt",
+  "sources/*.txt",
+  "sources/*.txt",
+  "sources/*.txt"
+ ],
+ "), configurador configurator.mtgcorp.com (JS público) y Wikipedia (Bucket, Excavator, Abrasion, Hardfacing).": [
+  "), configurator configurator.mtgcorp.com (public JS) and Wikipedia (Bucket, Excavator, Abrasion, Hardfacing).",
+  "), Konfigurator configurator.mtgcorp.com (öffentliches JS) und Wikipedia (Bucket, Excavator, Abrasion, Hardfacing).",
+  "), configurateur configurator.mtgcorp.com (JS public) et Wikipedia (Bucket, Excavator, Abrasion, Hardfacing).",
+  "), конфигуратор configurator.mtgcorp.com (общедоступный JS) и Wikipedia (Bucket, Excavator, Abrasion, Hardfacing)."
+ ],
+ "= dato publicado": [
+  "= published data",
+  "= veröffentlichte Daten",
+  "= donnée publiée",
+  "= опубликованные данные"
+ ],
+ "= supuesto del simulador, para sustituir por datos de campo.": [
+  "= simulator assumption, to replace with field data.",
+  "= Simulatorannahme, durch Felddaten zu ersetzen.",
+  "= supposition du simulateur, à remplacer par données de terrain.",
+  "= предположение симулятора, заменить данными поля."
+ ],
+ "#. Qué es y qué protege": [
+  "#. What it is and what it protects",
+  "#. Was es ist und was es schützt",
+  "#. Qu'est-ce que c'est et ce qu'il protège",
+  "#. Что это такое и что оно защищает"
+ ],
+ "Los dientes, adaptadores y protectores (GET,": [
+  "Teeth, adapters and guards (GET,",
+  "Zähne, Adapter und Schutzvorrichtungen (GET,",
+  "Dents, adaptateurs et protecteurs (GET,",
+  "Зубья, адаптеры и защитные устройства (GET,"
+ ],
+ "Ground Engaging Tools": [
+  "Ground Engaging Tools",
+  "Ground Engaging Tools",
+  "Ground Engaging Tools",
+  "Ground Engaging Tools"
+ ],
+ ") son las piezas de desgaste que van atornilladas o soldadas al labio del cazo. Lo protegen y son lo único que entra en contacto con el terreno (Wikipedia": [
+  ") are wear parts bolted or welded to the bucket lip. They protect it and are the only parts contacting ground (Wikipedia",
+  ") sind Verschleißteile, die an der Cazo-Lippe angeschraubt oder geschweißt sind. Sie schützen sie und sind die einzigen Teile, die den Boden berühren (Wikipedia",
+  ") sont des pièces d'usure boulonnées ou soudées au labio du cazo. Elles le protègent et sont les seules pièces en contact avec le sol (Wikipedia",
+  ") - это детали износа, прикрепленные болтами или приваренные к губе ковша. Они защищают его и являются единственными деталями, контактирующими с землей (Wikipedia"
+ ],
+ "Bucket": [
+  "Bucket",
+  "Bucket",
+  "Bucket",
+  "Bucket"
+ ],
+ "). Un cazo de limpieza va sin dientes. El cazo de uso general (GP) los lleva para trabajar en roca (Wikipedia": [
+  "). A cleanup bucket has no teeth. General purpose (GP) bucket has them to work in rock (Wikipedia",
+  "). Ein Reinigungsschaufel hat keine Zähne. Universalschaufel (GP) hat sie zum Arbeiten in Gestein (Wikipedia",
+  "). Un cazo de nettoyage n'a pas de dents. Le cazo à usage général (GP) les a pour travailler dans la roche (Wikipedia",
+  "). Очистной ковш не имеет зубьев. Универсальный ковш (GP) имеет их для работы в скале (Wikipedia"
+ ],
+ "Excavator": [
+  "Excavator",
+  "Excavator",
+  "Excavator",
+  "Excavator"
+ ],
+ "Las partes son la punta (el diente), el adaptador (la nariz, soldada o mecánica al labio), el sistema de fijación (pasador o retén), los protectores entre dientes, los protectores laterales y los": [
+  "). Parts are the tip (tooth), adapter (nose, bolted or mechanical to lip), locking system (pin or retainer), guards between teeth, side guards and",
+  "). Die Teile sind die Spitze (Zahn), der Adapter (Nase, angeschraubt oder mechanisch an der Lippe), das Verriegelungssystem (Stift oder Halter), Schutzvorrichtungen zwischen Zähnen, Seitenschutzvorrichtungen und",
+  "). Les pièces sont la pointe (dent), l'adaptateur (nez, boulonné ou mécanique au labio), le système de verrouillage (goupille ou retenue), les protecteurs entre dents, les protecteurs latéraux et les",
+  "). Части - это наконечник (зуб), адаптер (нос, болтовой или механический к губе), система блокировки (штифт или фиксатор), защитные устройства между зубьями, боковые защитные устройства и"
+ ],
+ "wear caps": [
+  "wear caps",
+  "wear caps",
+  "wear caps",
+  "wear caps"
+ ],
+ "(D, catálogos).": [
+  "(D, catalogs).",
+  "D, Kataloge).",
+  "D, catalogues).",
+  "D, каталоги)."
+ ],
+ "#. Qué cambia al elegir un diente": [
+  "#. What changes when choosing a tooth",
+  "#. Was sich beim Auswählen eines Zahns ändert",
+  "#. Ce qui change lors du choix d'une dent",
+  "#. Что меняется при выборе зуба"
+ ],
+ "Variable": [
+  "Variable",
+  "Variable",
+  "Variable",
+  "Переменная"
+ ],
+ "De qué depende": [
+  "What it depends on",
+  "Wovon es abhängt",
+  "De quoi cela dépend",
+  "От чего это зависит"
+ ],
+ "Qué publica MTG": [
+  "What MTG publishes",
+  "Was MTG veröffentlicht",
+  "Ce que MTG publie",
+  "Что публикует MTG"
+ ],
+ "Durabilidad": [
+  "Durability",
+  "Haltbarkeit",
+  "Durabilité",
+  "Долговечность"
+ ],
+ "Acero (dureza contra tenacidad), masa de desgaste del diseño y abrasividad del terreno": [
+  "Steel (hardness vs toughness), wear mass of design and terrain abrasivity",
+  "Stahl (Härte vs Zähigkeit), Verschleißmasse des Designs und Geländeabrasivität",
+  "Acier (dureté vs ténacité), masse d'usure de la conception et abrasivité du terrain",
+  "Сталь (твердость против вязкости), масса износа конструкции и абразивность местности"
+ ],
+ "Aceros con \"binomio dureza-tenacidad\" maximizado por un bajo nivel de impurezas (D). El desgaste es sobre todo abrasivo. La rotura viene por impacto o fatiga (D, página": [
+  "Steels with \"hardness-toughness binomial\" maximized by low impurity level (D). Wear is mostly abrasive. Breakage comes from impact or fatigue (D, page",
+  "Stähle mit \"Härte-Zähigkeits-Binomial\" maximiert durch niedriges Verunreinigungsniveau (D). Verschleiß ist hauptsächlich abrasiv. Bruch kommt von Schlag oder Ermüdung (D, Seite",
+  "Aciers avec \"binôme dureté-ténacité\" maximisé par faible niveau d'impuretés (D). L'usure est surtout abrasive. La rupture vient de l'impact ou de la fatigue (D, page",
+  "Стали с \"биномом твердость-вязкость\", максимизированным низким уровнем примесей (D). Износ в основном абразивный. Разрушение происходит от удара или усталости (D, страница"
+ ],
+ "steels": [
+  "steels",
+  "steels",
+  "steels",
+  "steels"
+ ],
+ "). La ley de Archard da el volumen desgastado: Q = K": [
+  "). Archard's law gives worn volume: Q = K",
+  "). Archards Gesetz gibt verschlissenes Volumen: Q = K",
+  "). La loi d'Archard donne le volume usé: Q = K",
+  "). Закон Архарда дает изношенный объем: Q = K"
+ ],
+ "L/H (Wikipedia": [
+  "L/H (Wikipedia",
+  "L/H (Wikipedia",
+  "L/H (Wikipedia",
+  "L/H (Wikipedia"
+ ],
+ "Sistema de fijación y forma de hacer el cambio": [
+  "Locking system and way to make the change",
+  "Verriegelungssystem und Art, die Änderung vorzunehmen",
+  "Système de verrouillage et façon de faire le changement",
+  "Система блокировки и способ внесения изменений"
+ ],
+ "Con pasador a martillo, golpear el pasador causa proyecciones, de ahí las gafas ANSI Z# y el resto del EPI (D, GEN.#). Todos los sistemas MTG van sin martillo (D)": [
+  "With pin to hammer, hitting pin causes projections, hence ANSI Z# glasses and rest of PPE (D, GEN.#). All MTG systems are hammerless (D)",
+  "Mit Stift zu Hammer, das Treffen des Stifts verursacht Projektionen, daher ANSI Z# Brille und Rest der PSA (D, GEN.#). Alle MTG-Systeme sind hammerlos (D)",
+  "Avec goupille à marteau, frapper la goupille cause des projections, d'où les lunettes ANSI Z# et le reste de l'EPI (D, GEN.#). Tous les systèmes MTG sont sans marteau (D)",
+  "С штифтом на молоток, удар штифта вызывает проекции, отсюда очки ANSI Z# и остальное СИЗ (D, GEN.#). Все системы MTG без молотка (D)"
+ ],
+ "Tiempo de reemplazo": [
+  "Replacement time",
+  "Austauschzeit",
+  "Temps de remplacement",
+  "Время замены"
+ ],
+ "Sistema, herramienta y talla": [
+  "System, tool and size",
+  "System, Werkzeug und Größe",
+  "Système, outil et taille",
+  "Система, инструмент и размер"
+ ],
+ "VEEMET: cambio en dos pasos con una herramienta de montaje. COMET: dos pasos con un destornillador plano (D). MTG no publica minutos: el simulador usa #–# min por diente MTG y # con martillo (S)": [
+  "VEEMET: two-step change with one mounting tool. COMET: two steps with flat screwdriver (D). MTG does not publish minutes: simulator uses #–# min per MTG tooth and # with hammer (S)",
+  "VEEMET: Zweistufiger Wechsel mit einem Montagewerkzeug. COMET: zwei Schritte mit Schlitzschraubendreher (D). MTG veröffentlicht keine Minuten: Simulator verwendet #–# min pro MTG-Zahn und # mit Hammer (S)",
+  "VEEMET: changement en deux étapes avec un outil de montage. COMET: deux étapes avec tournevis plat (D). MTG ne publie pas de minutes: le simulateur utilise #–# min par dent MTG et # avec marteau (S)",
+  "VEEMET: двухэтапная замена с одним монтажным инструментом. COMET: два шага с плоской отверткой (D). MTG не публикует минуты: симулятор использует #–# мин на зуб MTG и # с молотком (S)"
+ ],
+ "Afilado / penetración": [
+  "Sharpening / penetration",
+  "Schärfen / Penetration",
+  "Affûtage / pénétration",
+  "Заточка / проникновение"
+ ],
+ "Geometría autoafilable contra diente que se redondea": [
+  "Self-sharpening geometry vs tooth that rounds",
+  "Selbstschärfende Geometrie vs Zahn, der sich rundet",
+  "Géométrie auto-affûtante vs dent qui s'arrondit",
+  "Самозатачивающаяся геометрия против зуба, который округляется"
+ ],
+ "\"Los diseños autoafilables garantizan … alto nivel de penetración a lo largo de su vida útil\" (D). En el modelo, el diente MTG pierde un #–# % de penetración a lo largo de su vida y el convencional un # % (S)": [
+  "\"Self-sharpening designs guarantee … high level of penetration throughout service life\" (D). In model, MTG tooth loses #–# % penetration over life and conventional # % (S)",
+  "\"Selbstschärfende Designs garantieren … hohes Penetrationsniveau während der gesamten Lebensdauer\" (D). Im Modell verliert MTG-Zahn #–# % Penetration über die Lebensdauer und konventionell # % (S)",
+  "\"Les conceptions auto-affûtantes garantissent … haut niveau de pénétration tout au long de la durée de vie\" (D). Dans le modèle, la dent MTG perd #–# % de pénétration sur la durée de vie et la conventionnelle # % (S)",
+  "\"Самозатачивающиеся конструкции гарантируют … высокий уровень проникновения на протяжении всего срока службы\" (D). В модели зуб MTG теряет #–# % проникновения за жизнь, а обычный # % (S)"
+ ],
+ "Otros factores que también entran:": [
+  "Other factors that also apply:",
+  "Andere Faktoren, die auch gelten:",
+  "Autres facteurs qui s'appliquent également:",
+  "Другие факторы, которые также применяются:"
+ ],
+ "Estabilidad del encaje.": [
+  "Locking system stability",
+  "Stabilität des Schlosssystems",
+  "Stabilité du système de verrouillage",
+  "Стабильность системы блокировки"
+ ],
+ "En VEEMET la nariz es un # % más esbelta y el área de contacto un # % mayor. En COMET el área de contacto de la punta es un # % mayor que en KINGMET. Más contacto significa menos deformación plástica, menos holgura y menos pérdidas (D).": [
+  "In VEEMET the nose is # % slimmer and contact area # % larger. In COMET the tip contact area is # % larger than in KINGMET. More contact means less plastic deformation, less play and fewer losses (D).",
+  "Bei VEEMET ist die Nase # % schlanker und die Kontaktfläche # % größer. Bei COMET ist die Spitzenkontaktfläche # % größer als bei KINGMET. Mehr Kontakt bedeutet weniger plastische Verformung, weniger Spiel und weniger Verluste (D).",
+  "Chez VEEMET, le nez est # % plus fin et la surface de contact # % plus grande. Chez COMET, la surface de contact de la pointe est # % plus grande que chez KINGMET. Plus de contact signifie moins de déformation plastique, moins de jeu et moins de pertes (D).",
+  "В VEEMET нос на # % тоньше, а площадь контакта на # % больше. В COMET площадь контакта наконечника на # % больше, чем в KINGMET. Больше контакта означает меньше пластической деформации, меньше люфта и меньше потерь (D)."
+ ],
+ "Resistencia del pasador.": [
+  "Pin resistance",
+  "Passwiderstand",
+  "Résistance de la goupille",
+  "Сопротивление штифта"
+ ],
+ "El de VEEMET es un # % más resistente al doblado (D).": [
+  "VEEMET's is # % more resistant to bending (D).",
+  "Der von VEEMET ist # % biegesteifer (D).",
+  "Celui de VEEMET est # % plus résistant à la flexion (D).",
+  "VEEMET на # % более устойчив к изгибу (D)."
+ ],
+ "Reversibles.": [
+  "Reversible",
+  "Umkehrbar",
+  "Réversible",
+  "Обратимый"
+ ],
+ "Los dientes COMET y TWINMET, y los intermedios TWINMET, se pueden girar: se aprovecha más material (D). El protector lateral PROMET tiene un ratio de material de desgaste del # % (D).": [
+  "COMET and TWINMET teeth, and TWINMET intermediates, can be rotated: more material is used (D). The PROMET side guard has a wear material ratio of # % (D).",
+  "COMET- und TWINMET-Zähne sowie TWINMET-Zwischenstücke können gedreht werden: mehr Material wird genutzt (D). Der PROMET-Seitenschutz hat ein Verschleißmaterialverhältnis von # % (D).",
+  "Les dents COMET et TWINMET, et les intermédiaires TWINMET, peuvent être tournés : plus de matériau est utilisé (D). Le protecteur latéral PROMET a un ratio de matériau d'usure de # % (D).",
+  "Зубья COMET и TWINMET, а также промежуточные TWINMET можно поворачивать: используется больше материала (D). Боковой защитник PROMET имеет коэффициент износостойкого материала # % (D)."
+ ],
+ "Indicadores de desgaste.": [
+  "Wear indicators",
+  "Verschleißindikatoren",
+  "Indicateurs d'usure",
+  "Индикаторы износа"
+ ],
+ "Los": [
+  "The",
+  "Der",
+  "Le",
+  "Тот"
+ ],
+ "VEEMET los llevan para cambiar en el momento justo (D). En el simulador es el umbral de cambio.": [
+  "VEEMET carries them to change at the right time (D). In the simulator it is the change threshold.",
+  "VEEMET trägt sie, um zum richtigen Zeitpunkt zu wechseln (D). Im Simulator ist es die Wechselschwelle.",
+  "VEEMET les porte pour changer au bon moment (D). Dans le simulateur, c'est le seuil de changement.",
+  "VEEMET носит их, чтобы менять в нужный момент (D). В симуляторе это порог изменения."
+ ],
+ "Pérdida de un diente.": [
+  "Tooth loss",
+  "Zahnverlust",
+  "Perte de dent",
+  "Потеря зуба"
+ ],
+ "Digging Insights detecta el desprendimiento en menos de # s, con alerta visual y acústica, y permite intervenir para reducir el riesgo de que la pieza llegue a la trituradora. La probabilidad residual es un supuesto del ejercicio.": [
+  "Digging Insights detects shedding in less than # s, with visual and acoustic alert, and allows intervention to reduce the risk of the part reaching the crusher. Residual probability is an exercise assumption.",
+  "Digging Insights erkennt Verschleiß in weniger als # s, mit visueller und akustischer Warnung, und ermöglicht Eingriffe, um das Risiko zu verringern, dass das Teil den Brecher erreicht. Die Restwahrscheinlichkeit ist eine Übungsannahme.",
+  "Digging Insights détecte l'arrachement en moins de # s, avec alerte visuelle et acoustique, et permet d'intervenir pour réduire le risque que la pièce atteigne le concasseur. La probabilité résiduelle est une hypothèse de l'exercice.",
+  "Digging Insights обнаруживает отслоение менее чем за # с, с визуальным и акустическим оповещением, и позволяет вмешаться, чтобы снизить риск попадания детали в дробилку. Остаточная вероятность — это предположение упражнения."
+ ],
+ "Soldadura del adaptador o del labio.": [
+  "Adapter or lip weld",
+  "Adapter- oder Lippenschweißung",
+  "Soudure d'adaptateur ou de lèvre",
+  "Сварка адаптера или губы"
+ ],
+ "Precalentar a # °C como mínimo y no pasar de # °C. Sumar # °C si hace menos de # °C o hay humedad (D, GEN.#).": [
+  "Preheat to # °C minimum and do not exceed # °C. Add # °C if below # °C or humid (D, GEN.#).",
+  "Auf mindestens # °C vorwärmen und # °C nicht überschreiten. # °C hinzufügen, wenn unter # °C oder feucht (D, GEN.#).",
+  "Préchauffer à # °C minimum et ne pas dépasser # °C. Ajouter # °C si moins de # °C ou humide (D, GEN.#).",
+  "Предварительно нагреть до минимум # °C и не превышать # °C. Добавить # °C, если ниже # °C или влажно (D, GEN.#)."
+ ],
+ "#. Sistemas MTG (todos sin martillo, D)": [
+  "#. MTG Systems (all hammerless, D)",
+  "#. MTG-Systeme (alle hammerlos, D)",
+  "#. Systèmes MTG (tous sans marteau, D)",
+  "#. Системы MTG (все без молотка, D)"
+ ],
+ "Rasgos": [
+  "Features",
+  "Merkmale",
+  "Caractéristiques",
+  "Особенности"
+ ],
+ "Excavadoras de #–# t": [
+  "Excavators #–# t",
+  "Bagger #–# t",
+  "Pelles #–# t",
+  "Экскаваторы #–# т"
+ ],
+ "Dientes reversibles, fusible, se desmonta con destornillador, contacto +# %": [
+  "Reversible teeth, fusible, screwdriver removal, +# % contact",
+  "Umkehrbare Zähne, Schmelzsicherung, Schraubendreherentfernung, +# % Kontakt",
+  "Dents réversibles, fusible, retrait au tournevis, +# % contact",
+  "Обратимые зубья, предохранитель, снятие отверткой, +# % контакт"
+ ],
+ "#–# t en construcción; en minería, excavadoras, cargadoras y dragalinas": [
+  "#–# t in construction; in mining, excavators, loaders and draglines",
+  "#–# t im Bauwesen; im Bergbau, Bagger, Lader und Baggerschaufel",
+  "#–# t en construction ; en exploitation minière, pelles, chargeuses et draglines",
+  "#–# т в строительстве; в горнодобывающей промышленности, экскаваторы, погрузчики и драглайны"
+ ],
+ "Encaje con autoapriete, diseños Coal (C) e Impacto (I)": [
+  "Self-locking fit, Coal (C) and Impact (I) designs",
+  "Selbstsperrendes Schließsystem, Coal (C) und Impact (I) Designs",
+  "Ajustement auto-bloquant, conceptions Coal (C) et Impact (I)",
+  "Самоблокирующееся соединение, конструкции Coal (C) и Impact (I)"
+ ],
+ "Excavadoras de #–# t, cargadoras de #–# t": [
+  "Excavators #–# t, loaders #–# t",
+  "Bagger #–# t, Lader #–# t",
+  "Pelles #–# t, chargeuses #–# t",
+  "Экскаваторы #–# т, погрузчики #–# т"
+ ],
+ "Encaje en V, contacto +# %, pasador +# %, cambio en dos pasos, wear caps con indicador": [
+  "V-lock, +# % contact, +# % pin, two-step change, wear caps with indicator",
+  "V-Schließsystem, +# % Kontakt, +# % Bolzen, zweistufiger Wechsel, Verschleißkappen mit Anzeige",
+  "Verrouillage en V, +# % contact, +# % goupille, changement en deux étapes, capuchons d'usure avec indicateur",
+  "V-блокировка, +# % контакт, +# % штифт, двухэтапная замена, колпачки износа с индикатором"
+ ],
+ "Minería de #–# t (TM# #–#, TM# #–#, TM#/# #–#, TM# #–#), palas de cables y dragalinas": [
+  "Mining #–# t (TM# #–#, TM# #–#, TM#/# #–#, TM# #–#), cable shovels and draglines",
+  "Bergbau #–# t (TM# #–#, TM# #–#, TM#/# #–#, TM# #–#), Schaufelradbagger und Baggerschaufel",
+  "Exploitation minière #–# t (TM# #–#, TM# #–#, TM#/# #–#, TM# #–#), pelles à câbles et draglines",
+  "Горнодобывающая промышленность #–# т (TM# #–#, TM# #–#, TM#/# #–#, TM# #–#), канатные лопаты и драглайны"
+ ],
+ "# piezas, reversibles. El cast lip es un # % más delgado, un # % más ligero y resiste un # % más de carga": [
+  "# pieces, reversible. Cast lip is # % thinner, # % lighter and withstands # % more load",
+  "# Teile, umkehrbar. Gegossene Lippe ist # % dünner, # % leichter und hält # % mehr Last aus",
+  "# pièces, réversible. La lèvre coulée est # % plus fine, # % plus légère et résiste # % plus de charge",
+  "# деталей, обратимый. Литая губа на # % тоньше, на # % легче и выдерживает на # % больше нагрузки"
+ ],
+ "Generación anterior, bulldozer / ripper, protectores": [
+  "Previous generation, bulldozer / ripper, guards",
+  "Vorherige Generation, Bulldozer / Ripper, Schutzvorrichtungen",
+  "Génération précédente, bulldozer / ripper, protecteurs",
+  "Предыдущее поколение, бульдозер / рыхлитель, защитники"
+ ],
+ "#. Diseños de diente: puntuación del catálogo (penetración / abrasión / impacto, escala #–#)": [
+  "#. Tooth designs: catalog score (penetration / abrasion / impact, scale #–#)",
+  "#. Zahndesigns: Katalogbewertung (Penetration / Verschleiß / Schlag, Skala #–#)",
+  "#. Conceptions de dents : score du catalogue (pénétration / abrasion / impact, échelle #–#)",
+  "#. Конструкции зубьев: оценка каталога (проникновение / абразия / удар, шкала #–#)"
+ ],
+ "Las puntuaciones se extrajeron de los PDF con": [
+  "Scores were extracted from PDFs with",
+  "Bewertungen wurden mit extrahiert aus PDFs",
+  "Les scores ont été extraits des PDF avec",
+  "Оценки были извлечены из PDF с помощью"
+ ],
+ "extraer-puntos.py": [
+  "extract-scores.py",
+  "extract-scores.py",
+  "extract-scores.py",
+  "extract-scores.py"
+ ],
+ "y están en": [
+  "and are in",
+  "und sind in",
+  "et sont dans",
+  "и находятся в"
+ ],
+ "ratings-extraidos.json": [
+  "ratings-extracted.json",
+  "ratings-extracted.json",
+  "ratings-extracted.json",
+  "ratings-extracted.json"
+ ],
+ "(Constr. # p.#): E #/#/#": [
+  "(Constr. # p.#): E #/#/#",
+  "(Konstr. # S.#): E #/#/#",
+  "(Constr. # p.#) : E #/#/#",
+  "(Конструкция # стр.#): E #/#/#"
+ ],
+ "(Minería # p.#): E #/#/#": [
+  "(Mining # p.#): E #/#/#",
+  "(Bergbau # S.#): E #/#/#",
+  "(Exploitation # p.#) : E #/#/#",
+  "(Горнодобывающая # стр.#): E #/#/#"
+ ],
+ "La regla que se lee en el catálogo: los diseños V y W (": [
+  "The rule read from the catalog: V and W designs (",
+  "Die aus dem Katalog gelesene Regel: V- und W-Designs (",
+  "La règle lue dans le catalogue : les conceptions V et W (",
+  "Правило, прочитанное из каталога: конструкции V и W ("
+ ],
+ "vector": [
+  "vector",
+  "Vektor",
+  "vecteur",
+  "вектор"
+ ],
+ ", en punta) penetran más pero tienen menos material. Los diseños X, EX y EXX llevan más masa y aguantan mejor la abrasión. PR, I y P están reforzados contra el impacto. U y E son el término medio.": [
+  ", at tip) penetrate more but have less material. X, EX and EXX designs carry more mass and withstand abrasion better. PR, I and P are reinforced against impact. U and E are the middle ground.",
+  ", an der Spitze) dringen tiefer ein, haben aber weniger Material. X-, EX- und EXX-Designs tragen mehr Masse und widerstehen Verschleiß besser. PR, I und P sind gegen Schlag verstärkt. U und E sind der Mittelweg.",
+  ", à la pointe) pénètrent plus mais ont moins de matériau. Les conceptions X, EX et EXX portent plus de masse et résistent mieux à l'abrasion. PR, I et P sont renforcés contre l'impact. U et E sont le juste milieu.",
+  ", на кончике) проникают глубже, но имеют меньше материала. Конструкции X, EX и EXX имеют большую массу и лучше сопротивляются абразии. PR, I и P усилены против удара. U и E — золотая середина."
+ ],
+ "#. El configurador MTG (configurator.mtgcorp.com)": [
+  "#. MTG configurator (configurator.mtgcorp.com)",
+  "#. MTG-Konfigurator (configurator.mtgcorp.com)",
+  "#. Configurateur MTG (configurator.mtgcorp.com)",
+  "#. Конфигуратор MTG (configurator.mtgcorp.com)"
+ ],
+ "Su flujo, leído del JS público:": [
+  "Its flow, read from public JS:",
+  "Sein Ablauf, gelesen aus öffentlichem JS:",
+  "Son flux, lu à partir du JS public :",
+  "Его поток, прочитанный из общедоступного JS:"
+ ],
+ "Tipo de máquina, fabricante y modelo, o bien el GET ya instalado.": [
+  "Machine type, manufacturer and model, or the already installed GET.",
+  "Maschinentyp, Hersteller und Modell oder das bereits installierte GET.",
+  "Type de machine, fabricant et modèle, ou le GET déjà installé.",
+  "Тип машины, производитель и модель или уже установленный GET."
+ ],
+ "Sistema y talla. Se elige HD o STD y la talla de GET, de # a #.": [
+  "System and size. Choose HD or STD and GET size, from # to #.",
+  "System und Größe. Wählen Sie HD oder STD und GET-Größe, von # bis #.",
+  "Système et taille. Choisissez HD ou STD et la taille GET, de # à #.",
+  "Система и размер. Выберите HD или STD и размер GET, от # до #."
+ ],
+ "Tipo de terreno.": [
+  "Terrain type.",
+  "Geländetyp.",
+  "Type de terrain.",
+  "Тип местности."
+ ],
+ "Diseño de diente, con la puntuación de penetración, abrasión e impacto, las dimensiones y el peso.": [
+  "Tooth design, with penetration, abrasion and impact score, dimensions and weight.",
+  "Zahndesign mit Penetrations-, Verschleiß- und Schlagbewertung, Abmessungen und Gewicht.",
+  "Conception de dent, avec score de pénétration, d'abrasion et d'impact, dimensions et poids.",
+  "Конструкция зуба с оценкой проникновения, абразии и удара, размерами и весом."
+ ],
+ "Los resultados vienen de": [
+  "Results come from",
+  "Ergebnisse stammen von",
+  "Les résultats proviennent de",
+  "Результаты получены из"
+ ],
+ "GET /api/app/machine-terrains/machine-terrain-results?ToothSize&MTGSystemId&MachineTypeID&TerrainId": [
+  "GET /api/app/machine-terrains/machine-terrain-results?ToothSize&MTGSystemId&MachineTypeID&TerrainId",
+  "GET /api/app/machine-terrains/machine-terrain-results?ToothSize&MTGSystemId&MachineTypeID&TerrainId",
+  "GET /api/app/machine-terrains/machine-terrain-results?ToothSize&MTGSystemId&MachineTypeID&TerrainId",
+  "GET /api/app/machine-terrains/machine-terrain-results?ToothSize&MTGSystemId&MachineTypeID&TerrainId"
+ ],
+ ", y la API exige iniciar sesión (OAuth). Por eso la tabla terreno → diseño de MTG no se puede leer sin cuenta.": [
+  ", and the API requires login (OAuth). That's why the terrain → tooth design table from MTG cannot be read without an account.",
+  ", und die API erfordert eine Anmeldung (OAuth). Deshalb kann die Tabelle Gelände → Zahndesign von MTG ohne Konto nicht gelesen werden.",
+  ", et l'API nécessite une connexion (OAuth). C'est pourquoi le tableau terrain → conception de dent de MTG ne peut pas être lu sans compte.",
+  ", и API требует входа (OAuth). Вот почему таблицу местность → конструкция зуба от MTG нельзя прочитать без учетной записи."
+ ],
+ "En el simulador se define el trabajo antes de elegir el equipo.": [
+  "In the simulator, work is defined before choosing equipment.",
+  "Im Simulator wird die Arbeit vor der Wahl der Ausrüstung definiert.",
+  "Dans le simulateur, le travail est défini avant de choisir l'équipement.",
+  "В симуляторе работа определяется перед выбором оборудования."
+ ],
+ "Se eligen país o mina, material y toneladas. Después se eligen excavadora, fijación y perfil. La puntuación de encaje es propia. El filtro por toneladas de máquina nunca certifica el montaje.": [
+  "Choose country or mine, material and tonnes. Then choose excavator, locking system and profile. Fit score is proprietary. Filtering by machine tonnes never certifies the assembly.",
+  "Wählen Sie Land oder Mine, Material und Tonnen. Wählen Sie dann Bagger, Schließsystem und Profil. Die Passform-Bewertung ist proprietär. Das Filtern nach Maschinentonnen zertifiziert die Montage nie.",
+  "Choisissez le pays ou la mine, le matériau et les tonnes. Ensuite, choisissez la pelle, le système de verrouillage et le profil. Le score d'ajustement est propriétaire. Le filtrage par tonnes de machine ne certifie jamais l'assemblage.",
+  "Выберите страну или шахту, материал и тонны. Затем выберите экскаватор, систему блокировки и профиль. Оценка соответствия является собственностью. Фильтрация по тоннам машины никогда не сертифицирует сборку."
+ ],
+ "#. Qué falta (pedir a MTG o medir en campo)": [
+  "#. What is missing (ask MTG or measure in field)",
+  "#. Was fehlt (MTG fragen oder vor Ort messen)",
+  "#. Ce qui manque (demander à MTG ou mesurer sur le terrain)",
+  "#. Что отсутствует (попросить у MTG или измерить на месте)"
+ ],
+ "Horas de vida reales por diseño y terreno, para calibrar": [
+  "Real service hours by design and terrain, to calibrate",
+  "Echte Betriebsstunden nach Design und Gelände zum Kalibrieren",
+  "Heures de service réelles par conception et terrain, pour calibrer",
+  "Реальные часы обслуживания по конструкции и местности для калибровки"
+ ],
+ "en": [
+  "in",
+  "in",
+  "dans",
+  "в"
+ ],
+ "model.js": [
+  "model.js",
+  "model.js",
+  "model.js",
+  "model.js"
+ ],
+ "Minutos reales de cambio por sistema y talla.": [
+  "Real minutes of change per system and size.",
+  "Echte Wechselminuten pro System und Größe.",
+  "Minutes réelles de changement par système et taille.",
+  "Реальные минуты изменения на систему и размер."
+ ],
+ "Tasas de pérdida y rotura, que se obtienen de los informes de Digging Insights (\"tiempo medio de sustitución GET\").": [
+  "Loss and breakage rates, obtained from Digging Insights reports (\"average GET replacement time\").",
+  "Verlust- und Bruchraten aus Digging Insights-Berichten (\"durchschnittliche GET-Austauschzeit\").",
+  "Taux de perte et de rupture, obtenus à partir des rapports Digging Insights (\"temps moyen de remplacement GET\").",
+  "Коэффициенты потерь и поломок, полученные из отчетов Digging Insights (\"среднее время замены GET\")."
+ ],
+ "Precio por talla.": [
+  "Price per size.",
+  "Preis pro Größe.",
+  "Prix par taille.",
+  "Цена за размер."
+ ],
+ "Acceso a la API del configurador, para obtener la tabla terreno → diseño recomendada.": [
+  "Access to the configurator API, to obtain the recommended terrain → design table.",
+  "Zugriff auf die Konfigurator-API, um die empfohlene Gelände → Design-Tabelle zu erhalten.",
+  "Accès à l'API du configurateur, pour obtenir le tableau terrain → conception recommandé.",
+  "Доступ к API конфигуратора для получения рекомендуемой таблицы местность → конструкция."
+ ],
+ "#. Interpretación de las campañas": [
+  "#. Interpretation of campaigns",
+  "#. Interpretation von Kampagnen",
+  "#. Interprétation des campagnes",
+  "#. Интерпретация кампаний"
+ ],
+ "Las nueve referencias describen frentes a cielo abierto. Las cifras de planta y las flotas publicadas dan contexto histórico. Un frente representa una sola excavadora con disponibilidad continua de camiones. La duración, densidad suelta, exigencias del material, condiciones atmosféricas y maquinaria equivalente son parámetros del ejercicio. No se modelan el acarreo completo, colas, limitación del motor por altitud ni la producción de toda la mina.": [
+  "The nine references describe open-pit faces. Plant figures and published fleets provide historical context. One face represents a single excavator with continuous truck availability. Duration, loose density, material demands, atmospheric conditions and equivalent machinery are exercise parameters. Full haulage, queues, engine limitation by altitude and whole-mine production are not modeled.",
+  "Die neun Referenzen beschreiben Tagebauabschnitte. Anlagenzahlen und veröffentlichte Flotten bieten historischen Kontext. Ein Abschnitt stellt einen einzelnen Bagger mit kontinuierlicher Lastwagenverfügbarkeit dar. Dauer, lockere Dichte, Materialanforderungen, atmosphärische Bedingungen und gleichwertige Maschinen sind Übungsparameter. Vollständiger Abtransport, Warteschlangen, Motorenbegrenzung durch Höhe und Produktion der gesamten Mine werden nicht modelliert.",
+  "Les neuf références décrivent des fronts à ciel ouvert. Les chiffres de l'usine et les flottes publiées fournissent un contexte historique. Un front représente un seul excavateur avec disponibilité continue des camions. La durée, la densité lâche, les exigences du matériau, les conditions atmosphériques et les machines équivalentes sont des paramètres d'exercice. Le transport complet, les files d'attente, la limitation du moteur par altitude et la production de toute la mine ne sont pas modélisés.",
+  "Девять ссылок описывают открытые карьеры. Цифры завода и опубликованные флоты предоставляют исторический контекст. Один забой представляет один экскаватор с постоянной доступностью грузовиков. Продолжительность, рыхлая плотность, требования материала, атмосферные условия и эквивалентное оборудование — это параметры упражнения. Полная перевозка, очереди, ограничение двигателя по высоте и производство всей шахты не моделируются."
+ ],
+ "La masa por pasada se calcula multiplicando volumen del cazo por factor de llenado y densidad suelta. Se recorta al espacio que queda en la caja y al objetivo por mover. Una palada parcial consume un ciclo completo.": [
+  "Mass per pass is calculated by multiplying bucket volume by fill factor and loose density. It is trimmed to the space remaining in the box and the target to move. A partial load consumes one full cycle.",
+  "Die Masse pro Durchgang wird berechnet, indem das Kastenvolumen mit dem Füllfaktor und der lockeren Dichte multipliziert wird. Sie wird auf den verbleibenden Platz in der Kiste und das zu bewegende Ziel gekürzt. Eine Teilladung verbraucht einen vollständigen Zyklus.",
+  "La masse par passage est calculée en multipliant le volume du godet par le facteur de remplissage et la densité lâche. Il est réduit à l'espace restant dans la boîte et à la cible à déplacer. Un chargement partiel consomme un cycle complet.",
+  "Масса за проход рассчитывается путем умножения объема ковша на коэффициент заполнения и рыхлую плотность. Он обрезается до оставшегося места в коробке и целевого перемещения. Частичная нагрузка потребляет один полный цикл."
+ ],
+ "El relevo por caja completa suma # s por defecto, ajustables. No se añade después del objetivo. Para mantenimiento se libera el frente con la carga parcial y la maniobra se incluye en la parada.": [
+  "Changeover for full bucket adds # s by default, adjustable. Not added after target. For maintenance the face is freed with partial load and maneuver is included in downtime.",
+  "Wechsel für volle Kiste addiert # s standardmäßig, einstellbar. Nicht nach Ziel hinzugefügt. Zur Wartung wird der Abschnitt mit Teilladung freigegeben und die Manöver sind in der Ausfallzeit enthalten.",
+  "Le changement pour un godet plein ajoute # s par défaut, ajustable. Non ajouté après la cible. Pour la maintenance, le front est libéré avec une charge partielle et la manœuvre est incluse dans l'arrêt.",
+  "Переключение для полного ковша добавляет # с по умолчанию, регулируется. Не добавляется после цели. Для обслуживания забой освобождается с частичной нагрузкой, а маневр включается в время простоя."
+ ],
+ "La vida del juego se mide en horas activas de corte. El modelo multiplica el desgaste de cada posición por # + # × u², donde u es la distancia al centro normalizada entre # y #. La primera esquina que llegue al umbral determina el cambio completo. Los valores del perfil son ilustrativos.": [
+  "Game life is measured in active cutting hours. The model multiplies wear at each position by # + # × u², where u is distance to center normalized between # and #. The first corner reaching threshold determines full change. Profile values are illustrative.",
+  "Die Spiellebensdauer wird in aktiven Schneidstunden gemessen. Das Modell multipliziert den Verschleiß an jeder Position mit # + # × u², wobei u der auf # bis # normalisierte Abstand zur Mitte ist. Die erste Ecke, die den Schwellenwert erreicht, bestimmt den vollständigen Wechsel. Profilwerte sind illustrativ.",
+  "La durée de vie du jeu est mesurée en heures de coupe actives. Le modèle multiplie l'usure à chaque position par # + # × u², où u est la distance au centre normalisée entre # et #. Le premier coin atteignant le seuil détermine le changement complet. Les valeurs de profil sont illustratives.",
+  "Срок службы игры измеряется в активных часах резки. Модель умножает износ в каждой позиции на # + # × u², где u — расстояние до центра, нормализованное между # и #. Первый угол, достигающий порога, определяет полное изменение. Значения профиля иллюстративны."
+ ],
+ "El coste de la campaña incluye el juego inicial completo, reposiciones, máquina con operador durante corte, espera y mantenimiento, y coste esperado de incidentes de trituración. No incluye transporte, adaptación de labio, valor residual, coste del sensor ni monetización de lesiones. Para aislar la influencia de la trituradora se puede poner su coste a cero.": [
+  "Campaign cost includes full initial set, replacements, machine with operator during cutting, waiting and maintenance, and expected cost of crusher incidents. Does not include transport, lip adaptation, residual value, sensor cost or injury monetization. To isolate crusher influence, set its cost to zero.",
+  "Die Kampagnenkosten umfassen den vollständigen Anfangssatz, Ersatzteile, Maschine mit Bediener während des Schneidens, Wartezeit und Wartung sowie erwartete Kosten für Brecherausfälle. Beinhaltet nicht Transport, Lippenanpassung, Restwert, Sensorkosten oder Verletzungsmonetarisierung. Um den Brechereinfluss zu isolieren, setzen Sie seine Kosten auf Null.",
+  "Le coût de la campagne comprend l'ensemble initial complet, les remplaçants, la machine avec opérateur pendant la coupe, l'attente et la maintenance, et le coût attendu des incidents de concasseur. N'inclut pas le transport, l'adaptation des lèvres, la valeur résiduelle, le coût du capteur ou la monétisation des blessures. Pour isoler l'influence du concasseur, réglez son coût à zéro.",
+  "Стоимость кампании включает полный начальный набор, замены, машину с оператором во время резки, ожидание и обслуживание, а также ожидаемую стоимость инцидентов дробилки. Не включает транспорт, адаптацию губы, остаточную стоимость, стоимость датчика или монетизацию травм. Чтобы изолировать влияние дробилки, установите его стоимость на ноль."
+ ],
+ "Los incidentes del registro se sortean para la escena. El coste y los minutos no programados se calculan con valores esperados en todas las alternativas. El riesgo de lesiones no procede de tasas medidas por marca. Ninguna cifra sustituye una evaluación de seguridad.": [
+  "Incident log entries are randomized for the scene. Unscheduled cost and minutes are calculated with expected values across all alternatives. Injury risk does not derive from brand-measured rates. No figure replaces a safety assessment.",
+  "Vorfallprotokolleinträge werden für die Szene randomisiert. Ungeplante Kosten und Minuten werden mit Erwartungswerten über alle Alternativen berechnet. Verletzungsrisiko ergibt sich nicht aus markengem essenen Quoten. Keine Zahl ersetzt eine Sicherheitsbewertung.",
+  "Les entrées du journal des incidents sont randomisées pour la scène. Le coût et les minutes non planifiés sont calculés avec des valeurs attendues sur toutes les alternatives. Le risque de blessure ne provient pas des taux mesurés par marque. Aucun chiffre ne remplace une évaluation de sécurité.",
+  "Записи журнала инцидентов рандомизированы для сцены. Незапланированные затраты и минуты рассчитываются с ожидаемыми значениями по всем альтернативам. Риск травм не вытекает из измеренных брендом ставок. Ни одна цифра не заменяет оценку безопасности."
+ ],
+ "Las fichas estiman t/h con dientes nuevos y coste de desgaste por # t para un juego completo. La comparación A/B integra la evolución del filo, los cambios y la última carga de la campaña. El precio de equilibrio es el coste de A menos máquina y daños de B, dividido por las unidades esperadas de B.": [
+  "Sheets estimate t/h with new bucket teeth and wear cost per # t for a complete set. A/B comparison integrates edge evolution, changes, and final campaign load. Break-even price is cost of A minus machine and damage of B, divided by expected units of B.",
+  "Blätter schätzen t/h mit neuen Schaufelbaggerzähnen und Verschleißkosten pro # t für einen kompletten Satz. Der A/B-Vergleich integriert Kantenentwicklung, Änderungen und endgültige Kampagnenlast. Der Break-Even-Preis ist die Kosten von A minus Maschine und Schaden von B, dividiert durch erwartete Einheiten von B.",
+  "Les fiches estiment t/h avec des dents de godet neuves et un coût d'usure par # t pour un ensemble complet. La comparaison A/B intègre l'évolution du tranchant, les changements et la charge finale de la campagne. Le prix d'équilibre est le coût de A moins machine et dommages de B, divisé par les unités attendues de B.",
+  "Листы оценивают т/ч с новыми зубьями ковша и стоимостью износа на # т для полного набора. Сравнение A/B интегрирует эволюцию кромки, изменения и окончательную нагрузку кампании. Цена безубыточности — это стоимость A минус машина и повреждение B, разделенные на ожидаемые единицы B."
+ ],
+ "El motor usa el clima medio de cada país para comparar a igualdad de condiciones. A ×# se muestra cada ciclo. En velocidades superiores se muestran maniobras representativas. El registro del gráfico reúne hasta cuatro juegos recientes con muestras cada # ciclos y antes y después de cada parada.": [
+  "The engine uses average climate for each country to compare on equal terms. At ×# is shown each cycle. At higher speeds representative maneuvers are shown. Graph log gathers up to four recent sets with samples every # cycles and before and after each stop.",
+  "Die Engine verwendet durchschnittliches Klima für jedes Land zum Vergleich unter gleichen Bedingungen. Bei ×# wird jeder Zyklus angezeigt. Bei höheren Geschwindigkeiten werden repräsentative Manöver angezeigt. Graphenprotokoll sammelt bis zu vier aktuelle Sätze mit Proben alle # Zyklen und vor und nach jedem Stopp.",
+  "Le moteur utilise le climat moyen de chaque pays pour comparer à égalité. À ×# est affiché chaque cycle. À des vitesses plus élevées, les manœuvres représentatives sont affichées. Le journal graphique rassemble jusqu'à quatre ensembles récents avec des échantillons tous les # cycles et avant et après chaque arrêt.",
+  "Двигатель использует среднее климатическое условие каждой страны для сравнения на равных условиях. При ×# отображается каждый цикл. На более высоких скоростях показаны репрезентативные маневры. Журнал графиков собирает до четырех последних наборов с образцами каждые # циклов и до и после каждой остановки."
+ ],
+ "#. Comparación de fabricantes": [
+  "#. Manufacturer comparison",
+  "#. Herstellervergleich",
+  "#. Comparaison des fabricants",
+  "#. Сравнение производителей"
+ ],
+ "ESCO publica perfiles del sistema Ultralok para excavadoras de # a # t. El ejercicio incluye S, A, AP, P, T, R y H. Bradken publica tres familias Zenith Plate Lip para excavadoras hidráulicas, EP, EPL y EHD, y cita unos dos minutos por punta. La agrupación de # a # t para Zenith sirve para explorar las máquinas mineras del simulador. Hay que confirmar cada aplicación.": [
+  "ESCO publishes Ultralok system profiles for excavators # to # t. Exercise includes S, A, AP, P, T, R and H. Bradken publishes three Zenith Plate Lip families for hydraulic excavators, EP, EPL and EHD, and cites about two minutes per tip. Grouping # to # t for Zenith serves to explore simulator mining machines. Confirm each application.",
+  "ESCO veröffentlicht Ultralok-Systemprofile für Bagger # bis # t. Übung umfasst S, A, AP, P, T, R und H. Bradken veröffentlicht drei Zenith Plate Lip-Familien für Hydraulikbagger, EP, EPL und EHD, und nennt etwa zwei Minuten pro Spitze. Gruppierung # bis # t für Zenith dient zur Erkundung von Simulator-Bergbaumaschinen. Bestätigen Sie jede Anwendung.",
+  "ESCO publie des profils de système Ultralok pour les excavateurs # à # t. L'exercice comprend S, A, AP, P, T, R et H. Bradken publie trois familles Zenith Plate Lip pour les excavateurs hydrauliques, EP, EPL et EHD, et cite environ deux minutes par pointe. Le groupage # à # t pour Zenith sert à explorer les machines minières du simulateur. Confirmez chaque application.",
+  "ESCO публикует профили системы Ultralok для экскаваторов # на # т. Упражнение включает S, A, AP, P, T, R и H. Bradken публикует три семейства Zenith Plate Lip для гидравлических экскаваторов, EP, EPL и EHD и указывает примерно две минуты на наконечник. Группировка # на # т для Zenith служит для изучения горнодобывающих машин симулятора. Подтвердите каждое приложение."
+ ],
+ "Las puntuaciones de ESCO y Bradken se asignan por analogía de perfil. Los precios, tasas de fallo, retención de filo y vida en servicio se deben contrastar mediante ensayos con material, pala, turno y criterio de retirada comparables. Los valores de catálogo de MTG tampoco equivalen a horas de trabajo. La talla TWINMET se aproxima por peso. Las gamas se solapan y se debe confirmar el labio instalado. El catálogo de minería recoge un labio TM# de cinco posiciones para PC#. Para la R # se usan seis como hipótesis de trabajo.": [
+  "ESCO and Bradken scores are assigned by profile analogy. Prices, failure rates, edge retention and service life must be verified through testing with comparable material, bucket, shift and retirement criteria. MTG catalog values do not equal work hours either. TWINMET size is approximated by weight. Ranges overlap and installed lip must be confirmed. Mining catalog lists a TM# lip in five positions for PC#. For R # six are used as working hypothesis.",
+  "ESCO- und Bradken-Werte werden durch Profilanalogie zugewiesen. Preise, Ausfallquoten, Kantenretention und Lebensdauer müssen durch Tests mit vergleichbarem Material, Schaufel, Schicht und Ruhestandskriterien überprüft werden. MTG-Katalogwerte entsprechen auch nicht gleich Arbeitsstunden. TWINMET-Größe wird nach Gewicht angenähert. Bereiche überlappen sich und installierter Lippenschliff muss bestätigt werden. Bergbaukatalog listet einen TM#-Lippenschliff in fünf Positionen für PC# auf. Für R # werden sechs als Arbeitshypothese verwendet.",
+  "Les scores ESCO et Bradken sont attribués par analogie de profil. Les prix, les taux de défaillance, la rétention des arêtes et la durée de vie en service doivent être vérifiés par des essais avec un matériau, un godet, un quart et des critères de retraite comparables. Les valeurs du catalogue MTG ne correspondent pas non plus aux heures de travail. La taille TWINMET est approximée par le poids. Les plages se chevauchent et la lèvre installée doit être confirmée. Le catalogue minier répertorie une lèvre TM# en cinq positions pour PC#. Pour R # six sont utilisés comme hypothèse de travail.",
+  "Оценки ESCO и Bradken назначаются по аналогии профиля. Цены, коэффициенты отказов, удержание кромки и срок службы должны быть проверены путем испытаний с сравнимым материалом, ковшом, сменой и критериями выхода на пенсию. Значения каталога MTG также не равны рабочим часам. Размер TWINMET приблизительно по весу. Диапазоны перекрываются и установленная кромка должна быть подтверждена. Каталог горнодобычи содержит кромку TM# в пяти позициях для PC#. Для R # шесть используются как рабочая гипотеза."
+ ],
+ "#. Fotografías y producción nacional": [
+  "#. Photographs and national production",
+  "#. Fotografien und nationale Produktion",
+  "#. Photographies et production nationale",
+  "#. Фотографии и национальное производство"
+ ],
+ "Las fichas de país muestran una explotación representativa y una estadística nacional independiente. La cuota divide la producción minera nacional estimada de # entre el total mundial redondeado del mismo producto y año en Mineral Commodity Summaries # del USGS. La ficha enlaza la tabla usada. La foto ampliada identifica al autor, la licencia y el original.": [
+  "Country sheets show a representative mine and independent national statistics. Share divides estimated national mining production of # by rounded world total of same product and year in USGS Mineral Commodity Summaries #. Sheet links the table used. Enlarged photo identifies author, license and original.",
+  "Länderblätter zeigen einen repräsentativen Bergbau und unabhängige nationale Statistiken. Der Anteil teilt die geschätzte nationale Bergbauproduktion von # durch die gerundete Weltsumme desselben Produkts und Jahres in USGS Mineral Commodity Summaries #. Das Blatt verlinkt die verwendete Tabelle. Das vergrößerte Foto identifiziert Autor, Lizenz und Original.",
+  "Les fiches pays montrent une mine représentative et des statistiques nationales indépendantes. La part divise la production minière nationale estimée de # par le total mondial arrondi du même produit et année dans USGS Mineral Commodity Summaries #. La fiche relie le tableau utilisé. La photo agrandie identifie l'auteur, la licence et l'original.",
+  "Листы страны показывают репрезентативный рудник и независимую национальную статистику. Доля делит предполагаемое национальное горнодобывающее производство # на округленный мировой итог того же продукта и года в USGS Mineral Commodity Summaries #. Лист связывает используемую таблицу. Увеличенное фото определяет автора, лицензию и оригинал."
+ ],
+ "Los datos de cada explotación sirven de contexto. El frente, la selección de maquinaria, las cargas, el clima y la campaña son ejercicios editables. El clima usa el perfil genérico del país. Las imágenes no determinan propiedades del material.": [
+  "Data from each mine serves as context. Working face, machinery selection, loads, climate and campaign are editable exercises. Climate uses the country's generic profile. Images do not determine material properties.",
+  "Daten aus jedem Bergbau dienen als Kontext. Arbeitsfläche, Maschinenauswahl, Lasten, Klima und Kampagne sind bearbeitbare Übungen. Das Klima verwendet das generische Profil des Landes. Bilder bestimmen keine Materialeigenschaften.",
+  "Les données de chaque mine servent de contexte. La face de travail, la sélection des machines, les charges, le climat et la campagne sont des exercices modifiables. Le climat utilise le profil générique du pays. Les images ne déterminent pas les propriétés du matériau.",
+  "Данные из каждого рудника служат контекстом. Рабочая поверхность, выбор машин, нагрузки, климат и кампания — это редактируемые упражнения. Климат использует универсальный профиль страны. Изображения не определяют свойства материала."
+ ],
+ "mining-technology.com ↗": [
+  "mining-technology.com ↗",
+  "mining-technology.com ↗",
+  "mining-technology.com ↗",
+  "mining-technology.com ↗"
+ ],
+ "atalayamining.com ↗": [
+  "atalayamining.com ↗",
+  "atalayamining.com ↗",
+  "atalayamining.com ↗",
+  "atalayamining.com ↗"
+ ],
+ "en.wikipedia.org ↗": [
+  "en.wikipedia.org ↗",
+  "en.wikipedia.org ↗",
+  "en.wikipedia.org ↗",
+  "en.wikipedia.org ↗"
+ ]
+}
