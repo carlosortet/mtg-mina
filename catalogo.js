@@ -1,7 +1,7 @@
-import {RIVALES} from './competencia.js'
+import {RIVALES} from './competencia.js?v=29bdc2d1a761'
 // v13 · Catálogo técnico: infografía de sistemas de fijación, arte de dientes y mapa de posicionamiento.
 // (D) = dato publicado por MTG (catálogos/flyers en data/mtg-mina/fuentes) · (W) = contrastado en fuentes web (model.js FUENTES_WEB) · (S) = supuesto del modelo.
-import {tallaTwinmet,disenosPara,minutos,riesgoDiente,SISTEMAS,DISENOS,diente,ciclo,estado,reparto,encaje,TERRENOS,advertencias,sistemasPara} from './model.js'
+import {tallaTwinmet,disenosPara,minutos,riesgoDiente,SISTEMAS,DISENOS,diente,ciclo,estado,reparto,encaje,TERRENOS,advertencias,sistemasPara} from './model.js?v=29bdc2d1a761'
 
 const f0=(v,d=0)=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d})
 export const COLSIS={ultralok:'#008477',zenith:'#ac5315',comet:'#f2ae1c',starmet:'#2f8fd8',veemet:'#cd003a',twinmet:'#7a4fd0',martillo:'#7d858c'}
