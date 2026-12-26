@@ -3,10 +3,10 @@ import {motores} from './flota.js'
 import {perspectiva} from './perfiles.js'
 import {fotoLugar,estadistica} from './fotos.js'
 import {preguntas} from './faq.js'
-import {disenosPara,tallaTwinmet,avisoInsights} from './model.js'
+import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js'
 import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js'
 import {RIVALES,criterio} from './competencia.js'
-import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,factorClima,pAccidente} from './model.js'
+import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js'
 import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js'
 import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js'
 const $=id=>document.getElementById(id)
@@ -38,16 +38,27 @@ document.addEventListener('click',e=>{
  if(a){e.preventDefault();const im=a.querySelector('img')
    verImagen(im.src,im.alt,`© MTG · <a href="${a.href}" target="_blank" rel="noopener">Página del fabricante ↗</a>`)}
 })
+function pintarFAQ(todas=false){
+ const fase=vista==='simulacion'?8:vista==='comparar'?9:numPaso
+ $('faqLista').innerHTML=preguntas(c,ORIGEN,fase,todas)
+ $('faq').scrollTop=0
+}
+$('faqLista').onclick=e=>{
+ const b=e.target.closest('[data-todas]')
+ if(!b)return
+ pintarFAQ(b.dataset.todas==='1')
+ $('faqLista').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
 $('abrirFAQ').onclick=()=>{
  if(jugando){jugando=false;pintaPlay()}
- $('faqLista').innerHTML=preguntas(c,ORIGEN)
+ pintarFAQ()
  $('faq').showModal();$('faq').scrollTop=0
 }
 const fmt=(v,d=0)=>v.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d})
 const horas=h=>h===0?'0 min':h>0&&h<1/120?'<1 min':h<1?fmt(h*60)+' min':h<48?fmt(h,1)+' h':fmt(h/24,1)+' días'
 
 // ---------- configuración (en la URL para poder compartirla) ----------
-const campos=['relevo','densidad','objetivo','n','cazo','umbral','contenedor','coste_hora','coste_trituradora','coste_diente','acc']
+const campos=['limiteCarga','maniobra','riesgoBase','riesgoSensor','tarifaSensor','relevo','densidad','objetivo','n','cazo','umbral','contenedor','coste_hora','coste_trituradora','coste_diente','acc']
 const codigo=o=>o.sistema+'.'+o.diseno
 const etq=o=>SISTEMAS[o.sistema].nombre+' '+o.diseno
 const opcion=id=>{const [sistema,diseno]=id.split('.');return {sistema,diseno}}
@@ -78,7 +89,8 @@ try{
     input.value=h[k]
     if(input.validity.valid && input.valueAsNumber===h[k])c[k]=h[k]
   }
-  if(typeof h.insights==='boolean')c.insights=h.insights
+  if(typeof h.insights==='boolean')c.insights=h.insights&&insightsCompatible(c)
+  if(typeof h.clima==='string'&&Object.hasOwn(TIEMPOS,h.clima))c.clima=h.clima
   if([10,60,600,3600,14400,86400].includes(h.vel))c.vel=h.vel
   if([...$('horizonte').options].some(o=>+o.value===h.horizonte))c.horizonte=h.horizonte
   if(disponible(h.a))fija=h.a
@@ -156,9 +168,9 @@ function dienteSVG(k,[,p,a,i]){
 function pintaMaquinas(){
   const nominal=(k,m)=>{
     const base=k===c.maquina?c:{...desdeMaquina(k),...ajustesMina(c.mina,k)}
-    const {t,seg}=capacidad({...m,cazo:base.cazo},{...TERRENOS[c.terreno],dens:c.densidad})
-    const pasadas=Math.ceil(base.contenedor/t),th=3600*base.contenedor/(pasadas*seg/factorClima(c.pais)+c.relevo)
-    return {t,th,pasadas,dias:c.objetivo/th/24}
+    const {t,seg,volumen}=capacidad(base,{...TERRENOS[c.terreno],dens:c.densidad})
+    const pasadas=Math.ceil(base.contenedor/t),th=3600*base.contenedor/(pasadas*(seg/ritmo(c)+base.maniobra)+c.relevo)
+    return {t,th,pasadas,volumen,seg:seg/ritmo(c)+base.maniobra,dias:c.objetivo/th/24}
   }
   const lista=Object.entries(MAQUINAS).map(([id,m])=>{
     const v=nominal(id,m)
@@ -172,6 +184,11 @@ function pintaMaquinas(){
    <span class="barraMaq"><i style="width:${100*th/max}%"></i></span>
    <small>${fmt(dias,2)} días · ${pasadas} paladas/camión</small></button>`).join('')
   const m=MAQUINAS[c.maquina],k=nominal(c.maquina,m),resto=c.contenedor-k.t*(k.pasadas-1)
+  $('maniobraOut').textContent='+'+c.maniobra+' s'
+  $('estadoCarga').textContent=m.nombre+' · '+k.pasadas+' paladas/camión · '+fmt(k.th)+' t/h'
+  $('detalleCarga').innerHTML=`<strong>${fmt(Math.min(k.t,c.contenedor),2)} t · ${fmt(k.seg,1)} s</strong>
+    <span>${k.t>c.contenedor?'Límite del camión':k.t<k.volumen?'Límite de carga neta':'Llenado nominal al 90 %'}</span>
+    <small>Última palada · ${fmt(resto,2)} t · ${fmt(resto/k.t*100)} %</small>`
   const cargas=Array.from({length:Math.min(24,k.pasadas)},(_,i)=>`<i style="--pct:${i===Math.min(24,k.pasadas)-1?100*resto/k.t:100}%"></i>`).join('')
   $('fichaMaq').innerHTML=`<div class="blueprint"><span>Ficha técnica</span><strong>${m.nombre}</strong>${maqSVG(m,{cotas:true})}</div>
    <dl class="ft"><dt>${m.tipo}</dt><dd>${fmt(m.peso,1)} t · ${fmt(m.kw)} kW</dd>
@@ -195,7 +212,7 @@ $('minas').onclick=e=>{
  for(const k of numeros)errorCampo(k,'')
  const sistema=ref.sistema||'twinmet',frente={...c,terreno,...desdeMaquina(maquina)}
  const diseno=disenosPara(sistema,frente.peso).slice().sort((a,b)=>advertencias(frente,sistema,a).length-advertencias(frente,sistema,b).length||encaje(frente,sistema,b)-encaje(frente,sistema,a))[0]
- cambia({...desdeMaquina(maquina),...ajustesMina(m,maquina),mina:m,pais,terreno,densidad:TERRENOS[terreno].dens,objetivo,sistema,diseno},true)
+ cambia({...desdeMaquina(maquina),...ajustesMina(m,maquina),mina:m,pais,clima:'',terreno,densidad:TERRENOS[terreno].dens,objetivo,sistema,diseno},true)
 }
 for(const id of ['pais','minas'])$(id).addEventListener('click',e=>{
  if(e.isTrusted&&e.detail>0&&matchMedia('(max-width:900px)').matches)$('sitio').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -209,8 +226,8 @@ function pintarLugar(){
  for(const b of $('minas').children)b.setAttribute('aria-pressed',b.dataset.mina===c.mina)
  $('sitio').innerHTML=`<button class="verLugar" aria-label="Ampliar foto y ver créditos"><img src="${f.src}" alt="${f.pie}" style="object-position:50% ${c.mina==='antamina'?65:50}%"><span>${f.pie} <b>Ampliar ⤢</b></span></button><div class="sitioTxt"><small>${m?'MINA DE REFERENCIA · '+P.nombre:'ESCENARIO GENÉRICO'}</small><h3>${lugar()}</h3><span>${zona}</span>
  ${m?`<p>${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">Fuente ↗</a></p><p><b>Ejercicio editable</b> · ${T.nombre} · ${fmt(c.objetivo)} t · ${MAQUINAS[c.maquina].nombre} · camión de ${c.contenedor} t. La flota y el desgaste se simulan.</p>`:estadistica(c.pais)}
- <div id="climaPais"><div class="clima">${Object.entries(P.clima).sort((a,b)=>b[1]-a[1]).map(([k,p])=>`<span>${TIEMPOS[k].icono} ${TIEMPOS[k].nombre} <b>${fmt(p/tot*100)} %</b></span>`).join('')}</div>
- <small>Clima simulado · ritmo medio del ${fmt(factorClima(c.pais)*100,1)} %</small></div></div>`
+ <div id="climaPais"><div class="clima">${Object.entries(c.clima?{[c.clima]:tot}:P.clima).sort((a,b)=>b[1]-a[1]).map(([k,p])=>`<span>${TIEMPOS[k].icono} ${TIEMPOS[k].nombre} <b>${fmt(p/tot*100)} %</b></span>`).join('')}</div>
+ <small>Clima simulado · ritmo medio del ${fmt(ritmo(c)*100,1)} %</small></div></div>`
  const boton=$('sitio').querySelector('.verLugar')
  boton.onclick=()=>verImagen(f.src,f.pie,f.credito)
  boton.querySelector('img').onerror=()=>{boton.outerHTML=paisaje(P)}
@@ -232,10 +249,29 @@ function galeria(sis,max=99){
 $('terreno').innerHTML=Object.entries(TERRENOS).map(([k,t])=>`<button class="carta" role="radio" data-k="${k}"><b>${t.nombre}</b>
   <span class="req">P ${puntos(t.pen,'p')} A ${puntos(t.abr,'a')} I ${puntos(t.imp,'i')}</span></button>`).join('')
 
+for(const [k,t] of Object.entries(TIEMPOS))$('clima').add(new Option(t.nombre,k))
+$('clima').onchange=e=>cambia({clima:e.target.value})
+function sensorUI(){
+ const activo=conSensor(c),apto=insightsCompatible(c)
+ $('insights').checked=activo
+ $('insights').disabled=!apto
+ $('notaSensor').textContent=apto?'Confirma la talla y la referencia del adaptador antes de comprar.':'Disponible en el simulador para VEEMET y TWINMET.'
+ $('datosSensor').hidden=!activo
+ $('basePlan').value=c.riesgoBase
+ $('basePlanOut').textContent=$('riesgoBaseOut').textContent=c.riesgoBase+' %'
+ $('riesgoSensorOut').textContent=c.riesgoSensor+' %'
+ if(!activo)return
+ const r=prevision(),{neto,equilibrio,sin,con}=balanceSensor(c,r)
+ $('efectoSensor').innerHTML=`<div><small>Sin detección</small><b>${fmt(sin,2)} €</b></div>
+ <div><small>Con detección</small><b>${fmt(con,2)} €</b></div>
+ <div><small>Tarifa de equilibrio</small><b>${fmt(equilibrio,2)} €/h</b></div>
+ <div><small>Saldo al objetivo</small><b>${neto>0?'+':''}${fmt(neto,2)} €</b></div>`
+}
 function pintarConfig(){
   pintaMaquinas()
   for(const k of campos)if(!$(k).hasAttribute('aria-invalid') && $(k)!==document.activeElement)$(k).value=c[k]
-  $('insights').checked=!!c.insights
+  $('clima').value=c.clima
+  sensorUI()
   $('nOut').textContent=c.n;$('cazoOut').textContent=fmt(c.cazo,2)+' m³';$('umbralOut').textContent=c.umbral+' %'
   for(const b of $('terreno').children)b.setAttribute('aria-checked',b.dataset.k===c.terreno)
   $('terrenoNota').textContent=TERRENOS[c.terreno].nota
@@ -327,7 +363,7 @@ let vista='previa',numPaso=1
 const porId=id=>document.querySelector('#'+id+' h2')
 function navegar(id,n=numPaso,focus=true){
   if(id!=='simulacion' && jugando){jugando=false;pintaPlay()}
-  if(vista==='simulacion'&&id!==vista){pararVuelo();sonido.detener()}
+  if(vista==='simulacion'&&id!==vista){cerrarGET();pararVuelo();sonido.detener()}
   vista=id
   for(const [i,x] of ['previa','simulacion','comparar'].entries()){
     $(x).hidden=x!==id
@@ -369,7 +405,7 @@ function pintaMenu(){
   }
 }
 function irPaso(n){
-  if(n>3&&!validar(['objetivo']))return
+  if(n>3&&!validar(['objetivo',...(n>4?['limiteCarga']:[]),...(n>5?['tarifaSensor']:[])]))return
   navegar('previa',n)
 }
 document.querySelector('.menu').onclick=e=>{
@@ -383,6 +419,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a')
   if(!b)return
   if(b.dataset.step)irPaso(+b.dataset.step)
+  if(b.id==='editarSensor'&&numPaso===5)$('compatSensor').closest('section').scrollIntoView({block:'center'})
   if(b.closest('#subpasos')){e.preventDefault();irPaso(+b.hash.slice(2))}
   if(b.matches('.compare') && validar())navegar('comparar')
   if(b.matches('.pin') && validar())fijar()
@@ -390,7 +427,7 @@ document.addEventListener('click',e=>{
 })
 function cambiaMaquina(k){
   elegirMaquina(k)
-  for(const id of ['contenedor','coste_hora','coste_trituradora','coste_diente'])errorCampo(id,'')
+  for(const id of ['limiteCarga','tarifaSensor','contenedor','coste_hora','coste_trituradora','coste_diente'])errorCampo(id,'')
   cambia({},true)
 }
 function cambia(patch,maquina=false){
@@ -398,6 +435,8 @@ function cambia(patch,maquina=false){
   if(!maquina&&!keys.length)return
   const foco=document.activeElement,grupo=foco.parentElement?.id
   Object.assign(c,patch)
+  if(!insightsCompatible(c))c.insights=false
+  if(!c.insights)errorCampo('tarifaSensor','')
   if(maquina||keys.some(k=>!['sistema','diseno','horizonte'].includes(k))){
     if(fija)$('pinStatus').textContent='Han cambiado las condiciones del trabajo. Vuelve a fijar A para comparar en las nuevas condiciones.'
     fija=''
@@ -424,8 +463,10 @@ function comprobar(k){
 function validar(ids=numeros){
   const k=ids.find(x=>!comprobar(x))
   if(!k)return true
-  if(k!=='objetivo')$('ajustes').open=true
-  navegar('previa',k==='objetivo'?3:7)
+  const n=k==='objetivo'?3:k==='limiteCarga'?4:k==='tarifaSensor'?5:7
+  if(n===4)$('ajusteEquipo').open=true
+  if(n===7)$('ajustes').open=true
+  navegar('previa',n)
   $(k).focus()
   return false
 }
@@ -433,8 +474,9 @@ for(const k of campos)$(k).oninput=()=>{
   if(numeros.includes(k)&&!comprobar(k))return
   cambia({[k]:$(k).valueAsNumber})
 }
+$('basePlan').oninput=e=>cambia({riesgoBase:e.target.valueAsNumber})
 $('insights').onchange=e=>cambia({insights:e.target.checked})
-$('pais').onclick=e=>{const b=e.target.closest('[data-k]');if(b)cambia({pais:b.dataset.k,mina:''})}
+$('pais').onclick=e=>{const b=e.target.closest('[data-k]');if(b)cambia({pais:b.dataset.k,mina:'',clima:''})}
 for(const id of ['terreno','sistema'])$(id).onclick=e=>{
   const b=e.target.closest('[data-k]')
   if(!b||b.disabled||b.dataset.k===c[id])return
@@ -543,8 +585,42 @@ function ponEtapa(e){
 function pintaPlay(){const p=$('play');p.textContent=jugando?'❚❚':'▶';p.classList.toggle('listo',etapa==='prep')
   p.setAttribute('aria-label',etapa==='prep'?'Poner en marcha':jugando?'Pausar':'Continuar')
   $('estadoTxt').textContent=etapa==='prep'?'Preparado: pulsa ▶ para arrancar':etapa==='fin'?'Simulación terminada':jugando?'Simulando':'En pausa'}
+let avisosGET=0,ultimoGET=null,temporizadorGET
+function cerrarGET(){
+ clearTimeout(temporizadorGET)
+ $('alertaGET').hidden=true
+}
+function mostrarGET(evento,sonar=true){
+ cerrarGET()
+ const prueba=!evento
+ const resultado=prueba?'Sin impacto en el cálculo ni en el registro.':evento.resultado
+ $('alertaGET').classList.toggle('prueba',prueba)
+ $('alertaGET').hidden=false
+ $('textoGET').innerHTML=`<small>GET DETECTION · ${prueba?'Prueba de aviso':evento.hora}</small>
+ <b>Desprendimiento detectado</b><span>Alerta visual y acústica en menos de 3 s</span><strong>${resultado}</strong>`
+ if(sonar&&sonido.on){
+   sonido.abrir()
+   if(sonido.ctx)for(const d of [0,.24])sonido.tono(920,sonido.ctx.currentTime+d,.15,'sine',.065)
+ }
+ temporizadorGET=setTimeout(cerrarGET,10000)
+}
+function alarmaPerdida(e){
+ const resultado=e.tri?'La pieza ha llegado a la trituradora':'Pieza recuperada antes de la trituradora'
+ ultimoGET={hora:reloj(s.t).txt,resultado}
+ $('estadoGET').textContent='Avisos de pérdida · '+(++avisosGET)+' · '+ultimoGET.hora
+ $('ultimoGET').hidden=false
+ anota('mal','GET DETECTION · Desprendimiento detectado',resultado+' · Cambio no planificado')
+ mostrarGET(ultimoGET)
+}
+$('cerrarGET').onclick=cerrarGET
+$('pruebaGET').onclick=()=>mostrarGET(null)
+$('ultimoGET').onclick=()=>mostrarGET(ultimoGET,false)
 function reiniciar(){
   pararVuelo();sonido.detener()
+  cerrarGET();avisosGET=0;ultimoGET=null
+  $('monitorGET').hidden=!conSensor(c)
+  $('estadoGET').textContent='Sensor activo'
+  $('ultimoGET').hidden=true
   anim=faseVista=ultimoCamion=vuelo=nEvento=esperaVisual=0;siguiente=3;proximoEvento=7;antesCambio=[];$('cursorHist').value=100
   monton=voladura=null;mordida=fasePrev=0;nVoladuras=1;humo=[];piedras=[];climaPrev=''
   s=estado(c);ev=ciclo(c,s);fase=0;pausa=0;pausaReal=0;cont=0;camion=0;caida=[];log=[];amb=null;fuegos=null;cohetes=[];herido=false
@@ -648,7 +724,8 @@ function avanza(segSim,dtReal){
           anota('ok','Relevo de camiones',`${c.contenedor} t enviadas · ${fmt(s.contenedores)} completos · ${c.relevo} s por maniobra`)
         }
       }
-      if(e.perdido||e.roto)anota('mal',e.roto?'Diente roto por impacto':'Diente perdido',(e.tri?'La pieza ha llegado a la trituradora':c.insights?'Digging Insights avisó en <3 s: recuperado antes de la trituradora':'Recuperado en el frente')+' · cambio no planificado')
+      if(e.perdido&&conSensor(c))alarmaPerdida(e)
+      else if(e.perdido||e.roto)anota('mal',e.roto?'Diente roto por impacto':'Diente perdido',(e.tri?'La pieza ha llegado a la trituradora':'Recuperado en el frente')+' · cambio no planificado')
       ev=ciclo(c,s);sucio=true
       if(s.ton>=c.objetivo){fin(true);return}
       if(c.horizonte&&s.t>=c.horizonte*24){fin(false);return}
@@ -686,7 +763,7 @@ const cv=$('cv'),g2d=cv.getContext('2d'),nulo=Object.assign(document.createEleme
 let g=g2d
 // ---- vista 3D (Three.js) con órbita; ?vista=iso vuelve a la isométrica 2D ----
 let e3d=null,modo3d=false
-const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv)
+const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv,$('alertaGET'))
 const cv3=document.createElement('canvas');cv3.id='cv3';cv3.tabIndex=0;cv3.setAttribute('aria-label','Escena 3D de la mina: arrastra para girar, rueda o pellizco para acercar, flechas para girar');lienzo.prepend(cv3)
 async function pon3d(on){
   if(on&&!e3d){try{const m=await import('./scene3d.js');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
@@ -775,7 +852,7 @@ function dibuja(now){
   const desg=desgasteVisible()
 
   const M=MAQUINAS[c.maquina],[C1,C2]=COLOR[M.marca],P=PAISES[c.pais]||PAISES.es
-  const tiempo=tiempoFijo||tiempoEn(c.pais,s.t),T0=TIEMPOS[tiempo]
+  const tiempo=c.clima||tiempoFijo||tiempoEn(c.pais,s.t),T0=TIEMPOS[tiempo]
   if(tiempo!==climaPrev){if(climaPrev&&etapa==='run'&&c.vel<=14400)anota('',`Tiempo: ${T0.icono} ${T0.nombre}`,`${P.nombre} · ${sitio(c)||P.zona}`);climaPrev=tiempo}
   const nieve=P.frio||tiempo==='nieve',moja=tiempo==='lluvia'||tiempo==='tormenta'
   // reloj de mina: amanece a las 06:00
@@ -1074,7 +1151,7 @@ function proyectarLimitado(){
 function pintaPlan(){
   const r=prevision(),dias=r.horas/24,lim=c.horizonte&&dias>c.horizonte
   const real=Math.max(1,(r.horas*3600-r.cambios*r.min_cambio*60)/c.vel+r.cambios*MIN_CAMBIO_REAL)
-  $('planInfo').textContent=lugar()+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+etq(c)+' × '+c.n+' · Objetivo de '+fmt(c.objetivo)+' t'
+  $('planInfo').textContent=lugar()+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+etq(c)+' × '+c.n+' · Objetivo de '+fmt(c.objetivo)+' t'+condiciones()
   $('estimacion').innerHTML=`<div><b>${dias<1?horas(r.horas):fmt(dias,2)+' días'}</b><small>hasta el objetivo</small></div>
    <div><b>${fmt(r.cambios)} ${r.cambios===1?'cambio':'cambios'}</b><small>${fmt(r.cambios*c.n)} puntas de recambio</small></div>
    <div><b>${fmt(r.coste_dientes)} €</b><small>repuestos · ${fmt(r.eur_t,3)} €/t en total</small></div>
@@ -1084,6 +1161,11 @@ function pintaPlan(){
   $('logistica').innerHTML=`<div><b>${fmt(q.ton,2)} t</b><small>capacidad por palada nueva · ${fmt(q.seg,1)} s</small></div>
    <div><b>${fmt(r.viajes)} viajes</b><small>caja de ${c.contenedor} t · ${fmt(r.espera,1)} h en relevos</small></div>
    <div><b>${fmt(r.coste,0)} €</b><small>repuestos prorrateados por desgaste y ${fmt(r.coste_danos)} € de daños esperados</small></div></div>`
+  $('planSensor').textContent=(r.deteccion?'GET DETECTION · '+fmt(r.coste_sensor,2)+' € · '+c.riesgoSensor+' %':'Sin detección · '+c.riesgoBase+' %')+' · Llegada a trituradora por pérdida'
+  if(r.deteccion){
+    const {neto}=balanceSensor(c,r)
+    $('planSensor').textContent+=' · Saldo al objetivo · '+(neto>0?'+':'')+fmt(neto,2)+' €'
+  }
   $('baseMedida').textContent=etq(c)+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+'. Introduce la vida observada al '+c.umbral+' % de desgaste máximo. Las casillas vacías usan el modelo. Los ajustes se conservan en el enlace para esta combinación.'
   for(const [k,val] of Object.entries({precio:m.precio,min:m.min,vida:m.vida?+vidaJuego(diente(c)).toFixed(1):undefined})){
     const i=$('medir').elements[k];i.value=val??'';i.placeholder=fmt({precio:diente(c).coste,min:minutos(c),vida:vidaJuego(diente(c))}[k],1)
@@ -1316,12 +1398,14 @@ const cifras=[
   ['Cambios de juego','cambios',0,'',-1],
   ['Tiempo por cambio','min_cambio',1,' min',-1],
   ['Viajes de camión','viajes',0,'',-1],
+  ['Maniobras adicionales','maniobras',2,' h',-1],
   ['Tiempo de relevo','espera',2,' h',-1],
   ['Horas de parada','parado',3,' h',-1],
   ['Vida del juego','vida',1,' h',1],
   ['Lesiones esperadas','lesiones',4,'',-1],
   ['Coste de repuestos','coste_dientes',2,' €',-1],
   ['Máquina y operador','coste_maquina',2,' €',-1],
+  ['Coste de detección','coste_sensor',2,' €',-1],
   ['Daños esperados','coste_danos',2,' €',-1],
   ['Coste total','coste',2,' €',-1]
 ]
@@ -1334,7 +1418,8 @@ function compararPar(){
     <div><small>Producción de B</small><b>${delta(b.th-a.th,1,' t/h')}</b></div>
     <div><small>Paradas de B</small><b>${delta(b.parado-a.parado,3,' h')}</b></div>`
   const datos=[a,b].map(r=>({...r,dias:r.horas/24,vida:vidaJuego(r.d)}))
-  const tabla=`<table class="ab"><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody>${cifras.map(([label,k,dec,unit,dir])=>{
+  const sensor=datos.map(x=>`<td>${x.deteccion?'GET DETECTION · '+c.riesgoSensor+' %':'Sin detección · '+c.riesgoBase+' %'}</td>`).join('')
+  const tabla=`<table class="ab" ><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody><tr><th>Llegada a trituradora por pérdida</th>${sensor}</tr>${cifras.map(([label,k,dec,unit,dir])=>{
     const real=datos.map(x=>x[k])
     const val=real.map(v=>k==='lesiones'?riesgo(v):fmt(v,k==='dias'&&v<.01?3:dec))
     return `<tr><th scope="row">${label}</th>${val.map((v,i)=>`<td class="${val[0]!==val[1]&&(real[i]-real[1-i])*dir>0?'mejor':''}">${v}${unit}</td>`).join('')}</tr>`
@@ -1347,7 +1432,10 @@ function compararPar(){
 }
 const metodo='Previsión a igual objetivo, sin límite de días. Se ajusta la última palada. Repuestos prorrateados: cuenta lo gastado de cada juego, también del que queda montado. El relevo cuenta como tiempo de máquina. Se excluyen el acarreo y la conversión del labio. P/A/I de ESCO y Bradken estimados. Ahorro de B = coste de A menos coste de B, incluidos máquina, operador, repuestos y daños esperados en trituradora. Las lesiones son valores esperados del modelo, no accidentes registrados.'
 function trabajo(){
-  return lugar()+' · '+fmt(c.densidad,2)+' t/m³ · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+fmt(c.objetivo)+' t · '+c.n+' dientes · Cambio al '+c.umbral+' %'
+  return lugar()+' · '+fmt(c.densidad,2)+' t/m³ · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+fmt(c.objetivo)+' t · '+c.n+' dientes · Cambio al '+c.umbral+' %'+condiciones()
+}
+function condiciones(){
+  return (c.clima?' · '+TIEMPOS[c.clima].nombre:'')+(c.limiteCarga?' · Carga neta máxima '+fmt(c.limiteCarga,2)+' t':'')+(c.maniobra?' · Maniobra adicional '+c.maniobra+' s':'')
 }
 function comparativa(){
   const {a,b,balance,tabla,alertas}=compararPar()
@@ -1364,7 +1452,7 @@ function comparativa(){
   $('usarB').disabled=codigo(c)===codigo(b)
   $('equipoActual').textContent='Cazo actual · '+etq(c)+(alertas?' · ⚠ Revisa los avisos bajo la tabla':'')
   const unidades=b.unidadesConsumidas
-  const tope=(a.coste-b.coste_maquina-b.coste_danos)/unidades
+  const tope=(a.coste-b.coste_maquina-b.coste_danos-b.coste_sensor)/unidades
   $('limitePrecio').innerHTML=`<b>Precio de equilibrio de B</b> · ${tope<0?'Incluso a coste cero por punta, B supera el coste de A.':fmt(tope,2)+' €/punta para igualar el coste total de A.'} Precio de B en el cálculo: ${fmt(b.d.coste,2)} €. Se mantienen las horas de vida y los demás costes. Se incluyen las reposiciones esperadas por rotura o pérdida.`
   $('balance').innerHTML=balance
   $('resultados').innerHTML=tabla
@@ -1388,7 +1476,7 @@ function informe(){
    Desgaste máximo al cierre del último juego: ${fmt(Math.max(...s.desgaste),1)} % · ${riesgo(r.lesiones)} lesiones esperadas<br>
    Repuestos ${fmt(r.coste_dientes,2)} € · <b>Total ${fmt(r.coste,2)} € · ${fmt(r.eur_t,3)} €/t</b></p>${lista(avisosDe(c))}`:''
   $('informe').innerHTML=`<header><img src="img/mtg-logo-mob.svg" width="86" alt="MTG"><img src="img/498a-logo.svg" height="40" alt="498advance"><h2>MTG Mina · ${fin?'Informe final':'Comparativa A/B'}</h2><time>${new Date().toLocaleDateString('es-ES')}</time></header>
-   <p><b>${trabajo()}</b> · Relevo ${c.relevo} s<br>Cazo de ${fmt(c.cazo,2)} m³ · Camión de ${fmt(c.contenedor)} t · ${c.horizonte?'Plazo de '+c.horizonte+' días':'Sin límite de plazo'} · Digging Insights ${c.insights?'activo':'inactivo'}<br>
+   <p><b>${trabajo()}</b> · Relevo ${c.relevo} s<br>Cazo de ${fmt(c.cazo,2)} m³ · Camión de ${fmt(c.contenedor)} t · ${c.horizonte?'Plazo de '+c.horizonte+' días':'Sin límite de plazo'} · ${conSensor(c)?'GET DETECTION · '+fmt(c.tarifaSensor,2)+' €/h':'Sin detección'}<br>
    Máquina y operador ${fmt(c.coste_hora,2)} €/h · Diente base ${fmt(c.coste_diente,2)} € · Daño por incidente en trituradora ${fmt(c.coste_trituradora)} €</p>
    <p>${[a,b].map((r,i)=>(i?'B':'A')+' · '+etq(r)+' · '+fmt(r.d.coste,2)+' €/punta · '+fmt(minutos({...c,sistema:r.sistema,diseno:r.diseno}),1)+' min/punta'+(Object.keys(medida({...c,sistema:r.sistema,diseno:r.diseno})).length?' · ajustes de campo':'')).join('<br>')}</p>
    ${resultado}<h3>Previsión A/B para ${fmt(c.objetivo)} t</h3><div class="balance">${balance}</div>${tabla}${alertas}
@@ -1417,6 +1505,9 @@ function CAMBIO_REAL_DEMO(){pausaReal=1e9}
 window.__mina={get s(){return s},get etapa(){return etapa},c,arrancar}
 // Enlaces de demostración: ?demo=noche | cambio | accidente | final (arranca solo)
 {const q=new URLSearchParams(location.search).get('demo')
+ if(q==='sensor'&&insightsCompatible(c)){
+  c.insights=true;pintarConfig();reiniciar();navegar('simulacion');mostrarGET(null,false)
+ }
  if(['noche','cambio','accidente','final','relevo','taller'].includes(q)){iniciar(true);sonido.on=false;$('sonido').textContent='🔇';$('sonido').setAttribute('aria-pressed','false')
   const salta=h=>{while(s.t<h&&s.ton<c.objetivo*.98){paso(c,s,()=>1)}ev=ciclo(c,s);cont=s.contenedor;sucio=true}
   {const hq=+new URLSearchParams(location.search).get('hora');if(hq>0)salta(hq-6)}

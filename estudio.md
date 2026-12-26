@@ -55,7 +55,7 @@ Los resultados vienen de `GET /api/app/machine-terrains/machine-terrain-results?
 ## 6. Qué falta (pedir a MTG o medir en campo)
 - Horas de vida reales por diseño y terreno, para calibrar `vida` en `model.js`.
 - Minutos reales de cambio por sistema y talla.
-- Tasas de pérdida y rotura, que se obtienen de los informes de Digging Insights ("tiempo medio de sustitución GET").
+- Tasas de pérdida y rotura por hora activa, medidas por separado a partir de los partes de incidentes y horas de exposición.
 - Precio por talla.
 - Acceso a la API del configurador, para obtener la tabla terreno → diseño recomendada.
 
@@ -65,9 +65,9 @@ Las nueve referencias describen frentes a cielo abierto. Las cifras de planta y 
 - La masa por pasada se calcula multiplicando volumen del cazo por factor de llenado y densidad suelta. Se recorta al espacio que queda en la caja y al objetivo por mover. Una palada parcial consume un ciclo completo.
 - El relevo por caja completa suma 35 s por defecto, ajustables. No se añade después del objetivo. Para mantenimiento se libera el frente con la carga parcial y la maniobra se incluye en la parada.
 - La vida del juego se mide en horas activas de corte. El modelo multiplica el desgaste de cada posición por 0,85 + 0,4 × u², donde u es la distancia al centro normalizada entre 0 y 1. La primera esquina que llegue al umbral determina el cambio completo. Los valores del perfil son ilustrativos.
-- El coste se calcula con el desgaste consumido de los juegos, incluidos los cambios y la parte usada del último, más máquina con operador durante corte, espera y mantenimiento y daños esperados en trituradora. No incluye transporte, adaptación de labio, sensores ni monetización de lesiones.
+- El coste se calcula con el desgaste consumido de los juegos, incluidos los cambios y la parte usada del último, más máquina con operador durante corte, espera y mantenimiento, detección si se contrata y daños esperados en trituradora. No incluye transporte, adaptación de labio ni monetización de lesiones.
 - Los incidentes del registro se sortean para la escena. El coste y los minutos no programados se calculan con valores esperados en todas las alternativas. El riesgo de lesiones no procede de tasas medidas por marca. Ninguna cifra sustituye una evaluación de seguridad.
-- Las fichas estiman t/h con dientes nuevos y coste de desgaste por 1.000 t para un juego completo. La comparación A/B integra la evolución del filo, los cambios y la última carga de la campaña. El precio de equilibrio es el coste de A menos máquina y daños de B, dividido por las unidades esperadas de B.
+- Las fichas estiman t/h con dientes nuevos y coste de desgaste por 1.000 t para un juego completo. La comparación A/B integra la evolución del filo, los cambios y la última carga de la campaña. El precio de equilibrio es el coste de A menos máquina, detección y daños de B, dividido por las unidades esperadas de B.
 - El motor usa el clima medio de cada país para comparar a igualdad de condiciones. A ×10 se muestra cada ciclo. En velocidades superiores se muestran maniobras representativas. El registro del gráfico reúne hasta cuatro juegos recientes con muestras cada 100 ciclos y antes y después de cada parada.
 
 ## 8. Comparación de fabricantes
@@ -77,3 +77,10 @@ Las puntuaciones de ESCO y Bradken se asignan por analogía de perfil. Los preci
 ## 9. Fotografías y producción nacional
 Las fichas de país muestran una explotación representativa y una estadística nacional independiente. La cuota divide la producción minera nacional estimada de 2024 entre el total mundial redondeado del mismo producto y año en Mineral Commodity Summaries 2025 del USGS. La ficha enlaza la tabla usada. La foto ampliada identifica al autor, la licencia y el original.
 Los datos de cada explotación sirven de contexto. El frente, la selección de maquinaria, las cargas, el clima y la campaña son ejercicios editables. El clima usa el perfil genérico del país. Las imágenes no determinan propiedades del material.
+
+## 10. Carga, maniobras y detección
+La ficha de máquina estima la carga nominal al 90 % de llenado. El plan usa el llenado calculado con el perfil del diente. En ambos casos manda el menor valor entre masa por volumen, límite neto introducido y espacio disponible en el camión. El límite es opcional y debe proceder de la configuración real. El tiempo de maniobra adicional suma horas de máquina sin aumentar el desgaste.
+Se puede fijar una condición meteorológica para toda la campaña en lugar de la media del país. Los factores de ritmo son hipótesis. No se infieren precipitaciones ni humedad del material a partir del mes.
+MTG documenta sensores de campo magnético en las narices, con alerta de desprendimiento en menos de 3 s. El ejercicio permite simular VEEMET de talla 190 o superior y TWINMET preparado para MFS. La selección no certifica el montaje.
+El riesgo de llegada a trituradora se aplica por incidente. Como ejemplo se usa un 70 % sin detección y un 5 % con detección para pérdidas completas. Los fragmentos conservan el riesgo base. Ambos porcentajes son supuestos y deben contrastarse con registros de planta. Los sensores no alteran las tasas de pérdida, rotura ni lesión.
+El saldo de detección es el daño esperado evitado menos la tarifa por las horas totales de máquina. El coste horario de equilibrio divide el daño esperado evitado entre esas horas. La tarifa inicial es cero por falta de cotización. Las búsquedas y falsas alarmas no generan paradas adicionales en el modelo.

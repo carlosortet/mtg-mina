@@ -6,6 +6,10 @@ Selecciona uno de los 13 países o parte de un escenario de mina. Elige el mater
 
 Las cifras de vida útil, tiempos, riesgos y costes son estimaciones editables. Confirma la compatibilidad del labio y los componentes con el fabricante antes de comprar. Consulta el [estudio técnico](estudio.md) para conocer los supuestos.
 
+[Abrir simulador](https://carlosortet.github.io/mtg-mina/) · [Probar el aviso de desprendimiento](https://carlosortet.github.io/mtg-mina/?demo=sensor)
+
+En **Fijación** puedes simular GET DETECTION con TWINMET o VEEMET desde la talla 190. La tarifa y las probabilidades de llegada a trituradora son hipótesis editables. La alerta de prueba no añade incidentes ni costes. Durante la simulación, los desprendimientos completos se reflejan en la escena y en el registro.
+
 ## Ejecución local
 
 Desde la carpeta del proyecto ejecuta `python3 -m http.server 8080` y abre http://localhost:8080/ en un navegador con JavaScript. No requiere claves de acceso ni servicios de cálculo externos. Hay una vista isométrica para dispositivos sin WebGL.

@@ -42,6 +42,7 @@
     </div>
     <aside id="sitio" aria-live="polite"></aside>
    </div>
+   <div class="climaConfig"><label>Condiciones de campaña <select id="clima"><option value="">Media del país</option></select></label><small>Escenario constante o media simulada. Elige según los partes del frente.</small></div>
    <div class="actions"><span id="resSitio"></span><button class="go next" data-step="2">Elegir material</button></div>
   </div>
   <div class="paso" id="p2" hidden>
@@ -67,6 +68,15 @@
     <h2 tabindex="-1">Elige tu excavadora</h2>
     <p class="lead" id="resMaq"></p>
     <div class="ordenFlota"><label>Ordenar por <select id="ordenMaq"><option value="peso">Peso operativo</option><option value="th">Mayor producción</option><option value="coste">Menor coste de máquina por tonelada</option></select></label><small>Coste nominal sin dientes, paradas ni transporte</small></div>
+    <details class="ajusteEquipo" id="ajusteEquipo">
+      <summary>Acoplamiento con el camión <span id="estadoCarga"></span></summary>
+      <div class="camposEquipo">
+        <label>Carga neta máxima por palada (t)<input id="limiteCarga" type="number" step=".01" min="0" max="200" required><span id="error-limiteCarga" class="error"></span><small>0 omite el límite. Confirma la carga autorizada con el equipo instalado.</small></label>
+        <label>Maniobra adicional por ciclo <output id="maniobraOut"></output><input id="maniobra" type="range" min="0" max="60" step="1"><small>Tiempo extra de giro o posicionamiento, sin desgaste de corte.</small></label>
+        <div class="lectura" id="detalleCarga" aria-live="polite"></div>
+      </div>
+      <small>Al cambiar de excavadora se restablecen estos ajustes.</small>
+    </details>
     <div class="maqs">
       <div id="maquinas" class="maqgrid" role="radiogroup" aria-label="Excavadora"></div>
       <div id="fichaMaq" class="fichamaq"></div>
@@ -77,6 +87,24 @@
     <h2 tabindex="-1">Elige el sistema de fijación</h2>
     <p class="lead" id="sistemaNota"></p>
     <div id="sistema" class="seg" role="radiogroup" aria-label="Sistema de fijación"></div>
+    <section class="sensor" aria-labelledby="titSensor">
+      <div class="sensorBar"><h3 id="titSensor">Detección de desprendimientos</h3><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></div>
+      <div class="puntosSensor" id="compatSensor">
+        <div><b>Compatibilidad</b><p>Según MTG, TWINMET admite sensores en las narices y VEEMET los admite desde la talla 190.</p></div>
+        <div><b>Coste de campaña</b><p>Compara el mismo diente con y sin detección. Puedes editar la tarifa y la probabilidad de que la pieza llegue a la trituradora.</p></div>
+        <div><b>Roturas parciales</b><p>Las roturas parciales conservan el riesgo de base. La alerta de desprendimiento en menos de 3 s no garantiza que se detecte cada fragmento.</p></div>
+      </div>
+      <label class="conmutar"><input id="insights" type="checkbox"> Simular sensores en las narices</label> <small id="notaSensor"></small>
+      <div id="datosSensor" hidden>
+        <p>Las probabilidades son supuestos del ejercicio. La detección no modifica el desgaste, las roturas ni la frecuencia de pérdidas.</p>
+        <div class="camposEquipo">
+          <label>Llegada sin detección <output id="riesgoBaseOut"></output><input type="range" id="riesgoBase" min="0" max="100"></label>
+          <label>Llegada con detección <output id="riesgoSensorOut"></output><input type="range" id="riesgoSensor" min="0" max="100"></label>
+          <label>Detección (€/h)<input id="tarifaSensor" type="number" step=".01" min="0" max="10000" required><span id="error-tarifaSensor" class="error"></span><small>Incluye instalación amortizada y servicio. Con 0 se omite el coste.</small></label>
+        </div>
+        <div id="efectoSensor" aria-live="polite"></div><small>La tarifa de equilibrio es la máxima que compensa el daño esperado que se evita.</small>
+      </div>
+    </section>
     <div id="infog"></div>
     <h3 class="sub3">Comparativa técnica de sistemas · valores de referencia</h3>
     <p class="nota">Barras relativas; ★ = mejor valor. (D) dato de catálogos MTG · (W) contrastado en fuentes web · (S) supuesto del modelo. Salvo indicación expresa, los tiempos, los precios, la retención de filo y los riesgos son supuestos.</p>
@@ -111,7 +139,7 @@
       <label>Velocidad de simulación <select id="vel0"></select></label>
     </div>
     <div id="estimacion"></div>
-    <div id="logistica"></div><div id="planAvisos"></div>
+    <div id="logistica"></div><div class="resSensor"><span id="planSensor"></span><button data-step="5" id="editarSensor">Configurar detección</button></div><div id="planAvisos"></div>
     <div class="alternativas">
       <div id="extender" hidden></div>
       <button id="buscar">Buscar el menor coste sin avisos de terreno</button>
@@ -132,9 +160,9 @@
         <label>Relevo de camiones <output id="relevoOut"></output><input id="relevo" type="range" min="0" max="180" step="5"></label><label>Capacidad del camión (t)<input id="contenedor" type="number" min="5" max="400" step="1" required><span class="error" id="error-contenedor"></span></label>
         <label>Máquina + operador (€/h)<input id="coste_hora" type="number" min="0" max="1000000" step=".01" required><span class="error" id="error-coste_hora"></span></label>
         <label>Daño por incidente en trituradora (€)<input id="coste_trituradora" type="number" min="0" max="10000000" step=".01" required><span class="error" id="error-coste_trituradora"></span><small>Usa 0 para un frente sin trituración.</small></label>
+        <label>Riesgo base por incidente <output id="basePlanOut"></output><input type="range" id="basePlan" min="0" max="100"><small>Se aplica también a los fragmentos. Usa 0 si no hay trituración.</small></label>
         <label>Precio base por diente (€)<input id="coste_diente" type="number" min="0" max="1000000" step=".01" required><span class="error" id="error-coste_diente"></span></label>
         <label>Frecuencia de accidentes en el cambio <output id="f_accOut"></output><input id="acc" type="range" min="0" max="10" step="0.5"><small id="f_accTxt" class="nota"></small></label>
-        <label class="chk"><input id="insights" type="checkbox"> Simular detección de pérdida en menos de 3 s (referencia MTG Digging Insights, verificar compatibilidad)</label>
       </div>
     </details>
     <p class="nota">La previsión supone trabajo continuo. La parada se suma al cerrar la palada que alcanza el umbral. El plazo se comprueba después de cada ciclo. Vida útil, tiempos de cambio, costes y riesgos son supuestos del modelo. <a href="estudio.html">Ver fuentes</a></p>
@@ -152,6 +180,14 @@
       <span id="giro3d" class="giro3d" hidden><button id="giroIzq" aria-label="Girar a la izquierda" title="Girar a la izquierda">⟲</button><button id="giroCentro" aria-label="Vista inicial" title="Vista inicial">⌂</button><button id="giroDer" aria-label="Girar a la derecha" title="Girar a la derecha">⟳</button></span>
       <span class="giro3d"><button id="alejar" aria-label="Alejar vista" title="Alejar">−</button><button id="acercar" aria-label="Acercar vista" title="Acercar">+</button></span>
       <button id="reset">Reiniciar</button><span id="estadoTxt" role="status"></span></div>
+    <div id="monitorGET" hidden>
+      <span><strong>GET DETECTION</strong> · <span id="estadoGET">Sensor activo</span></span>
+      <div><button id="ultimoGET" hidden>Ver último aviso</button><button id="pruebaGET">Probar aviso</button></div>
+    </div>
+    <div id="alertaGET" hidden>
+      <div role="alert" aria-atomic="true" id="textoGET"></div>
+      <button id="cerrarGET" aria-label="Cerrar aviso">×</button>
+    </div>
     <canvas id="cv" aria-label="Excavadora cargando el camión desde el frente de mina"></canvas>
     <div class="flota"><div id="flotaInfo"></div><button id="saltar">Ir al próximo cambio</button></div>
     <div id="aviso" role="status" hidden></div>
@@ -207,7 +243,7 @@
 </div></footer>
 <article id="informe" aria-label="Informe para imprimir"></article>
 <dialog id="visor" aria-labelledby="pieVisor"><div class="barraDlg"><b id="pieVisor"></b><button data-cerrar>Cerrar ×</button></div><div id="mediaVisor"></div><div id="creditoVisor"></div></dialog>
-<dialog id="faq" aria-labelledby="titFAQ"><div class="barraDlg"><b id="titFAQ">FAQ técnicas · Compra de dientes</b><button data-cerrar>Cerrar ×</button></div><div id="faqLista"></div></dialog>
+<dialog id="faq" aria-labelledby="titFAQ"><div class="barraDlg"><b id="titFAQ">FAQ técnicas</b><button data-cerrar>Cerrar ×</button></div><div id="faqLista"></div></dialog>
 <dialog id="ficha" aria-labelledby="fichaTit"><div class="barraDlg"><b id="codigoFicha"></b><button id="cerrarFicha" data-cerrar>Cerrar ×</button></div><div id="fichaCuerpo"></div></dialog>
 <dialog id="confirmar" aria-labelledby="confirmTit">
   <h2 id="confirmTit">Revisa los avisos</h2><div id="avisos"></div>

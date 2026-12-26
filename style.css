@@ -863,3 +863,63 @@ html:not(:lang(es)) .sub a{overflow-wrap:normal;hyphens:auto}
 #creditoVisor ol{counter-reset:referencia;gap:7px;list-style:none;padding:0}
 #creditoVisor li{display:flex;align-items:center;gap:10px;counter-increment:referencia}
 #creditoVisor li::before{content:counter(referencia);display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;background:var(--r);color:#fff;font-weight:800}
+
+/* Controles de campaña, equipo y monitorización */
+.climaConfig,.sensorBar,.resSensor,.contextoFAQ,.filtroFAQ{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.climaConfig,.ajusteEquipo,.sensor,.resSensor{border:1px solid var(--line);border-radius:8px;background:#fff;margin:14px 0;padding:16px 20px}
+.climaConfig label,.camposEquipo label,.conmutar{font-weight:600}
+.climaConfig select{margin-left:8px;max-width:100%}
+.ajusteEquipo summary span{font-size:13px;font-weight:600;color:var(--c);padding-left:12px}
+.camposEquipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin-top:16px}
+.camposEquipo label,.lectura{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.camposEquipo output{font-weight:800;color:var(--c)}
+.camposEquipo input,.conmutar input{accent-color:var(--r)}
+.camposEquipo input[type=range]{margin:0;padding:0;min-height:26px}
+.lectura{background:#f3f6f9;border-radius:6px;justify-content:center;padding:12px 18px}
+.lectura strong{font-size:20px}
+.sensorBar,.resSensor,.contextoFAQ{justify-content:space-between}
+.sensorBar a{font-size:12px;font-weight:800}
+.sensor p{margin:8px 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.conmutar{display:inline-flex;vertical-align:middle;gap:10px;align-items:center;cursor:pointer;min-height:40px}
+.conmutar input{margin:0;min-height:18px;width:18px;height:18px;flex-shrink:0}
+.sensor:has(:checked){border-top:3px solid var(--c)}
+#efectoSensor{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 6px;padding:14px 18px;background:#222b32;border-radius:6px;gap:16px}
+#efectoSensor b{display:block;color:white;font-size:18px}
+#efectoSensor small{color:#d2dde6}
+.filtroFAQ{margin:14px 0;gap:6px}
+.filtroFAQ [aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+#faq details[open]{border-color:#a6bbc9}
+#faq details[open] summary{color:#15598c}
+@media(max-width:740px){
+ .camposEquipo{grid-template-columns:1fr}
+ #efectoSensor{grid-template-columns:1fr 1fr;padding:12px}
+ .ajusteEquipo summary span,.climaConfig select{display:block;margin:6px 0 0;padding-left:0}
+ .climaConfig select{padding-left:10px}
+ .climaConfig,.ajusteEquipo,.sensor,.resSensor,#faqLista{padding:14px}
+ .contextoFAQ{gap:4px;padding:12px}
+ .filtroFAQ button{padding:7px 10px;font-size:13px}
+}
+.puntosSensor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin:14px 0 2px}
+.puntosSensor>div{border-left:3px solid #c7dce9;padding-left:13px}
+.puntosSensor p{margin:4px 0;color:#39424a}
+.puntosSensor>div:last-child{border-color:#e4a626}
+.sensorBar{margin-bottom:10px}
+#notaSensor{display:inline-block;vertical-align:middle;margin:4px 8px}
+#monitorGET,#monitorGET>div,#alertaGET{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+#monitorGET{background:#e8f3fa;padding:7px 12px;border-radius:6px;border:1px solid #c0d8e6;font-size:13px}
+#monitorGET strong{color:#145279}
+#monitorGET button{min-height:36px;font-size:13px;padding:7px 10px}
+#alertaGET{position:absolute;z-index:3;top:12px;right:12px;max-width:min(420px,calc(100% - 24px));background:#321016f5;color:#fff;border-radius:6px;border-left:5px solid #ff3659;box-shadow:0 6px 22px #0005;padding:13px 15px;align-items:start;flex-wrap:nowrap}
+#alertaGET.prueba{background:#132836f5;border-color:#ffc43d}
+#textoGET{display:grid;gap:4px;font-size:13px}
+#textoGET small{font-weight:800;color:#ff9daf;text-transform:uppercase;letter-spacing:.04em}
+.prueba #textoGET small{color:#ffdc81}
+#textoGET b{font-size:18px}
+#cerrarGET{background:transparent;color:inherit;min-width:34px;min-height:34px;border-color:#fff6;font-size:20px;padding:0}
+@media(max-width:740px){
+ .puntosSensor{grid-template-columns:1fr;gap:12px}
+ #notaSensor{margin:0}
+ #alertaGET{top:6px;right:6px;padding:10px;max-width:calc(100% - 12px);max-height:calc(100% - 12px);overflow:auto}
+ #textoGET,#textoGET small{font-size:12px}
+ #textoGET b{font-size:15px}
+}

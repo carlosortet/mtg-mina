@@ -174,7 +174,7 @@ export function metricas(c,sis,k){
   const q=ciclo(cc,estado(cc),d),pasadas=Math.ceil(c.contenedor/q.ton),th=c.contenedor*3600/(q.seg*pasadas+c.relevo)
   const coste=d.coste*c.n+(minutos(cc)*c.n+6)/60*c.coste_hora
   const [nombre,pen,abr,imp]=DISENOS[sis][k]
-  return {sis,k,nombre,pen,abr,imp,vida,th,ekt:coste/(vida*3600/q.seg*c.contenedor/pasadas)*1000,enc:encaje(c,sis,k),penG:d.penF*(1-d.afilado)*100,
+  return {sis,k,nombre,pen,abr,imp,vida,th,ekt:coste/(vida*3600/q.base*c.contenedor/pasadas)*1000,enc:encaje(c,sis,k),penG:d.penF*(1-d.afilado)*100,
     precio:d.coste,rot:d.rotura*1e4,ok:sistemasPara(c.peso).includes(sis)&&disenosPara(sis,c.peso).includes(k),adv:advertencias(c,sis,k)}
 }
 export const todos=c=>Object.keys(DISENOS).flatMap(s=>Object.keys(DISENOS[s]).map(k=>metricas(c,s,k)))

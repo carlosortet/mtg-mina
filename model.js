@@ -105,10 +105,12 @@ export const SISTEMAS={
 export const DISENOS_TALLA={TM1:['E','EX','PR','V'],TM3:['EX','U','W'],TM5:['EX','I','P','U','W'],TM7:['EX','P','U','W']}
 export const tallaTwinmet=peso=>peso<350?'TM1':peso<450?'TM3':peso<650?'TM5':'TM7'
 export const disenosPara=(sistema,peso)=>sistema==='twinmet'?DISENOS_TALLA[tallaTwinmet(peso)]:Object.keys(DISENOS[sistema]||{})
-// GET DETECTION / Digging Insights: VEEMET talla ≥190 (D, flyer VEEMET 2022), que asociamos a máquinas ≥100 t (S);
-// TWINMET se admite por ser gama minera (S, MTG no lo detalla). STARMET, COMET, competencia y martillo: no.
-export const insightsCompatible=(c,sistema=c.sistema)=>sistema==='veemet'?c.peso>=100:sistema==='twinmet'
-export const avisoInsights=c=>c.insights&&!insightsCompatible(c)?`Digging Insights (GET DETECTION) no es compatible con ${SISTEMAS[c.sistema]?.nombre||c.sistema}${c.sistema==='veemet'?' en esta talla (solo VEEMET ≥190, máquinas de ≈100 t o más)':''}: el cálculo no lo aplica`:''
+// https://mtgcorp.com/es/digital-solutions · El peso por sí solo no identifica la talla.
+// El usuario simula un montaje apto. Se exige VEEMET ≥190 o TWINMET preparado para MFS.
+export const insightsCompatible=(c,sistema=c.sistema)=>sistema==='veemet'||sistema==='twinmet'
+export const conSensor=c=>!!c.insights&&insightsCompatible(c)
+export const avisoInsights=c=>c.insights&&!insightsCompatible(c)?'Detección sin aplicar. Verifica la compatibilidad del sistema.':''
+export const ritmo=c=>TIEMPOS[c.clima]?.f??factorClima(c.pais)
 export const sistemasPara=peso=>Object.keys(SISTEMAS).filter(k=>peso>=SISTEMAS[k].rango[0]&&peso<=SISTEMAS[k].rango[1])
 
 // Ocho máquinas, tres de construcción y cinco de minería. Peso, potencia, cazo y camión
@@ -142,14 +144,14 @@ export const TRITURADORA={cat308:8000,cat320:10000,pc490:15000,cat6015:40000,pc3
 export const dimension=peso=>({cazo:+Math.max(.2,.055*peso).toFixed(1),n:peso<12?4:peso<30?5:peso<80?6:peso<200?7:peso<450?5:6,
   coste_diente:Math.round(25+3.2*peso**.85),coste_hora:Math.round(60+2.2*peso)})
 // Toneladas por pasada y ciclo nominal en el terreno elegido (para la ficha de la máquina)
-export const capacidad=(m,T)=>{const t=m.cazo*.9*T.dens,seg=15+4*Math.sqrt(m.cazo)+T.pen/4*16/.9;return {t,seg,th:t*3600/seg*.83}}
-export const desdeMaquina=k=>{const m=MAQUINAS[k];return {maquina:k,peso:m.peso,cazo:m.cazo,n:m.n,coste_hora:m.coste_hora,contenedor:m.camion.t,coste_diente:dimension(m.peso).coste_diente,coste_trituradora:TRITURADORA[k]}}
+export const capacidad=(m,T)=>{const volumen=m.cazo*.9*T.dens,t=Math.min(volumen,m.limiteCarga||Infinity),seg=15+4*Math.sqrt(m.cazo)+T.pen/4*16/.9;return {t,seg,volumen,th:t*3600/(seg+(m.maniobra||0))*.83}}
+export const desdeMaquina=k=>{const m=MAQUINAS[k];return {maquina:k,limiteCarga:0,maniobra:0,insights:false,peso:m.peso,cazo:m.cazo,n:m.n,coste_hora:m.coste_hora,contenedor:m.camion.t,coste_diente:dimension(m.peso).coste_diente,coste_trituradora:TRITURADORA[k]}}
 export const clave=c=>[c.maquina,c.terreno,c.sistema,c.diseno].join('.')
 export const medida=c=>c.medidas?.[clave(c)]||{}
 export const minutos=c=>medida(c).min??SISTEMAS[c.sistema].min
 export const densidad=c=>c.densidad??TERRENOS[c.terreno].dens
 export const defecto={mina:'',relevo:35,medidas:{},densidad:TERRENOS.granito.dens,terreno:'granito',pais:'es',acc:5,sistema:'veemet',diseno:'EX',
-  objetivo:400000,...desdeMaquina('cat6015'),umbral:85,turno:8,insights:false}
+  objetivo:400000,...desdeMaquina('cat6015'),umbral:85,turno:8,clima:"",riesgoBase:70,riesgoSensor:5,tarifaSensor:0}
 
 // ---- Cómo pasan las puntuaciones del catálogo a la física del modelo (S) ----
 export function diente(c){
@@ -161,7 +163,7 @@ export function diente(c){
 }
 export function estado(c){
   return {t:0,ton:0,ciclos:0,cambios:0,dientes_cambiados:0,parado:0,desgaste:Array(c.n).fill(0),
-    lesiones:0,perdidos:0,roturas:0,trituradora:0,coste_dientes:diente(c).coste*c.n,contenedor:0,contenedores:0,parciales:0,espera:0,activas:0,historia:[[0,0,0,0,0]]}
+    lesiones:0,perdidos:0,roturas:0,trituradora:0,coste_dientes:diente(c).coste*c.n,contenedor:0,contenedores:0,parciales:0,espera:0,maniobras:0,activas:0,historia:[[0,0,0,0,0]]}
 }
 export const reparto=n=>Array.from({length:n},(_,i)=>{const u=n>1?Math.abs(i/(n-1)*2-1):0;return .85+.4*u*u})
 export function ciclo(c,s,d=diente(c)){
@@ -170,24 +172,26 @@ export function ciclo(c,s,d=diente(c)){
   const pen=d.penF*(1-d.afilado*w)                     // autoafilable: casi no pierde penetración
   const duro=T.pen/4
   const llenado=Math.max(.35,Math.min(1.05,.6+.42*pen-.3*duro))
-  const clima=factorClima(c.pais)                       // clima medio del país (S)
-  const seg=(15+4*Math.sqrt(c.cazo)+duro*16/pen)/clima
-  return {pen,llenado,seg,ton:c.cazo*llenado*densidad(c),clima}
+  const clima=ritmo(c)
+  const base=(15+4*Math.sqrt(c.cazo)+duro*16/pen)/clima
+  const ton=Math.min(c.cazo*llenado*densidad(c),c.limiteCarga||Infinity)
+  return {pen,llenado:ton/(c.cazo*densidad(c)),seg:base+(c.maniobra||0),base,ton,clima}
 }
 // Avanza un ciclo. Los incidentes se suman como valor esperado (determinista) y además
 // se sortean con rand() para que la animación los muestre.
 export function paso(c,s,rand=Math.random,d=diente(c),rep=reparto(c.n)){
-  const sys=SISTEMAS[c.sistema],k=ciclo(c,s,d),h=k.seg/3600,acc=fAcc(c)
+  const sys=SISTEMAS[c.sistema],k=ciclo(c,s,d),h=k.base/3600,acc=fAcc(c)
   const ev={...k,cambio:false,perdido:false,roto:false,lesion:0}
   // La última pasada puede ser parcial. Se trabaja un ciclo completo sin sobrecargar la caja.
   ev.ton=Math.min(k.ton,c.contenedor-s.contenedor,c.objetivo-s.ton)
-  s.t+=h;s.activas+=h;s.ciclos++;s.ton+=ev.ton;s.contenedor+=ev.ton
+  s.t+=k.seg/3600;s.activas+=h;s.maniobras+=(c.maniobra||0)/3600;s.ciclos++;s.ton+=ev.ton;s.contenedor+=ev.ton
   if(c.objetivo-s.ton<1e-7)s.ton=c.objetivo
   if(c.contenedor-s.contenedor<1e-7){
     s.contenedor=0;s.contenedores++;ev.lleno=true
     if(s.ton<c.objetivo){const espera=(c.relevo??35)/3600;s.t+=espera;s.espera+=espera}
   }
-  const aTrit=c.insights&&insightsCompatible(c)?.05:.7          // Digging Insights avisa en <3 s: la pieza no llega a la trituradora
+  // Los fragmentos por rotura conservan el riesgo base incluso con detección.
+  const aTrit=(c.riesgoBase??70)/100,riesgoPerdida=conSensor(c)?(c.riesgoSensor??5)/100:aTrit
   let pr=0,pp=0
   for(let i=0;i<c.n;i++){
     s.desgaste[i]+=100*h*rep[i]/d.vida
@@ -196,10 +200,10 @@ export function paso(c,s,rand=Math.random,d=diente(c),rep=reparto(c.n)){
   const inc=pr+pp
   if(inc>0){ // cada incidente: cambio no planificado de un diente
     const min=minutos(c)+15
-    s.roturas+=pr;s.perdidos+=pp;s.trituradora+=inc*aTrit
+    s.roturas+=pr;s.perdidos+=pp;s.trituradora+=pr*aTrit+pp*riesgoPerdida
     s.parado+=inc*min/60;s.t+=inc*min/60;s.coste_dientes+=inc*d.coste;s.lesiones+=inc*sys.riesgo*acc
     if(rand()<pr){ev.roto=true;ev.tri=rand()<aTrit}
-    else if(rand()<pp){ev.perdido=true;ev.tri=rand()<aTrit}
+    else if(rand()<pp){ev.perdido=true;ev.tri=rand()<riesgoPerdida}
   }
   const pico=Math.max(...s.desgaste)
   if(pico>=c.umbral && s.ton<c.objetivo){
@@ -231,10 +235,17 @@ export function resumen(c,s){
   // no gastada del juego que sigue montado, para que un trabajo corto no cargue un juego completo (ni lo regale).
   const uso=Math.min(1,Math.max(0,...s.desgaste)/c.umbral),sinGastar=(1-uso)*c.n*diente(c).coste
   const unidadesConsumidas=c.n*(s.cambios+uso)+s.perdidos+s.roturas
-  const h=s.t||1e-9,dientes=Math.max(0,s.coste_dientes-sinGastar),coste=dientes+s.t*c.coste_hora+s.trituradora*c.coste_trituradora
-  return {horas:s.t,ton:s.ton,th:s.ton/h,cambios:s.cambios,parado:s.parado,disponibilidad:(h-s.parado)/h,
+  const deteccion=conSensor(c),coste_sensor=deteccion?s.t*(c.tarifaSensor||0):0
+  const h=s.t||1e-9,dientes=Math.max(0,s.coste_dientes-sinGastar),coste=dientes+coste_sensor+s.t*c.coste_hora+s.trituradora*c.coste_trituradora
+  return {deteccion,coste_sensor,maniobras:s.maniobras,horas:s.t,ton:s.ton,th:s.ton/h,cambios:s.cambios,parado:s.parado,disponibilidad:(h-s.parado)/h,
     lesiones:s.lesiones,perdidos:s.perdidos,coste_dientes:dientes,coste_dientes_pagado:s.coste_dientes,unidadesConsumidas,roturas:s.roturas,trituradora:s.trituradora,coste,
     eur_t:s.ton?coste/s.ton:0,lesiones_millon:s.lesiones/Math.max(1,s.ton)*1e6,min_cambio:minutos(c)*c.n+6,espera:s.espera,activas:s.activas,viajes:s.contenedores+s.parciales+Number(s.contenedor>0),coste_maquina:s.t*c.coste_hora,coste_danos:s.trituradora*c.coste_trituradora}
+}
+// Mantiene horas, penetración e incidencias idénticas en los dos escenarios.
+export function balanceSensor(c,r){
+ const evitado=r.perdidos*(c.riesgoBase-c.riesgoSensor)/100*c.coste_trituradora
+ const neto=evitado-r.coste_sensor
+ return {neto,equilibrio:r.horas?evitado/r.horas:0,sin:r.coste+neto,con:r.coste}
 }
 export function simular(c){
   const s=estado(c),fix=()=>1,d=diente(c),rep=reparto(c.n)
@@ -262,7 +273,7 @@ export function proyectarEstado(c,limiteHoras=Infinity){
           s.historia.push([i*dur,i*ton,0,0,i],[i*dur+ultimo[0],(i+1)*ton,ultimo[2],ultimo[3],i])
         }
         s.historia.push([dur*juegos,ton*juegos,0,0,juegos])
-        for(const k of ['t','activas','espera','contenedores','parciales','ton','ciclos','cambios','dientes_cambiados','parado','lesiones','perdidos','roturas','trituradora'])s[k]*=juegos
+        for(const k of ['t','activas','maniobras','espera','contenedores','parciales','ton','ciclos','cambios','dientes_cambiados','parado','lesiones','perdidos','roturas','trituradora'])s[k]*=juegos
         const inicial=d.coste*c.n
         s.coste_dientes=inicial+(s.coste_dientes-inicial)*juegos
       }

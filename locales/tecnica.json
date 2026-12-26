@@ -502,5 +502,623 @@
   "Kosten verbrauchter Zähne",
   "Coût des dents consommées",
   "Стоимость потребленных зубьев"
+ ],
+ "Esta fase": [
+  "This phase",
+  "Diese Phase",
+  "Cette phase",
+  "Этот этап"
+ ],
+ "Todas las preguntas (#)": [
+  "All questions (#)",
+  "Alle Fragen (#)",
+  "Toutes les questions (#)",
+  "Все вопросы (#)"
+ ],
+ "¿Qué datos del yacimiento sirven para dimensionar el frente?": [
+  "What mine data sizes the working face?",
+  "Welche Lagerstättendaten dimensionieren die Abbaufläche?",
+  "Quelles données du gisement dimensionnent le front?",
+  "Какие данные месторождения определяют размер забоя?"
+ ],
+ "Distingue capacidad de planta, producción de la flota y toneladas por pala. Solo los datos citados en la ficha son referencias del lugar. El camión, el cazo y el objetivo forman un ejercicio editable. Valídalos con partes de carga del mismo banco.": [
+  "Distinguish plant capacity, fleet production and tonnes per excavator. Only data cited in the sheet are site references. Truck, bucket and target form an editable exercise. Validate them with load tickets from the same bank.",
+  "Unterscheiden Sie Anlagenkapazität, Flottenproduktion und Tonnen pro Bagger. Nur im Datenblatt angegebene Daten sind Ortsreferenzen. Lastwagen, Schaufel und Ziel bilden eine bearbeitbare Übung. Validieren Sie sie mit Ladescheinen aus demselben Abbaubereich.",
+  "Distinguez capacité d'usine, production de flotte et tonnes par pelle. Seules les données citées dans la fiche sont des références du site. Camion, godet et objectif forment un exercice modifiable. Validez-les avec des bons de chargement du même banc.",
+  "Различайте производительность установки, производительность парка и тоннаж на экскаватор. Только данные, указанные в техническом описании, являются ссылками на месторождение. Грузовик, ковш и цель образуют редактируемое упражнение. Проверьте их с помощью квитанций о загрузке из одного забоя."
+ ],
+ "¿Cómo comparo dos campañas en estaciones distintas?": [
+  "How do I compare campaigns in different seasons?",
+  "Wie vergleiche ich Einsätze in verschiedenen Jahreszeiten?",
+  "Comment comparer deux campagnes à des saisons différentes ?",
+  "Как сравнить работу в разные сезоны?"
+ ],
+ "Agrupa turnos por lluvia, heladas o polvo y mide humedad, densidad suelta y tiempos de ciclo. El mismo mes puede dar condiciones opuestas en dos cotas. El selector de clima modifica el ritmo del ciclo con factores supuestos. Las horas de cierre de pista se contabilizan aparte.": [
+  "Group shifts by rain, frost or dust and measure moisture, loose density and cycle times. The same month can give opposite conditions at two elevations. The climate selector modifies cycle rhythm with assumed factors. Track closure hours are counted separately.",
+  "Gruppieren Sie Schichten nach Regen, Frost oder Staub und messen Sie Feuchte, Schüttdichte und Zykluszeiten. Derselbe Monat kann in zwei Höhenlagen gegensätzliche Bedingungen ergeben. Der Klimaregler ändert den Zyklusrhythmus mit angenommenen Faktoren. Sperrungszeiten werden separat gezählt.",
+  "Groupez les équipes par pluie, gel ou poussière et mesurez l'humidité, la densité en vrac et les temps de cycle. Le même mois peut donner des conditions opposées à deux altitudes. Le sélecteur climatique modifie le rythme du cycle avec des facteurs supposés. Les heures de fermeture de piste sont comptabilisées séparément.",
+  "Группируйте смены по дождю, морозу или пыли и измеряйте влажность, насыпную плотность и время цикла. Один и тот же месяц может дать противоположные условия на двух высотах. Селектор климата изменяет ритм цикла с предполагаемыми коэффициентами. Часы закрытия дороги учитываются отдельно."
+ ],
+ "¿Qué cambia entre arranque directo, ripado y voladura?": [
+  "What changes between direct dig, ripping and blasting?",
+  "Was ändert sich zwischen direktem Graben, Reißen und Sprengen?",
+  "Qu'est-ce qui change entre excavation directe, déchirement et tir?",
+  "Что меняется между прямой выемкой, рыхлением и взрывом?"
+ ],
+ "Registra el P#, tamaño por debajo del cual pasa el # % en masa, y la frecuencia de bloques que requieren rotura secundaria. Dos voladuras con el mismo P# pueden producir distintos impactos en las esquinas. Separa los ensayos por método de arranque y frente.": [
+  "Record the P#, size below which # % passes by mass, and frequency of blocks requiring secondary breakage. Two blasts with the same P# can produce different impacts on corners. Separate tests by extraction method and working face.",
+  "Erfassen Sie P#, Größe, unter die # % nach Masse durchfallen, und Häufigkeit von Blöcken, die Sekundärbruch erfordern. Zwei Sprengungen mit demselben P# können unterschiedliche Auswirkungen auf Ecken haben. Trennen Sie Tests nach Abbaumethode und Abbaufläche.",
+  "Enregistrez P#, la taille en dessous de laquelle # % passe en masse, et la fréquence des blocs nécessitant un concassage secondaire. Deux tirs avec le même P# peuvent produire des impacts différents aux coins. Séparez les essais par méthode d'extraction et front de travail.",
+  "Запишите P#, размер, ниже которого проходит # % по массе, и частоту блоков, требующих вторичного дробления. Два взрыва с одинаковым P# могут оказать разное воздействие на углы. Разделите тесты по методу добычи и забою."
+ ],
+ "¿Por qué no puedo usar la densidad en banco para calcular la palada?": [
+  "Why can't I use bank density to calculate the bucket load?",
+  "Warum kann ich die Lagerstättendichte nicht zur Berechnung der Schaufelladung verwenden?",
+  "Pourquoi ne puis-je pas utiliser la densité en banc pour calculer le chargement du godet?",
+  "Почему я не могу использовать плотность в забое для расчета нагрузки ковша?"
+ ],
+ "Tras el arranque aumenta el volumen de huecos. Divide el peso neto de varias cargas entre su volumen suelto medido y conserva la misma base de humedad. Si partes de densidad en banco, divide por el cociente entre volumen suelto y volumen en banco.": [
+  "After extraction, void volume increases. Divide the net weight of several loads by their measured loose volume and keep the same moisture basis. If starting from bank density, divide by the ratio of loose volume to bank volume.",
+  "Nach dem Abbau nimmt das Hohlvolumen zu. Teilen Sie das Nettogewicht mehrerer Ladungen durch ihr gemessenes Schüttvolumen und behalten Sie die gleiche Feuchtigkeitsbasis bei. Wenn Sie von der Lagerstättendichte ausgehen, teilen Sie durch das Verhältnis von Schüttvolumen zu Lagerstättevolumen.",
+  "Après l'extraction, le volume des vides augmente. Divisez le poids net de plusieurs charges par leur volume en vrac mesuré et conservez la même base d'humidité. Si vous partez de la densité en banc, divisez par le rapport du volume en vrac au volume en banc.",
+  "После добычи объем пустот увеличивается. Разделите чистый вес нескольких грузов на их измеренный объем в рыхлом состоянии и сохраняйте одинаковую влажность. Если начинать с плотности в забое, разделите на отношение объема в рыхлом состоянии к объему в забое."
+ ],
+ "¿Cómo incluyo el estéril en una campaña de mineral?": [
+  "How do I include waste in a mineral campaign?",
+  "Wie beziehe ich Abraum in eine Mineralienförderung ein?",
+  "Comment inclure le stérile dans une campagne minérale?",
+  "Как включить пустую породу в кампанию по добыче полезных ископаемых?"
+ ],
+ "Si la relación estéril/mineral es # a # en masa, cada tonelada de mineral exige mover tres en total. Con frentes de abrasividad distinta simula cada material por separado y divide la suma de costes entre la suma de toneladas movidas.": [
+  "If the waste/mineral ratio is # to # by mass, each ton of mineral requires moving three total. With working faces of different abrasivity, simulate each material separately and divide the sum of costs by the sum of tons moved.",
+  "Wenn das Verhältnis Abraum/Mineral # zu # nach Masse beträgt, erfordert jede Tonne Mineral das Bewegen von drei insgesamt. Bei Abbauflächen unterschiedlicher Abrasivität simulieren Sie jedes Material separat und teilen die Kostensumme durch die Summe der bewegten Tonnen.",
+  "Si le rapport stérile/minerai est # à # en masse, chaque tonne de minerai exige de déplacer trois au total. Avec des fronts d'abrasivité différente, simulez chaque matériau séparément et divisez la somme des coûts par la somme des tonnes déplacées.",
+  "Если соотношение пустой породы к полезному ископаемому составляет # к # по массе, каждая тонна полезного ископаемого требует перемещения трех в сумме. При забоях с разной абразивностью моделируйте каждый материал отдельно и разделите сумму затрат на сумму перемещенных тонн."
+ ],
+ "¿Qué ocurre si el contrato acaba antes del primer cambio?": [
+  "What happens if the contract ends before the first change?",
+  "Was passiert, wenn der Vertrag vor dem ersten Wechsel endet?",
+  "Que se passe-t-il si le contrat se termine avant le premier changement?",
+  "Что происходит, если контракт заканчивается до первой замены?"
+ ],
+ "El coste imputado reconoce la parte consumida del juego según su posición más gastada. Para prever tesorería presupuesta también el juego completo instalado y las existencias de seguridad. Distingue horas de trabajo continuo de días naturales con turnos y paradas.": [
+  "The imputed cost recognizes the consumed portion of the set according to its most worn position. To forecast cash flow, also budget the complete installed set and safety stock. Distinguish continuous work hours from calendar days with shifts and downtime.",
+  "Die angerechneten Kosten erkennen den verbrauchten Teil des Satzes nach seiner am meisten abgenutzten Position an. Um den Cashflow zu prognostizieren, budgetieren Sie auch den vollständig installierten Satz und Sicherheitsbestand. Unterscheiden Sie kontinuierliche Arbeitsstunden von Kalendertagen mit Schichten und Ausfallzeiten.",
+  "Le coût imputé reconnaît la portion consommée de l'ensemble selon sa position la plus usée. Pour prévoir la trésorerie, budgétisez également l'ensemble complet installé et le stock de sécurité. Distinguez les heures de travail continu des jours calendaires avec équipes et arrêts.",
+  "Вмененная стоимость признает потребленную часть набора в соответствии с его наиболее изношенной позицией. Для прогнозирования денежных потоков также бюджетируйте полностью установленный набор и страховой запас. Различайте часы непрерывной работы и календарные дни со сменами и простоями."
+ ],
+ "¿Qué carga puedo mover con el cazo equipado?": [
+  "What load can I move with the equipped bucket?",
+  "Welche Last kann ich mit dem ausgerüsteten Schaufel bewegen?",
+  "Quelle charge puis-je déplacer avec le godet équipé?",
+  "Какой груз я могу переместить с оборудованным ковшом?"
+ ],
+ "Consulta al fabricante para la pluma, el brazo, el radio y la altura de descarga reales. Si te da un límite bruto, descuenta los elementos incluidos en él, como cazo, acoplador y protecciones. Introduce solo la carga neta de material autorizada. Verifica también la estabilidad y la altura sobre la caja.": [
+  "Consult the manufacturer for actual boom, arm, radius and discharge height. If given a gross limit, deduct items included in it, such as bucket, coupler and guards. Enter only the net authorized material load. Also verify stability and height over the truck bed.",
+  "Konsultieren Sie den Hersteller für tatsächliche Ausleger-, Arm-, Radius- und Abwurfhöhe. Wenn ein Bruttolimit angegeben ist, ziehen Sie darin enthaltene Positionen wie Schaufel, Kupplung und Schutzvorrichtungen ab. Geben Sie nur die autorisierte Nettomateriallast ein. Überprüfen Sie auch Stabilität und Höhe über der Ladefläche.",
+  "Consultez le fabricant pour la flèche, le bras, le rayon et la hauteur de décharge réels. Si une limite brute est donnée, déduisez les éléments inclus, tels que godet, coupleur et protections. Entrez uniquement la charge nette de matériau autorisée. Vérifiez également la stabilité et la hauteur au-dessus de la benne.",
+  "Проконсультируйтесь с производителем относительно фактических стрелы, рукава, радиуса и высоты разгрузки. Если указан валовой лимит, вычтите включенные в него элементы, такие как ковш, муфта и защита. Вводите только чистую авторизованную нагрузку материала. Также проверьте устойчивость и высоту над кузовом грузовика."
+ ],
+ "¿Cuánto cuesta una última palada casi vacía?": [
+  "How much does an almost empty last bucket cost?",
+  "Wie viel kostet eine fast leere letzte Schaufel?",
+  "Combien coûte un dernier godet presque vide?",
+  "Сколько стоит почти пустой последний ковш?"
+ ],
+ "Una pasada parcial consume un ciclo completo. Compara los segundos de maniobra y las pasadas por camión con el parte de despacho. La ficha usa un llenado nominal del # %. El plan calcula el llenado con la geometría elegida y el desgaste.": [
+  "A partial pass consumes a full cycle. Compare maneuvering seconds and passes per truck with the dispatch ticket. The sheet uses nominal filling of # %. The plan calculates filling with chosen geometry and wear.",
+  "Ein Teilpass verbraucht einen vollständigen Zyklus. Vergleichen Sie Manövriersekunden und Pässe pro Lastwagen mit dem Versandschein. Das Datenblatt verwendet nominale Füllung von # %. Der Plan berechnet die Füllung mit gewählter Geometrie und Verschleiß.",
+  "Une passe partielle consomme un cycle complet. Comparez les secondes de manœuvre et les passes par camion avec le bon de départ. La fiche utilise un remplissage nominal de # %. Le plan calcule le remplissage avec la géométrie choisie et l'usure.",
+  "Частичный проход потребляет полный цикл. Сравните секунды маневрирования и проходы на грузовик с квитанцией отправки. Техническое описание использует номинальное заполнение # %. План рассчитывает заполнение с выбранной геометрией и износом."
+ ],
+ "¿El sensor está en la punta o en la nariz del adaptador?": [
+  "Is the sensor on the tip or on the adapter nose?",
+  "Sitzt der Sensor auf der Spitze oder auf der Adaptornase?",
+  "Le capteur est-il sur la pointe ou sur le nez de l'adaptateur?",
+  "Датчик находится на кончике или на носу адаптера?"
+ ],
+ "En el folleto Digging Insights de #, MTG sitúa los sensores de GET DETECTION en las narices. La alerta visual y acústica de desprendimiento se anuncia en menos de tres segundos. No equivale a una lectura continua del desgaste ni garantiza recuperar la pieza. Para VEEMET, MTG cita tallas desde #. Verifica la referencia instalada.": [
+  "In MTG's Digging Insights # brochure, GET DETECTION sensors are located in the adapter noses. Visual and acoustic detachment alert is announced in less than three seconds. It does not equate to continuous wear reading or guarantee piece recovery. For VEEMET, MTG cites sizes from #. Verify the installed reference.",
+  "In MTGs Broschüre Digging Insights # befinden sich GET DETECTION-Sensoren in den Adapternasen. Visuelle und akustische Ablösungswarnung wird in weniger als drei Sekunden angekündigt. Dies entspricht nicht einer kontinuierlichen Verschleißablesung und garantiert nicht, dass das Teil geborgen wird. Für VEEMET nennt MTG Größen ab #. Überprüfen Sie die installierte Referenz.",
+  "Dans la brochure Digging Insights # de MTG, les capteurs GET DETECTION sont situés sur les nez. L'alerte visuelle et acoustique de détachement est annoncée en moins de trois secondes. Cela n'équivaut pas à une lecture continue de l'usure ni ne garantit la récupération de la pièce. Pour VEEMET, MTG cite des tailles à partir de #. Vérifiez la référence installée.",
+  "В брошюре Digging Insights # компании MTG датчики GET DETECTION расположены в носках адаптеров. Визуальное и акустическое предупреждение об отделении зуба объявляется менее чем за три секунды. Это не равносильно непрерывному считыванию износа и не гарантирует возврат детали. Для VEEMET MTG указывает размеры от #. Проверьте артикул установленной детали."
+ ],
+ "¿Cómo calibro una oferta con datos de campo?": [
+  "How do I calibrate an offer with field data?",
+  "Wie kalibriere ich ein Angebot mit Felddaten?",
+  "Comment calibrer une offre avec des données de terrain?",
+  "Как откалибровать предложение с полевыми данными?"
+ ],
+ "Usa varios juegos del mismo perfil, con la misma máquina, material y umbral de retirada. Registra horas activas, minutos de cambio por posición y precio por punta. Separa las pérdidas prematuras por rotura de los juegos retirados por desgaste.": [
+  "Use several sets of the same profile, with the same machine, material and retirement threshold. Record active hours, change minutes by position and price per tip. Separate premature losses from breakage from sets retired by wear.",
+  "Verwenden Sie mehrere Sätze des gleichen Profils mit derselben Maschine, demselben Material und derselben Ruhestandsschwelle. Erfassen Sie aktive Stunden, Wechselminuten nach Position und Preis pro Spitze. Trennen Sie vorzeitige Verluste durch Bruch von Sätzen, die durch Verschleiß ausgemustert wurden.",
+  "Utilisez plusieurs ensembles du même profil, avec la même machine, le même matériau et le même seuil de retrait. Enregistrez les heures actives, les minutes de changement par position et le prix par pointe. Séparez les pertes prématurées par rupture des ensembles retirés par usure.",
+  "Используйте несколько наборов одного профиля с одной и той же машиной, материалом и порогом выхода. Записывайте активные часы, минуты замены по позиции и цену за кончик. Отделите преждевременные потери от поломок от наборов, выведенных из-за износа."
+ ],
+ "¿Qué porcentaje debo introducir para la llegada a trituradora?": [
+  "What percentage should I enter for arrival at crusher?",
+  "Welchen Prozentsatz sollte ich für die Ankunft im Brecher eingeben?",
+  "Quel pourcentage dois-je entrer pour l'arrivée au concasseur?",
+  "Какой процент я должен ввести для прибытия на дробилку?"
+ ],
+ "Divide los dientes perdidos que llegaron a trituración entre todos los desprendimientos registrados de la misma ruta. Separa campañas con y sin detección. Incluye falsas alarmas y tiempo de búsqueda en el coste horario equivalente. Si faltan observaciones, compara varios escenarios y declara la incertidumbre.": [
+  "Divide lost teeth that reached crushing by all recorded detachments from the same route. Separate campaigns with and without detection. Include false alarms and search time in equivalent hourly cost. If observations are missing, compare several scenarios and declare uncertainty.",
+  "Teilen Sie verlorene Zähne, die zum Zerkleinern gelangten, durch alle aufgezeichneten Ablösungen aus derselben Route. Trennen Sie Kampagnen mit und ohne Erkennung. Beziehen Sie Fehlalarme und Suchzeit in äquivalente Stundenkosten ein. Wenn Beobachtungen fehlen, vergleichen Sie mehrere Szenarien und erklären Sie die Unsicherheit.",
+  "Divisez les dents perdues qui ont atteint le concassage par tous les détachements enregistrés de la même route. Séparez les campagnes avec et sans détection. Incluez les fausses alarmes et le temps de recherche dans le coût horaire équivalent. Si les observations manquent, comparez plusieurs scénarios et déclarez l'incertitude.",
+  "Разделите потерянные зубья, которые достигли дробления, на все зарегистрированные отслоения с одного маршрута. Разделите кампании с обнаружением и без него. Включите ложные срабатывания и время поиска в эквивалентную почасовую стоимость. Если наблюдения отсутствуют, сравните несколько сценариев и объявите неопределенность."
+ ],
+ "¿Por qué cambia el juego si aún queda acero en el centro?": [
+  "Why does the set change if steel still remains in the center?",
+  "Warum ändert sich der Satz, wenn noch Stahl in der Mitte verbleibt?",
+  "Pourquoi l'ensemble change-t-il s'il reste encore de l'acier au centre?",
+  "Почему набор меняется, если в центре остается сталь?"
+ ],
+ "El modelo retira el conjunto cuando la posición más desgastada alcanza el umbral. Las esquinas reciben mayor desgaste por hipótesis. Contrasta el perfil con mediciones por posición y con el límite de protección del adaptador indicado por el fabricante.": [
+  "The model retires the assembly when the most worn position reaches the threshold. Corners receive greater wear by assumption. Contrast the profile with measurements by position and with the adapter protection limit indicated by the manufacturer.",
+  "Das Modell zieht die Baugruppe zurück, wenn die am meisten abgenutzte Position den Schwellenwert erreicht. Ecken erhalten durch Annahme größeren Verschleiß. Vergleichen Sie das Profil mit Messungen nach Position und mit dem vom Hersteller angegebenen Adapterschutzlimit.",
+  "Le modèle retire l'ensemble lorsque la position la plus usée atteint le seuil. Les coins reçoivent une plus grande usure par hypothèse. Contrastez le profil avec les mesures par position et avec la limite de protection de l'adaptateur indiquée par le fabricant.",
+  "Модель выводит сборку из эксплуатации, когда наиболее изношенная позиция достигает порога. Углы получают больший износ по предположению. Сопоставьте профиль с измерениями по позиции и с пределом защиты адаптера, указанным производителем."
+ ],
+ "¿Por qué el registro y las pérdidas esperadas no coinciden?": [
+  "Why don't the record and expected losses match?",
+  "Warum stimmen der Datensatz und die erwarteten Verluste nicht überein?",
+  "Pourquoi l'enregistrement et les pertes attendues ne correspondent-ils pas?",
+  "Почему запись и ожидаемые потери не совпадают?"
+ ],
+ "El registro muestra incidentes sorteados. La previsión suma probabilidades a lo largo de los ciclos. Una fracción de incidente representa una media entre campañas equivalentes. No predice qué turno tendrá una pérdida.": [
+  "The log shows randomly simulated incidents. The forecast sums probabilities across cycles. A fraction of an incident represents an average across equivalent campaigns. It does not predict which shift will have a loss.",
+  "Im Protokoll stehen zufällig simulierte Vorfälle. Die Vorhersage summiert Wahrscheinlichkeiten über Zyklen hinweg. Ein Bruchteil eines Vorfalls stellt einen Durchschnitt über gleichwertige Kampagnen dar. Es sagt nicht voraus, welche Schicht einen Verlust haben wird.",
+  "Le journal indique les incidents simulés de manière aléatoire. La prévision additionne les probabilités sur les cycles. Une fraction d'incident représente une moyenne entre campagnes équivalentes. Il ne prédit pas quel quart aura une perte.",
+  "В журнале показаны случайно смоделированные происшествия. Прогноз суммирует вероятности по циклам. Доля инцидента представляет среднее значение по эквивалентным кампаниям. Это не предсказывает, какая смена будет иметь потери."
+ ],
+ "¿Cómo interpreto el precio de equilibrio de la oferta B?": [
+  "How do I interpret the break-even price of offer B?",
+  "Wie interpretiere ich den Break-Even-Preis von Angebot B?",
+  "Comment interpréter le prix d'équilibre de l'offre B?",
+  "Как интерпретировать цену безубыточности предложения B?"
+ ],
+ "Del coste total de A resta máquina, detección y daños esperados de B. Divide el saldo entre las puntas consumidas de B, incluidas las reposiciones previstas. Si varían la vida o las paradas, vuelve a calcular el precio antes de negociar.": [
+  "From A's total cost subtract machine, detection and expected damages of B. Divide the balance by B's consumed tips, including planned replacements. If life or downtime vary, recalculate the price before negotiating.",
+  "Subtrahieren Sie von den Gesamtkosten von A die Maschine, Erkennung und erwartete Schäden von B. Teilen Sie den Saldo durch die verbrauchten Spitzen von B, einschließlich geplanter Ersetzungen. Wenn sich Lebensdauer oder Ausfallzeiten ändern, berechnen Sie den Preis vor Verhandlungen neu.",
+  "Du coût total de A, soustrayez la machine, la détection et les dommages attendus de B. Divisez le solde par les pointes consommées de B, y compris les remplacements prévus. Si la durée de vie ou les arrêts varient, recalculez le prix avant de négocier.",
+  "Из общей стоимости A вычтите машину, обнаружение и ожидаемые повреждения B. Разделите остаток на потребленные кончики B, включая запланированные замены. Если срок службы или время простоя варьируются, пересчитайте цену перед переговорами."
+ ],
+ "Condiciones de campaña": [
+  "Campaign Conditions",
+  "Kampagnenbedingungen",
+  "Conditions de campagne",
+  "Условия кампании"
+ ],
+ "Media del país": [
+  "Country Average",
+  "Landesdurchschnitt",
+  "Moyenne nationale",
+  "Среднее по стране"
+ ],
+ "Escenario constante o media simulada. Elige según los partes del frente.": [
+  "Constant scenario or simulated average. Choose based on face reports.",
+  "Konstantes Szenario oder simulierter Durchschnitt. Wählen Sie nach Frontberichten.",
+  "Scénario constant ou moyenne simulée. Choisissez selon les rapports du front.",
+  "Постоянный сценарий или смоделированное среднее. Выбирайте по отчетам забоя."
+ ],
+ "Acoplamiento con el camión": [
+  "Truck and excavator matching",
+  "Abstimmung von Bagger und Muldenkipper",
+  "Adéquation pelle-camion",
+  "Подбор экскаватора и самосвала"
+ ],
+ "Carga neta máxima por palada (t)": [
+  "Maximum Net Load per Pass (t)",
+  "Maximale Nettolast pro Schaufel (t)",
+  "Charge nette maximale par passe (t)",
+  "Максимальная чистая нагрузка за проход (т)"
+ ],
+ "# omite el límite. Confirma la carga autorizada con el equipo instalado.": [
+  "# Omits Limit. Confirm Authorized Load with Installed Equipment.",
+  "# Ignoriert Grenzwert. Bestätigen Sie die zulässige Last mit installierter Ausrüstung.",
+  "# Omet la limite. Confirmez la charge autorisée avec l'équipement installé.",
+  "# Пропускает лимит. Подтвердите разрешенную нагрузку с установленным оборудованием."
+ ],
+ "Maniobra adicional por ciclo": [
+  "Additional Maneuver per Cycle",
+  "Zusätzliche Manöver pro Zyklus",
+  "Manœuvre supplémentaire par cycle",
+  "Дополнительный маневр за цикл"
+ ],
+ "Tiempo extra de giro o posicionamiento, sin desgaste de corte.": [
+  "Extra Swing or Positioning Time, No Cutting Wear.",
+  "Zusätzliche Schwung- oder Positionierungszeit, kein Schnittver­schleiß.",
+  "Temps supplémentaire de rotation ou positionnement, sans usure de coupe.",
+  "Дополнительное время поворота или позиционирования, без износа резания."
+ ],
+ "Detección de desprendimientos": [
+  "Detachment Detection",
+  "Ablösungserkennung",
+  "Détection de détachement",
+  "Обнаружение отслоения"
+ ],
+ "Simular sensores en las narices": [
+  "Simulate sensors in the adapter noses",
+  "Sensoren in den Adapternasen simulieren",
+  "Simuler les capteurs dans les nez des adaptateurs",
+  "Моделировать датчики в носках адаптеров"
+ ],
+ "Llegada sin detección": [
+  "Arrival Without Detection",
+  "Ankunft ohne Erkennung",
+  "Arrivée sans détection",
+  "Прибытие без обнаружения"
+ ],
+ "Llegada con detección": [
+  "Arrival With Detection",
+  "Ankunft mit Erkennung",
+  "Arrivée avec détection",
+  "Прибытие с обнаружением"
+ ],
+ "Detección (€/h)": [
+  "Detection (€/h)",
+  "Erkennung (€/h)",
+  "Détection (€/h)",
+  "Обнаружение (€/ч)"
+ ],
+ "Incluye instalación amortizada y servicio. Con # se omite el coste.": [
+  "Includes amortized installation and service. With # cost is omitted.",
+  "Umfasst amortisierte Installation und Service. Mit # wird Kosten weggelassen.",
+  "Inclut installation amortie et service. Avec # le coût est omis.",
+  "Включает амортизированную установку и обслуживание. С # стоимость опускается."
+ ],
+ "Configurar detección": [
+  "Configure Detection",
+  "Erkennung konfigurieren",
+  "Configurer détection",
+  "Настроить обнаружение"
+ ],
+ "Soleado": [
+  "Sunny",
+  "Sonnig",
+  "Ensoleillé",
+  "Солнечно"
+ ],
+ "Nublado": [
+  "Cloudy",
+  "Bewölkt",
+  "Nuageux",
+  "Облачно"
+ ],
+ "Calor extremo": [
+  "Extreme Heat",
+  "Extreme Hitze",
+  "Chaleur extrême",
+  "Экстремальная жара"
+ ],
+ "Lluvia": [
+  "Rain",
+  "Regen",
+  "Pluie",
+  "Дождь"
+ ],
+ "Tormenta": [
+  "Storm",
+  "Sturm",
+  "Orage",
+  "Шторм"
+ ],
+ "Nieve": [
+  "Snow",
+  "Schnee",
+  "Neige",
+  "Снег"
+ ],
+ "Viento con polvo": [
+  "Dust Wind",
+  "Staubwind",
+  "Vent poussiéreux",
+  "Пыльный ветер"
+ ],
+ "Niebla": [
+  "Fog",
+  "Nebel",
+  "Brouillard",
+  "Туман"
+ ],
+ "Llenado nominal al # %": [
+  "Nominal Fill at # %",
+  "Nominale Füllung bei # %",
+  "Remplissage nominal à # %",
+  "Номинальное заполнение на # %"
+ ],
+ "Diente autoafilable con vaciado inferior": [
+  "Self-Sharpening Tooth with Bottom Cavity",
+  "Selbstschärfender Zahn mit Bodenhöhlung",
+  "Dent auto-affûtant avec cavité inférieure",
+  "Самозатачивающийся зуб с нижней полостью"
+ ],
+ "Sin detección": [
+  "No Detection",
+  "Keine Erkennung",
+  "Pas de détection",
+  "Без обнаружения"
+ ],
+ "Llegada a trituradora por pérdida": [
+  "Probability of a lost tooth reaching the crusher",
+  "Wahrscheinlichkeit, dass ein verlorener Zahn in den Brecher gelangt",
+  "Probabilité qu’une dent perdue atteigne le concasseur",
+  "Вероятность попадания потерянного зуба в дробилку"
+ ],
+ "Límite de carga neta": [
+  "Net Load Limit",
+  "Nettolastgrenzwert",
+  "Limite de charge nette",
+  "Лимит чистой нагрузки"
+ ],
+ "Pérdidas esperadas": [
+  "Expected Losses",
+  "Erwartete Verluste",
+  "Pertes attendues",
+  "Ожидаемые потери"
+ ],
+ "Coste de detección": [
+  "Detection Cost",
+  "Erkennungskosten",
+  "Coût de détection",
+  "Стоимость обнаружения"
+ ],
+ "Tarifa de equilibrio": [
+  "Break-Even Rate",
+  "Gewinnschwelle",
+  "Tarif d'équilibre",
+  "Тариф безубыточности"
+ ],
+ "Saldo al objetivo": [
+  "Net savings at target",
+  "Nettoeinsparung am Ziel",
+  "Gain net à l’objectif",
+  "Экономия при выполнении плана"
+ ],
+ "Carga neta máxima # t": [
+  "Maximum Net Load # t",
+  "Maximale Nettolast # t",
+  "Charge nette maximale # t",
+  "Максимальная чистая нагрузка # т"
+ ],
+ "Maniobra adicional # s": [
+  "Additional Maneuver # s",
+  "Zusätzliches Manöver # s",
+  "Manœuvre supplémentaire # s",
+  "Дополнительный маневр # с"
+ ],
+ "Maniobras adicionales": [
+  "Additional Maneuvers",
+  "Zusätzliche Manöver",
+  "Manœuvres supplémentaires",
+  "Дополнительные маневры"
+ ],
+ "Diente reversible": [
+  "Reversible Tooth",
+  "Umkehrbarer Zahn",
+  "Dent réversible",
+  "Обратимый зуб"
+ ],
+ "Tasas de pérdida y rotura por hora activa, medidas por separado a partir de los partes de incidentes y horas de exposición.": [
+  "Loss and breakage rates per active hour, measured separately from incident reports and exposure hours.",
+  "Verlust- und Bruchraten pro aktive Stunde, separat gemessen aus Vorfallberichten und Expositionsstunden.",
+  "Taux de perte et de rupture par heure active, mesurés séparément à partir des rapports d'incidents et des heures d'exposition.",
+  "Коэффициенты потерь и поломок в час активности, измеренные отдельно по отчетам об инцидентах и часам воздействия."
+ ],
+ "El coste se calcula con el desgaste consumido de los juegos, incluidos los cambios y la parte usada del último, más máquina con operador durante corte, espera y mantenimiento, detección si se contrata y daños esperados en trituradora. No incluye transporte, adaptación de labio ni monetización de lesiones.": [
+  "Cost calculated from consumed wear of sets including changes and used portion of last set, plus machine with operator during cutting, waiting and maintenance, detection if contracted, and expected crusher damage. Excludes transport, lip adaptation and injury monetization.",
+  "Kosten berechnet aus verbrauchtem Verschleiß von Sätzen einschließlich Wechsel und genutztem Teil des letzten Satzes, plus Maschine mit Bediener während Schneiden, Warten und Wartung, Erkennung falls beauftragt, und erwarteter Brecherschaden. Ausgenommen Transport, Lippenanpassung und Schadensersatz für Verletzungen.",
+  "Coût calculé à partir de l'usure consommée des jeux incluant les changements et la partie utilisée du dernier jeu, plus machine avec opérateur pendant coupe, attente et maintenance, détection si contractée, et dommages attendus au concasseur. Exclut transport, adaptation de lèvre et monétisation des blessures.",
+  "Стоимость рассчитана на основе израсходованного износа наборов, включая замены и использованную часть последнего набора, плюс машина с оператором во время резания, ожидания и обслуживания, обнаружение при заключении контракта и ожидаемые повреждения дробилки. Исключает транспорт, адаптацию кромки и монетизацию травм."
+ ],
+ "Las fichas estiman t/h con dientes nuevos y coste de desgaste por # t para un juego completo. La comparación A/B integra la evolución del filo, los cambios y la última carga de la campaña. El precio de equilibrio es el coste de A menos máquina, detección y daños de B, dividido por las unidades esperadas de B.": [
+  "Datasheets estimate t/h with new teeth and wear cost per # t for complete set. A/B comparison integrates edge evolution, changes and final campaign load. Break-even price is cost of A minus machine, detection and damage of B, divided by expected B units.",
+  "Datenblätter schätzen t/h mit neuen Zähnen und Verschleißkosten pro # t für kompletten Satz. A/B-Vergleich integriert Kantenentwicklung, Wechsel und letzte Kampagnenlast. Gewinnschwellpreis ist Kosten von A minus Maschine, Erkennung und Schaden von B, dividiert durch erwartete B-Einheiten.",
+  "Les fiches estiment t/h avec dents neuves et coût d'usure par # t pour jeu complet. La comparaison A/B intègre l'évolution du tranchant, les changements et la charge finale de campagne. Le prix d'équilibre est le coût de A moins machine, détection et dommages de B, divisé par les unités B attendues.",
+  "Технические характеристики оценивают т/ч с новыми зубьями и стоимость износа на # т для полного набора. Сравнение A/B интегрирует эволюцию кромки, изменения и финальную нагрузку кампании. Цена безубыточности — это стоимость A минус машина, обнаружение и повреждение B, разделенные на ожидаемые единицы B."
+ ],
+ "#. Carga, maniobras y detección": [
+  "#. Load, Maneuvers and Detection",
+  "#. Last, Manöver und Erkennung",
+  "#. Charge, manœuvres et détection",
+  "#. Нагрузка, маневры и обнаружение"
+ ],
+ "La ficha de máquina estima la carga nominal al # % de llenado. El plan usa el llenado calculado con el perfil del diente. En ambos casos manda el menor valor entre masa por volumen, límite neto introducido y espacio disponible en el camión. El límite es opcional y debe proceder de la configuración real. El tiempo de maniobra adicional suma horas de máquina sin aumentar el desgaste.": [
+  "Machine datasheet estimates nominal load at # % fill. Plan uses fill calculated with tooth profile. In both cases the smaller value between mass per volume, entered net limit and available truck space applies. Limit is optional and must come from real configuration. Additional maneuver time adds machine hours without increasing wear.",
+  "Maschinendatenblatt schätzt Nominallast bei # % Füllung. Plan verwendet mit Zahnprofil berechnete Füllung. In beiden Fällen gilt der kleinere Wert zwischen Masse pro Volumen, eingegebenem Nettolimit und verfügbarem Lastkraftwagen-Platz. Grenzwert ist optional und muss aus echter Konfiguration stammen. Zusätzliche Manöverzeit addiert Maschinenstunden ohne Verschleißzunahme.",
+  "La fiche machine estime la charge nominale à # % de remplissage. Le plan utilise le remplissage calculé avec le profil de la dent. Dans les deux cas, la valeur inférieure entre masse par volume, limite nette saisie et espace camion disponible s'applique. La limite est facultative et doit provenir de la configuration réelle. Le temps de manœuvre supplémentaire ajoute des heures machine sans augmenter l'usure.",
+  "Техническая характеристика машины оценивает номинальную нагрузку при # % заполнении. План использует заполнение, рассчитанное с профилем зуба. В обоих случаях применяется меньшее значение между массой на объем, введенным чистым лимитом и доступным пространством грузовика. Лимит является опциональным и должен исходить из реальной конфигурации. Дополнительное время маневра добавляет часы машины без увеличения износа."
+ ],
+ "Se puede fijar una condición meteorológica para toda la campaña en lugar de la media del país. Los factores de ritmo son hipótesis. No se infieren precipitaciones ni humedad del material a partir del mes.": [
+  "Set one weather condition for entire campaign instead of country average. Pace factors are hypotheses. Precipitation and material humidity are not inferred from month.",
+  "Legen Sie eine Wetterbedingung für die gesamte Kampagne statt Landesdurchschnitt fest. Temposfaktoren sind Hypothesen. Niederschlag und Materialfeuchte werden nicht aus dem Monat abgeleitet.",
+  "Définissez une condition météorologique pour toute la campagne au lieu de la moyenne nationale. Les facteurs de rythme sont des hypothèses. Les précipitations et l'humidité du matériau ne sont pas déduites du mois.",
+  "Установите одно погодное условие для всей кампании вместо среднего по стране. Коэффициенты темпа — это гипотезы. Осадки и влажность материала не выводятся из месяца."
+ ],
+ "MTG documenta sensores de campo magnético en las narices, con alerta de desprendimiento en menos de # s. El ejercicio permite simular VEEMET de talla # o superior y TWINMET preparado para MFS. La selección no certifica el montaje.": [
+  "MTG describes magnetic field sensors in the adapter noses and a detachment alert in under # s. The simulator covers VEEMET size # and above and MFS-ready TWINMET. Confirm the actual installation.",
+  "MTG beschreibt Magnetfeldsensoren in den Adapternasen und eine Warnung bei Zahnverlust in weniger als # s. Die Simulation gilt für VEEMET ab Größe # und MFS-fähige TWINMET-Systeme. Sie bestätigt nicht die Eignung der Montage.",
+  "MTG décrit des capteurs de champ magnétique dans les nez des adaptateurs et une alerte en moins de # s. La simulation couvre VEEMET à partir de la taille # et TWINMET compatible MFS. Vérifiez le montage réel.",
+  "MTG описывает датчики магнитного поля в носках адаптеров и сигнал об отделении зуба менее чем за # с. Модель охватывает VEEMET от размера # и TWINMET с поддержкой MFS. Проверьте совместимость перед монтажом."
+ ],
+ "El riesgo de llegada a trituradora se aplica por incidente. Como ejemplo se usa un # % sin detección y un # % con detección para pérdidas completas. Los fragmentos conservan el riesgo base. Ambos porcentajes son supuestos y deben contrastarse con registros de planta. Los sensores no alteran las tasas de pérdida, rotura ni lesión.": [
+  "Crusher arrival risk applied per incident. Example uses # % without detection and # % with detection for complete loss. Fragments retain base risk. Both percentages are assumptions and must be checked against plant records. Sensors do not alter loss, breakage or injury rates.",
+  "Ankunftsrisiko am Brecher pro Vorfall angewendet. Beispiel verwendet # % ohne Erkennung und # % mit Erkennung für Totalverlust. Fragmente behalten Basisrisiko. Beide Prozentsätze sind Annahmen und müssen gegen Plantendatensätze überprüft werden. Sensoren ändern nicht Verlust-, Bruch- oder Verletzungsraten.",
+  "Risque d'arrivée au concasseur appliqué par incident. L'exemple utilise # % sans détection et # % avec détection pour perte totale. Les fragments conservent le risque de base. Les deux pourcentages sont des hypothèses et doivent être vérifiés par rapport aux registres de l'usine. Les capteurs ne modifient pas les taux de perte, rupture ou blessure.",
+  "Риск прибытия на дробилку применяется за инцидент. Пример использует # % без обнаружения и # % с обнаружением для полной потери. Фрагменты сохраняют базовый риск. Оба процента — это предположения и должны быть проверены по записям завода. Датчики не изменяют коэффициенты потерь, поломок или травм."
+ ],
+ "El saldo de detección es el daño esperado evitado menos la tarifa por las horas totales de máquina. El coste horario de equilibrio divide el daño esperado evitado entre esas horas. La tarifa inicial es cero por falta de cotización. Las búsquedas y falsas alarmas no generan paradas adicionales en el modelo.": [
+  "Detection balance is expected damage avoided minus rate for total machine hours. Break-even hourly cost divides expected damage avoided by those hours. Initial rate is zero due to missing quote. Searches and false alarms generate no additional stops in model.",
+  "Erkennungssaldo ist erwarteter vermiedener Schaden minus Satz für Gesamtmaschinenstunden. Gewinnschwelle-Stundenkosten teilen erwarteten vermiedenen Schaden durch diese Stunden. Anfangssatz ist null aufgrund fehlender Angebote. Suchen und Fehlalarme erzeugen keine zusätzlichen Stopps im Modell.",
+  "Le solde de détection est le dommage attendu évité moins le tarif pour les heures totales de machine. Le coût horaire d'équilibre divise le dommage attendu évité par ces heures. Le tarif initial est zéro en raison d'un devis manquant. Les recherches et les fausses alarmes ne génèrent pas d'arrêts supplémentaires dans le modèle.",
+  "Баланс обнаружения — это ожидаемый предотвращенный ущерб минус тариф за общие часы машины. Стоимость безубыточности в час делит ожидаемый предотвращенный ущерб на эти часы. Начальный тариф равен нулю из-за отсутствия предложения. Поиски и ложные тревоги не генерируют дополнительные остановки в модели."
+ ],
+ "Límite del camión": [
+  "Truck Limit",
+  "Lastkraftwagen-Grenzwert",
+  "Limite du camion",
+  "Лимит грузовика"
+ ],
+ "Riesgo base por incidente": [
+  "Base Risk per Incident",
+  "Basisrisiko pro Vorfall",
+  "Risque de base par incident",
+  "Базовый риск за инцидент"
+ ],
+ "Se aplica también a los fragmentos. Usa # si no hay trituración.": [
+  "Also Applied to Fragments. Use # If No Crushing.",
+  "Auch auf Fragmente angewendet. Verwenden Sie #, wenn keine Zerkleinerung.",
+  "Également appliqué aux fragments. Utilisez # s'il n'y a pas de concassage.",
+  "Также применяется к фрагментам. Используйте #, если нет дробления."
+ ],
+ "Al cambiar de excavadora se restablecen estos ajustes.": [
+  "Changing excavator resets these settings.",
+  "Das Ändern des Baggers setzt diese Einstellungen zurück.",
+  "Le changement d'excavatrice réinitialise ces paramètres.",
+  "Смена экскаватора сбрасывает эти параметры."
+ ],
+ "Según MTG, TWINMET admite sensores en las narices y VEEMET los admite desde la talla #.": [
+  "According to MTG, TWINMET supports sensors on the nose and VEEMET supports them from size #.",
+  "Laut MTG unterstützt TWINMET Sensoren an der Nase und VEEMET unterstützt sie ab Größe #.",
+  "Selon MTG, TWINMET supporte les capteurs sur le nez et VEEMET les supporte à partir de la taille #.",
+  "По данным MTG, TWINMET поддерживает датчики на носике, а VEEMET поддерживает их с размера #."
+ ],
+ "Confirma la talla y la referencia del adaptador antes de comprar.": [
+  "Confirm size and adapter reference before purchasing.",
+  "Größe und Adapterreferenz vor dem Kauf bestätigen.",
+  "Confirmez la taille et la référence de l'adaptateur avant d'acheter.",
+  "Подтвердите размер и ссылку адаптера перед покупкой."
+ ],
+ "Compara el mismo diente con y sin detección. Puedes editar la tarifa y la probabilidad de que la pieza llegue a la trituradora.": [
+  "Compare the same bucket tooth with and without detection. You can edit the rate and probability of the piece reaching the crusher.",
+  "Vergleichen Sie denselben Schaufelbahn mit und ohne Erkennung. Sie können die Rate und Wahrscheinlichkeit bearbeiten, dass das Teil den Brecher erreicht.",
+  "Comparez la même dent de godet avec et sans détection. Vous pouvez modifier le tarif et la probabilité que la pièce atteigne le concasseur.",
+  "Сравните один и тот же зуб ковша с обнаружением и без него. Вы можете отредактировать тариф и вероятность попадания детали в дробилку."
+ ],
+ "Las roturas parciales conservan el riesgo de base. La alerta de desprendimiento en menos de # s no garantiza que se detecte cada fragmento.": [
+  "Partial breaks retain base risk. Detachment alert in less than # s does not guarantee each fragment is detected.",
+  "Teilbrüche behalten Basisrisiko. Abtrennungswarnung in weniger als # s garantiert nicht, dass jedes Fragment erkannt wird.",
+  "Les ruptures partielles conservent le risque de base. L'alerte de détachement en moins de # s ne garantit pas que chaque fragment soit détecté.",
+  "Частичные разломы сохраняют базовый риск. Оповещение об отделении менее чем за # с не гарантирует обнаружение каждого фрагмента."
+ ],
+ "Compatibilidad": [
+  "Compatibility",
+  "Kompatibilität",
+  "Compatibilité",
+  "Совместимость"
+ ],
+ "Coste de campaña": [
+  "Campaign Cost",
+  "Kampagnenkosten",
+  "Coût de la campagne",
+  "Стоимость кампании"
+ ],
+ "Roturas parciales": [
+  "Partial Breaks",
+  "Teilbrüche",
+  "Ruptures partielles",
+  "Частичные разломы"
+ ],
+ "Las probabilidades son supuestos del ejercicio. La detección no modifica el desgaste, las roturas ni la frecuencia de pérdidas.": [
+  "Probabilities are exercise assumptions. Detection does not modify wear, breaks, or loss frequency.",
+  "Wahrscheinlichkeiten sind Übungsannahmen. Die Erkennung ändert nicht Verschleiß, Brüche oder Verlustfrequenz.",
+  "Les probabilités sont des hypothèses d'exercice. La détection ne modifie pas l'usure, les ruptures ni la fréquence des pertes.",
+  "Вероятности являются предположениями упражнения. Обнаружение не изменяет износ, разломы или частоту потерь."
+ ],
+ "Con detección": [
+  "With Detection",
+  "Mit Erkennung",
+  "Avec détection",
+  "С обнаружением"
+ ],
+ "Disponible en el simulador para VEEMET y TWINMET.": [
+  "Available in simulator for VEEMET and TWINMET.",
+  "Im Simulator für VEEMET und TWINMET verfügbar.",
+  "Disponible dans le simulateur pour VEEMET et TWINMET.",
+  "Доступно в симуляторе для VEEMET и TWINMET."
+ ],
+ "La tarifa de equilibrio es la máxima que compensa el daño esperado que se evita.": [
+  "Break-even rate is the maximum that offsets expected damage avoided.",
+  "Break-even-Rate ist das Maximum, das erwarteten vermiedenen Schaden ausgleicht.",
+  "Le tarif d'équilibre est le maximum qui compense les dommages attendus évités.",
+  "Точка безубыточности — это максимум, который компенсирует ожидаемый предотвращенный ущерб."
+ ],
+ "Probar aviso": [
+  "Test Warning",
+  "Testwarnung",
+  "Avertissement de test",
+  "Тестовое предупреждение"
+ ],
+ "Prueba de aviso": [
+  "Warning Test",
+  "Warnungstest",
+  "Test d'avertissement",
+  "Тест предупреждения"
+ ],
+ "Avisos de pérdida": [
+  "Loss Alerts",
+  "Verlustereignisse",
+  "Alertes de perte",
+  "Оповещения об убытках"
+ ],
+ "Sin impacto en el cálculo ni en el registro.": [
+  "No impact on calculation or logging.",
+  "Keine Auswirkung auf Berechnung oder Protokollierung.",
+  "Aucun impact sur le calcul ou l'enregistrement.",
+  "Без влияния на расчет или логирование."
+ ],
+ "Desprendimiento detectado": [
+  "Bucket Tooth Detachment Detected",
+  "Zahnverlust erkannt",
+  "Détachement de dent détecté",
+  "Обнаружено отделение зуба"
+ ],
+ "Alerta visual y acústica en menos de # s": [
+  "Visual and acoustic alert in less than # s",
+  "Visueller und akustischer Alarm in weniger als # s",
+  "Alerte visuelle et acoustique en moins de # s",
+  "Визуальное и акустическое предупреждение менее чем за # с"
+ ],
+ "Pieza recuperada antes de la trituradora": [
+  "Part Recovered Before Crusher",
+  "Teil vor Brecher geborgen",
+  "Pièce récupérée avant le concasseur",
+  "Деталь восстановлена до дробилки"
+ ],
+ "Cerrar aviso": [
+  "Close Alert",
+  "Warnung schließen",
+  "Fermer l'alerte",
+  "Закрыть оповещение"
+ ],
+ "Ver último aviso": [
+  "View Last Alert",
+  "Letzte Warnung anzeigen",
+  "Afficher la dernière alerte",
+  "Просмотр последнего оповещения"
+ ],
+ "Sensor activo": [
+  "Sensor Active",
+  "Sensor aktiv",
+  "Capteur actif",
+  "Датчик активен"
+ ],
+ "Cambio no planificado": [
+  "Unplanned Change",
+  "Ungeplanter Wechsel",
+  "Changement non planifié",
+  "Незапланированная замена"
+ ],
+ "¿Dónde se ven las alertas del sensor durante la simulación?": [
+  "Where are sensor alerts shown during simulation?",
+  "Wo werden Sensormeldungen während der Simulation angezeigt?",
+  "Où les alertes du capteur s'affichent-elles pendant la simulation?",
+  "Где отображаются оповещения датчика во время моделирования?"
+ ],
+ "Con GET DETECTION activo, cada pérdida completa simulada aparece sobre la escena y en el registro con hora y resultado. Puedes repetir el último aviso. La prueba comprueba la presentación sin añadir incidentes ni costes. El recuento de avisos puede diferir de las pérdidas esperadas.": [
+  "With GET DETECTION active, each simulated complete loss appears on scene and in log with timestamp and result. You can replay the last alert. Test verifies display without adding incidents or costs. Alert count may differ from expected losses.",
+  "Mit GET DETECTION aktiv erscheint jeder simulierte Totalverlust in der Szene und im Protokoll mit Zeitstempel und Ergebnis. Sie können die letzte Warnung wiederholen. Test überprüft die Anzeige ohne Vorfälle oder Kosten hinzuzufügen. Die Warnungsanzahl kann von erwarteten Verlusten abweichen.",
+  "Avec GET DETECTION actif, chaque perte complète simulée apparaît sur la scène et dans le journal avec horodatage et résultat. Vous pouvez rejouer la dernière alerte. Le test vérifie l'affichage sans ajouter d'incidents ni de coûts. Le nombre d'alertes peut différer des pertes attendues.",
+  "При активном GET DETECTION каждая смоделированная полная потеря отображается на сцене и в журнале с временной меткой и результатом. Вы можете повторить последнее оповещение. Тест проверяет отображение без добавления инцидентов или затрат. Количество оповещений может отличаться от ожидаемых потерь."
  ]
 }

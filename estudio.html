@@ -16,7 +16,7 @@ while(i<L.length){const l=L[i]
   if(/^(- |\d+\. )/.test(l)){const ol=/^\d/.test(l),it=[];while(i<L.length&&/^(- |\d+\. )/.test(L[i]))it.push(L[i++].replace(/^(- |\d+\. )/,''));h+=`<${ol?'ol':'ul'}>${it.map(x=>`<li>${inl(x)}</li>`).join('')}</${ol?'ol':'ul'}>`;continue}
   if(l.startsWith('# '))h+=`<h1>${inl(l.slice(2))}</h1>`;else if(l.startsWith('## '))h+=`<h2>${inl(l.slice(3))}</h2>`;else if(l.trim())h+=`<p>${inl(l)}</p>`
   i++}
-document.getElementById('a').innerHTML=h+'<h2>Fuentes de los escenarios y perfiles</h2>'+Object.entries(MINAS).map(([id,m])=>`<p><b>${m.nombre}</b> · ${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">${new URL(fuenteMina(m)).hostname.replace("www.","")} ↗</a> · <a href="./?mina=${id}">Abrir escenario</a></p>`).join('')+Object.values(RIVALES).map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener">${s.nombre} · ficha del fabricante (PDF) ↗</a></p>`).join('')
+document.getElementById('a').innerHTML=h+'<p><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></p><h2>Fuentes de los escenarios y perfiles</h2>'+Object.entries(MINAS).map(([id,m])=>`<p><b>${m.nombre}</b> · ${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">${new URL(fuenteMina(m)).hostname.replace("www.","")} ↗</a> · <a href="./?mina=${id}">Abrir escenario</a></p>`).join('')+Object.values(RIVALES).map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener">${s.nombre} · ficha del fabricante (PDF) ↗</a></p>`).join('')
 import {iniciaIdiomas} from './idiomas.js'
 iniciaIdiomas()
 </script></body></html>
