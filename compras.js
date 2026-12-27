@@ -1,6 +1,6 @@
-import {referencia,partidas,funcion,idOferta,montaje,sensibilidad,cambio} from './contrato.js?v=fb80cef4aab7'
-import {campos,leer,f,esc,$,lectura} from './taller.js?v=fb80cef4aab7'
-import {SISTEMAS,origenPAI,diente,minutos,aplicacion,tallaTwinmet} from './model.js?v=fb80cef4aab7'
+import {referencia,partidas,funcion,idOferta,montaje,sensibilidad,cambio} from './contrato.js?v=0aabf28ee8ff'
+import {campos,leer,f,esc,$,lectura} from './taller.js?v=0aabf28ee8ff'
+import {SISTEMAS,origenPAI,diente,minutos,aplicacion,tallaTwinmet} from './model.js?v=0aabf28ee8ff'
 const ofertas=new Map(),borradores=new Map(),txt='text',num='number',check='check'
 const service=['General','Abrasión','Impacto','Penetración','Fondo plano','Doble punta']
 const nombre=c=>SISTEMAS[c.sistema].nombre+' '+c.diseno

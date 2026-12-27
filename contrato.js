@@ -1,5 +1,5 @@
-import {diente,minutos,clave,proyectar,reparto,tallaTwinmet,aplicacion,advertencias,estadoSensor} from './model.js?v=fb80cef4aab7'
-import {aptitud} from './operacion.js?v=fb80cef4aab7'
+import {diente,minutos,clave,proyectar,reparto,tallaTwinmet,aplicacion,advertencias,estadoSensor} from './model.js?v=0aabf28ee8ff'
+import {aptitud} from './operacion.js?v=0aabf28ee8ff'
 export function referencia(c){
  const t=c.tallas?.[c.sistema],k=c.diseno
  if(c.sistema==='twinmet'){

@@ -1,7 +1,7 @@
-import {MAQUINAS,desdeMaquina,sistemasPara,disenosPara,SISTEMAS,tallasTM,tallaTwinmet,estadoSensor,insightsCompatible,origenPAI,clave} from './model.js?v=fb80cef4aab7'
-import {rango,cargaNeta,aptitud} from './operacion.js?v=fb80cef4aab7'
-import {referencia,funcion} from './contrato.js?v=fb80cef4aab7'
-import {montajeSVG,PASOS_MONTAJE,guiaTalla,BP,bpDefs,cota} from './plano.js?v=fb80cef4aab7'
+import {MAQUINAS,desdeMaquina,sistemasPara,disenosPara,SISTEMAS,tallasTM,tallaTwinmet,estadoSensor,insightsCompatible,origenPAI,clave} from './model.js?v=0aabf28ee8ff'
+import {rango,cargaNeta,aptitud} from './operacion.js?v=0aabf28ee8ff'
+import {referencia,funcion} from './contrato.js?v=0aabf28ee8ff'
+import {montajeSVG,PASOS_MONTAJE,guiaTalla,BP,bpDefs,cota} from './plano.js?v=0aabf28ee8ff'
 export const esc=x=>String(x??'').replace(/[<>"'&]/g,k=>'&#'+k.charCodeAt(0)+';')
 export const f=(v,d=2)=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:d})
 export const $=k=>document.getElementById(k)
@@ -90,7 +90,7 @@ export function taller(c,cambia,elegir,actual,instala){
  $('tallerResumen').textContent=(e.id||m.nombre)+' · '+(e.tipo||'Mi cazo')+' · '+f(c.cazo)+' m³ · '+(a.length?'Validación pendiente':'Carga declarada verificada')
  $('boxTaller').innerHTML=`<div class="barraTec"><button type="button" id="crearMaq">Añadir máquina</button><select aria-label="Fichas locales" id="fichas"><option value="">Recuperar por ID local</option>${fleet.map((x,i)=>`<option value="${i}">${esc(x.equipo.id)}</option>`).join('')}</select><label class="archivo">Foto de placa<input type="file" id="placaLocal" accept="image/jpeg,image/png,image/webp"></label></div>
  <img id="prePlaca" alt="Placa del equipo" ${fotoURL?'src="'+fotoURL+'"':'hidden'}><p>La foto solo se previsualiza en este dispositivo. Las fichas se guardan en este navegador al pulsar Guardar. Las ofertas y las medidas privadas quedan fuera del enlace.</p>
- <form id="nuevaMaq" hidden><h4>Máquina del cliente</h4>${inputs({clase:'mineria'},custom)}<p>Importa un JSON con los mismos campos. <button type="button" id="plantilla">Descargar ejemplo</button></p><input type="file" id="jsonMaq" accept=".json?v=fb80cef4aab7"> ${submit('Incorporar máquina')}</form>
+ <form id="nuevaMaq" hidden><h4>Máquina del cliente</h4>${inputs({clase:'mineria'},custom)}<p>Importa un JSON con los mismos campos. <button type="button" id="plantilla">Descargar ejemplo</button></p><input type="file" id="jsonMaq" accept=".json?v=0aabf28ee8ff"> ${submit('Incorporar máquina')}</form>
  ${variantes[c.maquina]?`<div class="barraTec">${variantes[c.maquina].map(([x,v,a,n],i)=>`<button data-oem="${i}">${x==='retro'?'Retro':'Frontal'} · ${v} m³ · ${a} mm · ${n} dientes</button>`).join('')}<a target="_blank" rel="noopener" href="${m.ficha}">Komatsu PDF ↗</a></div><p>Paquete Heavy Duty · Hensley ${variantes[c.maquina][0][8]} · máximo 1,8 t/m³. Usar otra familia requiere comprobar la adaptación. La altura publicada es máxima.</p>`:''}
  ${c.maquina==='ec750'?'<div id="guiaVolvo"></div>':''}
  <form id="formEquipo"><h4>01 · Equipo instalado</h4>${inputs({...base,a:actual},[...equipoCampos.slice(0,8),['a','Punta instalada · oferta A',codigos]])}

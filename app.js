@@ -1,22 +1,22 @@
-import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=fb80cef4aab7'
-import {funcion,referencia} from './contrato.js?v=fb80cef4aab7'
-import {compras,evaluacion,desglose} from './compras.js?v=fb80cef4aab7'
-import {jornada,aptitud} from './operacion.js?v=fb80cef4aab7'
-import {estadoSensor,origenPAI} from './model.js?v=fb80cef4aab7'
-import {iniciaIdiomas,traducir} from './idiomas.js?v=fb80cef4aab7'
-import {motores} from './flota.js?v=fb80cef4aab7'
-import {perspectiva} from './perfiles.js?v=fb80cef4aab7'
-import {fotoLugar,estadistica} from './fotos.js?v=fb80cef4aab7'
-import {preguntas} from './faq.js?v=fb80cef4aab7'
-import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=fb80cef4aab7'
-import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=fb80cef4aab7'
-import {RIVALES,criterio} from './competencia.js?v=fb80cef4aab7'
-import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=fb80cef4aab7'
-import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=fb80cef4aab7'
-import {iconoClima,ARRANQUE,iconoArranque,escalaDensidad,fichaDensidad,vistaToneladas,vistaAcople,CRED_MAT,COLOR_MAT} from './visual.js?v=fb80cef4aab7'
-import {cazoIso,cazoFrente} from './plano.js?v=fb80cef4aab7'
-import {resumenPlan,mapaMundi} from './resumen.js?v=fb80cef4aab7'
-import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=fb80cef4aab7'
+import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=0aabf28ee8ff'
+import {funcion,referencia} from './contrato.js?v=0aabf28ee8ff'
+import {compras,evaluacion,desglose} from './compras.js?v=0aabf28ee8ff'
+import {jornada,aptitud} from './operacion.js?v=0aabf28ee8ff'
+import {estadoSensor,origenPAI} from './model.js?v=0aabf28ee8ff'
+import {iniciaIdiomas,traducir} from './idiomas.js?v=0aabf28ee8ff'
+import {motores} from './flota.js?v=0aabf28ee8ff'
+import {perspectiva} from './perfiles.js?v=0aabf28ee8ff'
+import {fotoLugar,estadistica} from './fotos.js?v=0aabf28ee8ff'
+import {preguntas} from './faq.js?v=0aabf28ee8ff'
+import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=0aabf28ee8ff'
+import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=0aabf28ee8ff'
+import {RIVALES,criterio} from './competencia.js?v=0aabf28ee8ff'
+import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=0aabf28ee8ff'
+import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=0aabf28ee8ff'
+import {iconoClima,ARRANQUE,iconoArranque,escalaDensidad,fichaDensidad,vistaToneladas,vistaAcople,CRED_MAT,COLOR_MAT} from './visual.js?v=0aabf28ee8ff'
+import {cazoIso,cazoFrente} from './plano.js?v=0aabf28ee8ff'
+import {resumenPlan,mapaMundi} from './resumen.js?v=0aabf28ee8ff'
+import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=0aabf28ee8ff'
 const $=id=>document.getElementById(id)
 const nombresPaso=[...document.querySelectorAll('.paso .actions .next')].map(b=>b.textContent)
 // v14 · Render oficial de cada diseño, recortado de los catálogos MTG (PDF públicos de mtgcorp.com)
@@ -896,7 +896,7 @@ let e3d=null,modo3d=false
 const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv,$('alertaGET'))
 const cv3=document.createElement('canvas');cv3.id='cv3';cv3.tabIndex=0;cv3.setAttribute('aria-label','Escena 3D de la mina: arrastra para girar, rueda o pellizco para acercar, flechas para girar');lienzo.prepend(cv3)
 async function pon3d(on){
-  if(on&&!e3d){try{const m=await import('./scene3d.js?v=fb80cef4aab7');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
+  if(on&&!e3d){try{const m=await import('./scene3d.js?v=0aabf28ee8ff');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
   modo3d=on;lienzo.classList.toggle('es3d',on);document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vista==='3d')===on)))
   $('giro3d').hidden=!on;sucio=true}
 let recorrido=null
