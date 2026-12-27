@@ -1,5 +1,5 @@
-import {consumo} from './operacion.js?v=0aabf28ee8ff'
-import {RIVALES} from './competencia.js?v=0aabf28ee8ff'
+import {consumo} from './operacion.js?v=3d7445ce9262'
+import {RIVALES} from './competencia.js?v=3d7445ce9262'
 // MTG Mina · modelo de trabajo de una excavadora con dientes MTG.
 // D = dato publicado por MTG (catálogos 2024/2025, flyers, web mtgcorp.com/es).
 // S = supuesto del modelo, editable: hay que sustituirlo por datos de campo.

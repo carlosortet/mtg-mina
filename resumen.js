@@ -1,6 +1,6 @@
 // Resumen gráfico del plan (paso 7): lugar, mapamundi, máquina, diente y misión.
 // Solo dibuja con datos que ya calcula app.js.
-import {MUNDO} from './mundo.js?v=0aabf28ee8ff'
+import {MUNDO} from './mundo.js?v=3d7445ce9262'
 const esc=x=>String(x??'').replace(/[<>"'&]/g,k=>'&#'+k.charCodeAt(0)+';')
 // Coordenadas aproximadas (lat, lon) de la zona de cada país y de cada mina de referencia
 export const COORD={us:[33.1,-111.2],es:[37.1,-2.4],cl:[-24.3,-69.1],pe:[-9.5,-77.1],za:[-28.7,24.8],bw:[-24.6,24.7],au:[-22.5,118.6],ca:[64.7,-110.6],ru:[62.5,114],no:[60.4,5.3],br:[-6.1,-50.2],mx:[30.9,-110.2],ma:[32.9,-6.9],

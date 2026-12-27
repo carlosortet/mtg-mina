@@ -1,6 +1,6 @@
-import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=0aabf28ee8ff'
-import {PAGINAS,GENERAL} from './galeria.js?v=0aabf28ee8ff'
-import {MINAS,fuenteMina} from './lugares.js?v=0aabf28ee8ff'
+import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=3d7445ce9262'
+import {PAGINAS,GENERAL} from './galeria.js?v=3d7445ce9262'
+import {MINAS,fuenteMina} from './lugares.js?v=3d7445ce9262'
 export function preguntas(c,origen,fase=1,todas=false){
  const enlace=(url,t)=>`<a href="${url}" target="_blank" rel="noopener">${t} ↗</a>`
  const mtg=k=>enlace(origen[k][1],origen[k][0])
