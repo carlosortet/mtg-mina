@@ -1,0 +1,2384 @@
+{
+ "Nuevo proyecto": [
+  "New project",
+  "Neues Projekt",
+  "Nouveau projet",
+  "Новый проект"
+ ],
+ "Lugar, material, demanda y turnos": [
+  "Location, material, demand and shifts",
+  "Standort, Material, Nachfrage und Schichten",
+  "Lieu, matériau, demande et équipes",
+  "Место, материал, спрос и смены"
+ ],
+ "Equipo instalado ↗": [
+  "Installed equipment ↗",
+  "Installierte Ausrüstung ↗",
+  "Équipement installé ↗",
+  "Установленное оборудование ↗"
+ ],
+ "Recuperar ficha, importar máquina o registrar placa y cazo": [
+  "Retrieve sheet, import machine or register plate and bucket",
+  "Datenblatt abrufen, Maschine importieren oder Schild und Schaufel registrieren",
+  "Récupérer la fiche, importer la machine ou enregistrer la plaque et le godet",
+  "Получить лист, импортировать машину или зарегистрировать пластину и ковш"
+ ],
+ "Arranque del material": [
+  "Material extraction",
+  "Materialabbau",
+  "Extraction de matériau",
+  "Добыча материала"
+ ],
+ "Excavación directa": [
+  "Direct excavation",
+  "Direktbagger",
+  "Excavation directe",
+  "Прямая экскавация"
+ ],
+ "Escarificado": [
+  "Scarification",
+  "Lockerung",
+  "Scarification",
+  "Рыхление"
+ ],
+ "Reexcavación": [
+  "Re-excavation",
+  "Wiederabbau",
+  "Ré-excavation",
+  "Переэкскавация"
+ ],
+ "Contexto del ensayo. Ajusta la densidad al material suelto.": [
+  "Test context. Adjust density to loose material.",
+  "Testkontexte. Passen Sie die Dichte an lockeres Material an.",
+  "Contexte d'essai. Ajustez la densité au matériau meuble.",
+  "Контекст испытания. Отрегулируйте плотность рыхлого материала."
+ ],
+ "Horas por turno": [
+  "Hours per shift",
+  "Stunden pro Schicht",
+  "Heures par équipe",
+  "Часов за смену"
+ ],
+ "Turnos al día": [
+  "Shifts per day",
+  "Schichten pro Tag",
+  "Équipes par jour",
+  "Смен в день"
+ ],
+ "# h/día": [
+  "# h/day",
+  "# h/Tag",
+  "# h/jour",
+  "# ч/день"
+ ],
+ "# t. Compara jornadas de # h con cazo al # % y cambios de camión de # s. Las posiciones, el alcance y las tarifas son supuestos de trabajo.": [
+  "# t. Compare # h workdays with bucket at # % and truck changes of # s. Positions, reach and rates are working assumptions.",
+  "# t. Vergleichen Sie # h Arbeitstage mit Schaufel bei # % und Lastwagenwechsel von # s. Positionen, Reichweite und Tarife sind Arbeitshypothesen.",
+  "# t. Comparez des journées de # h avec godet à # % et changements de camion de # s. Les positions, la portée et les tarifs sont des hypothèses de travail.",
+  "# т. Сравните рабочие дни # ч с ковшом на # % и смены грузовиков # с. Позиции, досягаемость и тарифы являются рабочими предположениями."
+ ],
+ "Mi cazo y mi flota": [
+  "My bucket and my fleet",
+  "Meine Schaufel und meine Flotte",
+  "Mon godet et ma flotte",
+  "Мой ковш и мой парк"
+ ],
+ "Mi cazo": [
+  "My bucket",
+  "Meine Schaufel",
+  "Mon godet",
+  "Мой ковш"
+ ],
+ "Validación pendiente": [
+  "Pending validation",
+  "Validierung ausstehend",
+  "Validation en attente",
+  "Ожидание проверки"
+ ],
+ "Añadir máquina": [
+  "Add machine",
+  "Maschine hinzufügen",
+  "Ajouter une machine",
+  "Добавить машину"
+ ],
+ "Recuperar por ID local": [
+  "Retrieve by local ID",
+  "Nach lokaler ID abrufen",
+  "Récupérer par ID local",
+  "Получить по локальному ID"
+ ],
+ "Foto de placa": [
+  "Plate photo",
+  "Plattenfoto",
+  "Photo de plaque",
+  "Фото пластины"
+ ],
+ "La foto solo se previsualiza en este dispositivo. Las fichas se guardan en este navegador al pulsar Guardar. Las ofertas y las medidas privadas quedan fuera del enlace.": [
+  "The photo is only previewed on this device. Sheets are saved in this browser when you press Save. Offers and private measurements are outside the link.",
+  "Das Foto wird nur auf diesem Gerät in der Vorschau angezeigt. Blätter werden in diesem Browser gespeichert, wenn Sie Speichern drücken. Angebote und private Messungen sind außerhalb des Links.",
+  "La photo n'est prévisualisée que sur cet appareil. Les fiches sont enregistrées dans ce navigateur lorsque vous appuyez sur Enregistrer. Les offres et les mesures privées sont en dehors du lien.",
+  "Фото предпросмотривается только на этом устройстве. Листы сохраняются в этом браузере при нажатии кнопки Сохранить. Предложения и приватные измерения находятся вне ссылки."
+ ],
+ "Máquina del cliente": [
+  "Customer machine",
+  "Kundenmaschine",
+  "Machine client",
+  "Машина клиента"
+ ],
+ "Modelo": [
+  "Model",
+  "Modell",
+  "Modèle",
+  "Модель"
+ ],
+ "Potencia": [
+  "Power",
+  "Leistung",
+  "Puissance",
+  "Мощность"
+ ],
+ "kW": [
+  "kW",
+  "kW",
+  "kW",
+  "кВт"
+ ],
+ "Alcance": [
+  "Reach",
+  "Reichweite",
+  "Portée",
+  "Досягаемость"
+ ],
+ "Aplicación": [
+  "Application",
+  "Anwendung",
+  "Application",
+  "Применение"
+ ],
+ "Construcción y canteras": [
+  "Construction and quarries",
+  "Bau und Steinbrüche",
+  "Construction et carrières",
+  "Строительство и карьеры"
+ ],
+ "Volumen": [
+  "Volume",
+  "Volumen",
+  "Volume",
+  "Объем"
+ ],
+ "Posiciones": [
+  "Positions",
+  "Positionen",
+  "Positions",
+  "Позиции"
+ ],
+ "Tarifa": [
+  "Rate",
+  "Tarif",
+  "Tarif",
+  "Тариф"
+ ],
+ "Importa un JSON con los mismos campos.": [
+  "Import a JSON with the same fields.",
+  "Importieren Sie eine JSON mit denselben Feldern.",
+  "Importez un JSON avec les mêmes champs.",
+  "Импортируйте JSON с теми же полями."
+ ],
+ "Descargar ejemplo": [
+  "Download example",
+  "Beispiel herunterladen",
+  "Télécharger l'exemple",
+  "Загрузить пример"
+ ],
+ "Incorporar máquina": [
+  "Incorporate machine",
+  "Maschine einbauen",
+  "Incorporer la machine",
+  "Встроить машину"
+ ],
+ "Equipo instalado": [
+  "Installed equipment",
+  "Installierte Ausrüstung",
+  "Équipement installé",
+  "Установленное оборудование"
+ ],
+ "ID local de flota": [
+  "Local fleet ID",
+  "Lokale Flotten-ID",
+  "ID de flotte local",
+  "Локальный ID парка"
+ ],
+ "Código de placa": [
+  "Plate code",
+  "Plattennummer",
+  "Code de plaque",
+  "Код пластины"
+ ],
+ "Variante regional": [
+  "Regional variant",
+  "Regionalvariante",
+  "Variante régionale",
+  "Региональный вариант"
+ ],
+ "Brazo / pluma": [
+  "Arm / boom",
+  "Arm / Ausleger",
+  "Bras / flèche",
+  "Рукав / стрела"
+ ],
+ "Configuración": [
+  "Configuration",
+  "Konfiguration",
+  "Configuration",
+  "Конфигурация"
+ ],
+ "Retro": [
+  "Retro",
+  "Retro",
+  "Rétro",
+  "Ретро"
+ ],
+ "Frontal": [
+  "Front",
+  "Front",
+  "Frontal",
+  "Фронтальный"
+ ],
+ "Accionamiento": [
+  "Drive",
+  "Antrieb",
+  "Entraînement",
+  "Привод"
+ ],
+ "Diésel": [
+  "Diesel",
+  "Diesel",
+  "Diesel",
+  "Дизель"
+ ],
+ "Eléctrica": [
+  "Electric",
+  "Elektrisch",
+  "Électrique",
+  "Электрический"
+ ],
+ "Arranque ISO": [
+  "ISO start",
+  "ISO-Start",
+  "Démarrage ISO",
+  "Запуск ISO"
+ ],
+ "kN": [
+  "kN",
+  "kN",
+  "kN",
+  "кН"
+ ],
+ "Ficha y revisión del fabricante": [
+  "Manufacturer datasheet and revision",
+  "Herstellerdatenblatt und Überprüfung",
+  "Fiche technique et révision du fabricant",
+  "Техническое описание и проверка производителя"
+ ],
+ "Punta instalada": [
+  "Installed tip",
+  "Installierte Spitze",
+  "Pointe installée",
+  "Установленный наконечник"
+ ],
+ "oferta A": [
+  "Offer A",
+  "Angebot A",
+  "Offre A",
+  "Предложение A"
+ ],
+ "Bradken Zenith EP": [
+  "Bradken Zenith EP",
+  "Bradken Zenith EP",
+  "Bradken Zenith EP",
+  "Bradken Zenith EP"
+ ],
+ "Bradken Zenith EPL": [
+  "Bradken Zenith EPL",
+  "Bradken Zenith EPL",
+  "Bradken Zenith EPL",
+  "Bradken Zenith EPL"
+ ],
+ "Bradken Zenith EHD": [
+  "Bradken Zenith EHD",
+  "Bradken Zenith EHD",
+  "Bradken Zenith EHD",
+  "Bradken Zenith EHD"
+ ],
+ "Cazo y camión": [
+  "Bucket and truck",
+  "Cazo und Lastwagen",
+  "Cazo et camion",
+  "Ковш и грузовик"
+ ],
+ "Rango de trabajo #–# m³. Un solo valor indica la capacidad de referencia. Para otra variante registra ficha, mínimo y máximo. Las clases de servicio describen la aplicación. La masa y el volumen proceden de tu ficha.": [
+  "Working range #–# m³. A single value indicates reference capacity. For another variant register datasheet, minimum and maximum. Service classes describe the application. Mass and volume come from your datasheet.",
+  "Arbeitsbereich #–# m³. Ein einzelner Wert gibt die Referenzkapazität an. Für eine andere Variante Datenblatt, Minimum und Maximum registrieren. Serviceklassen beschreiben die Anwendung. Masse und Volumen stammen aus Ihrem Datenblatt.",
+  "Plage de travail #–# m³. Une seule valeur indique la capacité de référence. Pour une autre variante enregistrez la fiche technique, le minimum et le maximum. Les classes de service décrivent l'application. La masse et le volume proviennent de votre fiche technique.",
+  "Рабочий диапазон #–# м³. Одно значение указывает эталонную емкость. Для другого варианта зарегистрируйте техническое описание, минимум и максимум. Классы обслуживания описывают применение. Масса и объем указаны в вашем техническом описании."
+ ],
+ "Uso general para material suelto, roca para material fragmentado y roca severa para abrasión e impactos altos.": [
+  "General purpose for loose material, rock for fragmented material and severe rock for high abrasion and impacts.",
+  "Allzweck für loses Material, Gestein für zerkleinertes Material und hartes Gestein für hohe Verschleiß- und Schlagbeanspruchung.",
+  "Usage général pour matériau meuble, roche pour matériau fragmenté et roche sévère pour abrasion et impacts élevés.",
+  "Общего назначения для рыхлого материала, скала для фрагментированного материала и тяжелая скала для высокого износа и ударов."
+ ],
+ "Familias de cazos Cat ↗": [
+  "Cat bucket families ↗",
+  "Cat-Cazo-Familien ↗",
+  "Familles de cazos Cat ↗",
+  "Семейства ковшей Cat ↗"
+ ],
+ "Servicio": [
+  "Service",
+  "Dienst",
+  "Service",
+  "Обслуживание"
+ ],
+ "Uso general": [
+  "General purpose",
+  "Allzweck",
+  "Usage général",
+  "Общего назначения"
+ ],
+ "Roca": [
+  "Rock",
+  "Gestein",
+  "Roche",
+  "Скала"
+ ],
+ "Roca severa": [
+  "Severe rock",
+  "Hartes Gestein",
+  "Roche sévère",
+  "Тяжелая скала"
+ ],
+ "Norma de volumen": [
+  "Volume standard",
+  "Volumenstandard",
+  "Norme de volume",
+  "Стандарт объема"
+ ],
+ "Masa equipada": [
+  "Equipped mass",
+  "Ausgerüstete Masse",
+  "Masse équipée",
+  "Оснащенная масса"
+ ],
+ "kg": [
+  "kg",
+  "kg",
+  "kg",
+  "кг"
+ ],
+ "Ancho": [
+  "Width",
+  "Breite",
+  "Largeur",
+  "Ширина"
+ ],
+ "mm": [
+  "mm",
+  "mm",
+  "mm",
+  "мм"
+ ],
+ "Radio de punta": [
+  "Tip radius",
+  "Spitzenradius",
+  "Rayon de pointe",
+  "Радиус наконечника"
+ ],
+ "Altura de descarga": [
+  "Discharge height",
+  "Abwurfhöhe",
+  "Hauteur de décharge",
+  "Высота разгрузки"
+ ],
+ "Borde de caja": [
+  "Box edge",
+  "Kastenkante",
+  "Bord de caisse",
+  "Край ящика"
+ ],
+ "Mínimo de variante": [
+  "Variant minimum",
+  "Variantminimum",
+  "Minimum de variante",
+  "Минимум варианта"
+ ],
+ "Máximo de variante": [
+  "Variant maximum",
+  "Variantmaximum",
+  "Maximum de variante",
+  "Максимум варианта"
+ ],
+ "Caja útil": [
+  "Useful bucket",
+  "Nutzbucket",
+  "Godet utile",
+  "Полезный объем ковша"
+ ],
+ "Labio y posiciones": [
+  "Lip and positions",
+  "Labium und Positionen",
+  "Lèvre et positions",
+  "Лезвие и позиции"
+ ],
+ "Labio": [
+  "Lip",
+  "Labium",
+  "Lèvre",
+  "Лезвие"
+ ],
+ "Pendiente": [
+  "Slope",
+  "Neigung",
+  "Pente",
+  "Уклон"
+ ],
+ "Fundido": [
+  "Cast",
+  "Guss",
+  "Coulé",
+  "Литой"
+ ],
+ "Placa laminada": [
+  "Laminated plate",
+  "Laminierte Platte",
+  "Plaque laminée",
+  "Ламинированная пластина"
+ ],
+ "Referencia de labio": [
+  "Lip reference",
+  "Labium-Referenz",
+  "Référence de lèvre",
+  "Справочное лезвие"
+ ],
+ "Adaptador / nariz": [
+  "Adapter / nose",
+  "Adapter / Nase",
+  "Adaptateur / nez",
+  "Адаптер / носик"
+ ],
+ "Espesor": [
+  "Thickness",
+  "Dicke",
+  "Épaisseur",
+  "Толщина"
+ ],
+ "Bisel": [
+  "Bevel",
+  "Fase",
+  "Biseau",
+  "Скос"
+ ],
+ "Entre centros": [
+  "Between centers",
+  "Zwischen Mittelpunkten",
+  "Entre centres",
+  "Между центрами"
+ ],
+ "Protecciones": [
+  "Protections",
+  "Schutzvorrichtungen",
+  "Protections",
+  "Защиты"
+ ],
+ "Carga admisible": [
+  "Permissible load",
+  "Zulässige Last",
+  "Charge admissible",
+  "Допустимая нагрузка"
+ ],
+ "Con carga neta se respeta el valor indicado. Con límite bruto se resta la masa equipada y las otras masas una sola vez. Escribe # si no hay otras masas.": [
+  "With net load the indicated value is respected. With gross limit the equipped mass and other masses are subtracted only once. Enter # if there are no other masses.",
+  "Bei Nettolast wird der angegebene Wert eingehalten. Bei Bruttolimit wird die ausgerüstete Masse und andere Massen nur einmal abgezogen. Geben Sie # ein, wenn keine anderen Massen vorhanden sind.",
+  "Avec charge nette la valeur indiquée est respectée. Avec limite brute la masse équipée et les autres masses sont soustraites une seule fois. Entrez # s'il n'y a pas d'autres masses.",
+  "При чистой нагрузке соблюдается указанное значение. При валовом пределе оборудованная масса и другие массы вычитаются только один раз. Введите #, если других масс нет."
+ ],
+ "Carga neta": [
+  "Net load",
+  "Nettolast",
+  "Charge nette",
+  "Чистая нагрузка"
+ ],
+ "Alcance de trabajo": [
+  "Working reach",
+  "Arbeitsbereich",
+  "Portée de travail",
+  "Рабочий вылет"
+ ],
+ "Límite del fabricante": [
+  "Manufacturer limit",
+  "Herstellergrenzwert",
+  "Limite du fabricant",
+  "Предел производителя"
+ ],
+ "Carga útil neta": [
+  "Net useful load",
+  "Netto-Nutzlast",
+  "Charge utile nette",
+  "Чистая полезная нагрузка"
+ ],
+ "Masa bruta suspendida": [
+  "Gross suspended mass",
+  "Bruttosuspendierte Masse",
+  "Masse brute suspendue",
+  "Валовая подвешенная масса"
+ ],
+ "Límite bruto": [
+  "Gross limit",
+  "Bruttolimit",
+  "Limite brute",
+  "Валовой предел"
+ ],
+ "Otras masas a restar": [
+  "Other masses to subtract",
+  "Andere abzuziehende Massen",
+  "Autres masses à soustraire",
+  "Другие массы для вычитания"
+ ],
+ "Masas incluidas en el límite": [
+  "Masses included in the limit",
+  "Im Limit enthaltene Massen",
+  "Masses incluses dans la limite",
+  "Массы, включенные в предел"
+ ],
+ "He verificado la variante y la tabla de carga al alcance indicado": [
+  "I have verified the variant and load table at the indicated reach",
+  "Ich habe die Variante und die Lasttabelle bei der angegebenen Reichweite überprüft",
+  "J'ai vérifié la variante et le tableau de charge à la portée indiquée",
+  "Я проверил вариант и таблицу нагрузок на указанном вылете"
+ ],
+ "Aplicar equipo": [
+  "Apply equipment",
+  "Ausrüstung anwenden",
+  "Appliquer l'équipement",
+  "Применить оборудование"
+ ],
+ "Aplicar y guardar por ID": [
+  "Apply and save by ID",
+  "Nach ID anwenden und speichern",
+  "Appliquer et enregistrer par ID",
+  "Применить и сохранить по ID"
+ ],
+ "Catálogo por aplicación": [
+  "Catalog by application",
+  "Katalog nach Anwendung",
+  "Catalogue par application",
+  "Каталог по применению"
+ ],
+ "Talla del sistema": [
+  "System size",
+  "Systemgröße",
+  "Taille du système",
+  "Размер системы"
+ ],
+ "He comprobado la talla y el adaptador preparado para MFS": [
+  "I have checked the size and adapter prepared for MFS",
+  "Ich habe die Größe und den für MFS vorbereiteten Adapter überprüft",
+  "J'ai vérifié la taille et l'adaptateur préparé pour MFS",
+  "Я проверил размер и адаптер, подготовленный для MFS"
+ ],
+ "F y U figuran en construcción. Para acreditar MFS indica también el adaptador en Mi cazo.": [
+  "F and U are in construction. To certify MFS also indicate the adapter in My bucket.",
+  "F und U befinden sich im Bau. Um MFS zu zertifizieren, geben Sie auch den Adapter in Meinem Eimer an.",
+  "F et U sont en construction. Pour certifier MFS indiquez également l'adaptateur dans Mon godet.",
+  "F и U находятся в стадии строительства. Для сертификации MFS также укажите адаптер в Моем ковше."
+ ],
+ "Labio y punta": [
+  "Lip and tip",
+  "Labium und Spitze",
+  "Lèvre et pointe",
+  "Лезвие и острие"
+ ],
+ "Posición #": [
+  "Position #",
+  "Position #",
+  "Position #",
+  "Позиция #"
+ ],
+ "Esquina izquierda": [
+  "Left corner",
+  "Linke Ecke",
+  "Coin gauche",
+  "Левый угол"
+ ],
+ "Entre centros —": [
+  "Between centers —",
+  "Zwischen Mittelpunkten —",
+  "Entre centres —",
+  "Между центрами —"
+ ],
+ "Protección": [
+  "Protection",
+  "Schutz",
+  "Protection",
+  "Защита"
+ ],
+ "Punta": [
+  "Tip",
+  "Spitze",
+  "Pointe",
+  "Острие"
+ ],
+ "Lote —": [
+  "Batch —",
+  "Charge —",
+  "Lot —",
+  "Партия —"
+ ],
+ "Montado": [
+  "Assembled",
+  "Montiert",
+  "Assemblé",
+  "Собран"
+ ],
+ "Despiece": [
+  "Exploded view",
+  "Explosionszeichnung",
+  "Vue éclatée",
+  "Разобранный вид"
+ ],
+ "Desgaste": [
+  "Wear",
+  "Verschleiß",
+  "Usure",
+  "Износ"
+ ],
+ "Sensor": [
+  "Sensor",
+  "Sensor",
+  "Capteur",
+  "Датчик"
+ ],
+ "Nariz": [
+  "Adapter nose",
+  "Adapter-Nase",
+  "Nez adaptateur",
+  "Адаптер-нос"
+ ],
+ "Esquema funcional sin escala. Confirma los códigos y cierres con el manual de cada variante.": [
+  "Functional diagram not to scale. Confirm codes and closures with each variant manual.",
+  "Funktionsschema nicht maßstabsgetreu. Bestätigen Sie Codes und Verschlüsse mit dem Handbuch jeder Variante.",
+  "Schéma fonctionnel sans échelle. Confirmez les codes et fermetures avec le manuel de chaque variante.",
+  "Функциональная схема без масштаба. Подтвердите коды и закрытия в руководстве каждого варианта."
+ ],
+ "Referencia por posición": [
+  "Reference by position",
+  "Referenz nach Position",
+  "Référence par position",
+  "Ссылка по позиции"
+ ],
+ "Adaptador de posición": [
+  "Position adapter",
+  "Positionsadapter",
+  "Adaptateur de position",
+  "Адаптер позиции"
+ ],
+ "Lote": [
+  "Batch",
+  "Charge",
+  "Lot",
+  "Партия"
+ ],
+ "Nuevo": [
+  "New",
+  "Neu",
+  "Nouveau",
+  "Новый"
+ ],
+ "Medido": [
+  "Measured",
+  "Gemessen",
+  "Mesuré",
+  "Измеренный"
+ ],
+ "Retirada": [
+  "Removed",
+  "Entfernt",
+  "Retiré",
+  "Удален"
+ ],
+ "Registrar posición": [
+  "Register position",
+  "Position registrieren",
+  "Enregistrer la position",
+  "Зарегистрировать позицию"
+ ],
+ "Todas": [
+  "All",
+  "Alle",
+  "Tous",
+  "Все"
+ ],
+ "General": [
+  "General",
+  "Allgemein",
+  "Général",
+  "Общий"
+ ],
+ "Doble punta": [
+  "Double point",
+  "Doppelspitze",
+  "Double pointe",
+  "Двойной наконечник"
+ ],
+ "Fondo plano": [
+  "Flat bottom",
+  "Flacher Boden",
+  "Fond plat",
+  "Плоское дно"
+ ],
+ "Talla pendiente": [
+  "Size pending",
+  "Größe ausstehend",
+  "Taille en attente",
+  "Размер ожидается"
+ ],
+ "Solo simulación hipotética": [
+  "Hypothetical simulation only",
+  "Nur hypothetische Simulation",
+  "Simulation hypothétique uniquement",
+  "Только гипотетическое моделирование"
+ ],
+ "min": [
+  "min",
+  "min",
+  "min",
+  "мин"
+ ],
+ "SECCIÓN LATERAL": [
+  "SIDE SECTION",
+  "SEITENSCHNITT",
+  "SECTION LATÉRALE",
+  "БОКОВОЙ РАЗРЕЗ"
+ ],
+ "Herramienta de montaje MTG": [
+  "MTG assembly tool",
+  "MTG-Montagewerkzeug",
+  "Outil d'assemblage MTG",
+  "Инструмент сборки MTG"
+ ],
+ "Características": [
+  "Features",
+  "Merkmale",
+  "Caractéristiques",
+  "Характеристики"
+ ],
+ "solo el manual de cada referencia define el procedimiento": [
+  "only each reference manual defines the procedure",
+  "nur das Handbuch jeder Referenz definiert das Verfahren",
+  "seul le manuel de chaque référence définit la procédure",
+  "только руководство каждой ссылки определяет процедуру"
+ ],
+ "Inserción con herramienta de montaje MTG": [
+  "Insertion with MTG assembly tool",
+  "Einfügung mit MTG-Montagewerkzeug",
+  "Insertion avec outil d'assemblage MTG",
+  "Вставка с инструментом сборки MTG"
+ ],
+ "Puntuaciones: Gama Minería MTG #": [
+  "Scores: MTG Mining Range #",
+  "Bewertungen: MTG-Bergbaubereich #",
+  "Scores : Gamme Exploitation MTG #",
+  "Оценки: Диапазон добычи MTG #"
+ ],
+ "P/A/I del perfil homónimo de construcción": [
+  "P/A/I of the homonymous construction profile",
+  "P/A/I des gleichnamigen Bauprofils",
+  "P/A/I du profil de construction homonyme",
+  "P/A/I одноименного профиля конструкции"
+ ],
+ "Escenario exploratorio": [
+  "Exploratory scenario",
+  "Exploratives Szenario",
+  "Scénario exploratoire",
+  "Исследовательский сценарий"
+ ],
+ "Verifica variante, brazo y ficha de carga. Falta carga neta al alcance real y detalle de masas. Completa el rango y la ficha del cazo equipado. Comprueba la holgura de descarga sobre la caja. Faltan cotas o referencias del montaje.": [
+  "Verify variant, arm and load sheet. Missing net load at actual reach and mass details. Complete the range and sheet of equipped bucket. Check discharge clearance over box. Missing dimensions or assembly references.",
+  "Überprüfen Sie Variante, Arm und Lastblatt. Fehlende Nettolast bei tatsächlicher Reichweite und Massendetails. Vervollständigen Sie den Bereich und das Blatt des ausgerüsteten Schaufel. Überprüfen Sie die Entladungsfreiheit über dem Kasten. Fehlende Abmessungen oder Montageverweise.",
+  "Vérifiez la variante, le bras et la fiche de charge. Charge nette manquante à la portée réelle et détails des masses. Complétez la gamme et la fiche du godet équipé. Vérifiez le jeu de décharge sur la boîte. Dimensions ou références de montage manquantes.",
+  "Проверьте вариант, рычаг и лист нагрузки. Отсутствует чистая нагрузка при фактическом вылете и деталях массы. Заполните диапазон и лист оборудованного ковша. Проверьте зазор разгрузки над коробкой. Отсутствуют размеры или ссылки на сборку."
+ ],
+ "Energía": [
+  "Energy",
+  "Energie",
+  "Énergie",
+  "Энергия"
+ ],
+ "Energía sin medir": [
+  "Unmeasured energy",
+  "Unmessbare Energie",
+  "Énergie non mesurée",
+  "Неизмеренная энергия"
+ ],
+ "pendiente de contador": [
+  "pending counter",
+  "Zähler ausstehend",
+  "compteur en attente",
+  "счетчик ожидается"
+ ],
+ "Usa el contador de la variante seleccionada en Mi cazo. Se excluyen acarreo, trituración y cargos por potencia.": [
+  "Use the counter of the variant selected in My bucket. Hauling, crushing and power charges excluded.",
+  "Verwenden Sie den Zähler der in Mein Schaufel ausgewählten Variante. Transportkosten, Zerkleinerung und Stromgebühren ausgeschlossen.",
+  "Utilisez le compteur de la variante sélectionnée dans Mon godet. Transport, concassage et frais d'électricité exclus.",
+  "Используйте счетчик выбранного варианта в разделе «Мой ковш». Исключены расходы на перевозку, дробление и электроэнергию."
+ ],
+ "Método": [
+  "Method",
+  "Methode",
+  "Méthode",
+  "Метод"
+ ],
+ "Sin medir": [
+  "No measurement",
+  "Keine Messung",
+  "Sans mesure",
+  "Без измерения"
+ ],
+ "Contador del periodo": [
+  "Period counter",
+  "Periodenzähler",
+  "Compteur de période",
+  "Счетчик периода"
+ ],
+ "Por fases": [
+  "By phases",
+  "Nach Phasen",
+  "Par phases",
+  "По фазам"
+ ],
+ "Tarifa baja": [
+  "Low rate",
+  "Niedriger Tarif",
+  "Tarif bas",
+  "Низкий тариф"
+ ],
+ "Tarifa alta": [
+  "High rate",
+  "Hoher Tarif",
+  "Tarif élevé",
+  "Высокий тариф"
+ ],
+ "La tarifa de máquina ya incluye energía": [
+  "Machine rate already includes energy",
+  "Maschinenrate beinhaltet bereits Energie",
+  "Le tarif machine inclut déjà l'énergie",
+  "Тариф машины уже включает энергию"
+ ],
+ "Lectura": [
+  "Reading",
+  "Ablesung",
+  "Lecture",
+  "Показание"
+ ],
+ "Horas de contador": [
+  "Counter hours",
+  "Zählerstunden",
+  "Heures du compteur",
+  "Часы счетчика"
+ ],
+ "Toneladas pesadas": [
+  "Heavy tonnes",
+  "Schwere Tonnen",
+  "Tonnes lourdes",
+  "Тяжелые тонны"
+ ],
+ "Distribuye las horas activas entre carga, desplazamiento y el resto de giro y descarga. Las maniobras se suman al giro. Los relevos y las paradas se calculan aparte.": [
+  "Distributes active hours between loading, travel and remaining rotation and discharge. Maneuvers are added to rotation. Shifts and stops are calculated separately.",
+  "Verteilt aktive Stunden zwischen Laden, Fahrt und verbleibender Rotation und Entladung. Manöver werden zur Rotation addiert. Schichten und Stopps werden separat berechnet.",
+  "Distribue les heures actives entre chargement, déplacement et reste de rotation et décharge. Les manœuvres s'ajoutent à la rotation. Les relèves et les arrêts sont calculés séparément.",
+  "Распределяет активные часы между загрузкой, перемещением и оставшимся вращением и разгрузкой. Маневры добавляются к вращению. Смены и остановки рассчитываются отдельно."
+ ],
+ "Desplazamiento": [
+  "Travel",
+  "Fahrt",
+  "Déplacement",
+  "Перемещение"
+ ],
+ "Giro y descarga": [
+  "Rotation and discharge",
+  "Rotation und Entladung",
+  "Rotation et décharge",
+  "Вращение и разгрузка"
+ ],
+ "Espera": [
+  "Wait",
+  "Warten",
+  "Attente",
+  "Ожидание"
+ ],
+ "Aplicar energía": [
+  "Apply energy",
+  "Energie anwenden",
+  "Appliquer l'énergie",
+  "Применить энергию"
+ ],
+ "Una diferencia medida de # L/t en # t equivale a # L o # € a # €/L. Es un ejemplo independiente del cálculo.": [
+  "A measured difference of # L/t in # t equals # L or # € at # €/L. It is an independent example of the calculation.",
+  "Ein gemessener Unterschied von # L/t in # t entspricht # L oder # € bei # €/L. Es ist ein unabhängiges Beispiel der Berechnung.",
+  "Une différence mesurée de # L/t en # t équivaut à # L ou # € à # €/L. C'est un exemple indépendant du calcul.",
+  "Измеренная разница # L/t в # t равна # L или # € при # €/L. Это независимый пример расчета."
+ ],
+ "Granito volado. Introduce la vida observada al # % de desgaste máximo. Las casillas vacías usan el modelo. Los ajustes se conservan en esta sesión para el montaje y el frente.": [
+  "Blasted granite. Enter observed life at # % of maximum wear. Empty cells use the model. Adjustments are retained in this session for assembly and front.",
+  "Gesprengter Granit. Geben Sie beobachtetes Leben bei # % maximaler Verschleiß ein. Leere Zellen verwenden das Modell. Anpassungen werden in dieser Sitzung für Montage und Front beibehalten.",
+  "Granit dynamité. Entrez la vie observée à # % d'usure maximale. Les cellules vides utilisent le modèle. Les ajustements sont conservés dans cette session pour l'assemblage et le front.",
+  "Взорванный гранит. Введите наблюдаемый срок службы при # % максимального износа. Пустые ячейки используют модель. Корректировки сохраняются в этом сеансе для сборки и фронта."
+ ],
+ "Sin verificar": [
+  "Unverified",
+  "Ungeprüft",
+  "Non vérifié",
+  "Непроверенный"
+ ],
+ "Confirma si se conserva el adaptador o se convierte el labio. Sin atribución de ahorro energético al perfil.": [
+  "Confirms whether adapter is retained or lip is converted. No energy savings attribution to profile.",
+  "Bestätigt, ob der Adapter beibehalten oder die Lippe umgewandelt wird. Keine Energieeinsparungen Zuordnung zum Profil.",
+  "Confirme si l'adaptateur est conservé ou si la lèvre est convertie. Aucune attribution d'économies d'énergie au profil.",
+  "Подтверждает, сохраняется ли адаптер или преобразуется губка. Нет атрибуции экономии энергии профилю."
+ ],
+ "Simulación exploratoria": [
+  "Exploratory simulation",
+  "Explorative Simulation",
+  "Simulation exploratoire",
+  "Исследовательское моделирование"
+ ],
+ "Verifica variante, brazo y ficha de carga. Falta carga neta al alcance real y detalle de masas. Completa el rango y la ficha del cazo equipado. Comprueba la holgura de descarga sobre la caja. Faltan cotas o referencias del montaje. Verifica servicio, geometría, aplicación y equivalencia de tallas. Faltan referencias o validación documental del montaje A/B. Oferta A pendiente de mediciones, desglose o cotización vigente. Perfil de formación o con avisos de terreno. Oferta B pendiente de mediciones, desglose o cotización vigente. Faltan datos energéticos.": [
+  "Verifies variant, arm and load sheet. Missing net load at actual reach and mass detail. Complete equipped bucket range and sheet. Check discharge clearance over box. Missing dimensions or assembly references. Verify service, geometry, application and size equivalence. Missing references or documentary validation of assembly A/B. Offer A pending measurements, breakdown or current quote. Training profile or with terrain warnings. Offer B pending measurements, breakdown or current quote. Missing energy data.",
+  "Überprüft Variante, Arm und Lastblatt. Fehlende Nettolast bei tatsächlicher Reichweite und Massendetail. Kompletter ausgestatteter Eimersatz und Blatt. Entladungsfreiraum über Box prüfen. Fehlende Abmessungen oder Montageverweise. Überprüfen Sie Service, Geometrie, Anwendung und Größenäquivalenz. Fehlende Verweise oder dokumentarische Validierung der Montage A/B. Angebot A ausstehend Messungen, Aufschlüsselung oder aktuelles Angebot. Schulungsprofil oder mit Geländewarnungen. Angebot B ausstehend Messungen, Aufschlüsselung oder aktuelles Angebot. Fehlende Energiedaten.",
+  "Vérifie variante, bras et fiche de charge. Charge nette manquante à la portée réelle et détail des masses. Complétez la gamme de godets équipés et la fiche. Vérifiez le dégagement de décharge au-dessus de la boîte. Dimensions ou références de montage manquantes. Vérifiez le service, la géométrie, l'application et l'équivalence des tailles. Références manquantes ou validation documentaire du montage A/B. Offre A en attente de mesures, ventilation ou devis en vigueur. Profil de formation ou avec avertissements de terrain. Offre B en attente de mesures, ventilation ou devis en vigueur. Données énergétiques manquantes.",
+  "Проверяет вариант, рычаг и лист нагрузки. Отсутствует чистая нагрузка при фактическом вылете и деталь массы. Завершите диапазон оборудованного ковша и лист. Проверьте зазор разгрузки над коробкой. Отсутствуют размеры или ссылки на сборку. Проверьте эквивалентность обслуживания, геометрии, применения и размера. Отсутствуют ссылки или документальная проверка сборки A/B. Предложение A ожидает измерений, разбивки или текущего предложения. Профиль обучения или с предупреждениями о местности. Предложение B ожидает измерений, разбивки или текущего предложения. Отсутствуют данные об энергии."
+ ],
+ "Saldo A − B": [
+  "Balance A − B",
+  "Bilanz A − B",
+  "Solde A − B",
+  "Баланс A − B"
+ ],
+ "Rango calculado con los valores introducidos.": [
+  "Range calculated with entered values.",
+  "Bereich mit eingegebenen Werten berechnet.",
+  "Plage calculée avec les valeurs saisies.",
+  "Диапазон рассчитан с введенными значениями."
+ ],
+ "Escenarios favorable / central / adverso": [
+  "Favorable / central / adverse scenarios",
+  "Günstige / zentrale / ungünstige Szenarien",
+  "Scénarios favorable / central / adversaire",
+  "Благоприятные / центральные / неблагоприятные сценарии"
+ ],
+ "B # / # / # €. Se cruzan los tres escenarios de cada oferta y los extremos de tarifa. La vida varía en sentido inverso al coste.": [
+  "B # / # / # €. The three scenarios of each offer and the rate extremes are crossed. Life varies inversely with cost.",
+  "B # / # / # €. Die drei Szenarien jedes Angebots und die Tarifextreme werden gekreuzt. Das Leben variiert umgekehrt mit den Kosten.",
+  "B # / # / # €. Les trois scénarios de chaque offre et les extrêmes de tarif sont croisés. La vie varie en sens inverse du coût.",
+  "B # / # / # €. Пересекаются три сценария каждого предложения и крайние значения тарифа. Жизнь варьируется обратно пропорционально стоимости."
+ ],
+ "Stock pendiente de consumo, variabilidad y plazo / B": [
+  "Stock pending consumption, variability and lead time / B",
+  "Bestand ausstehend Verbrauch, Variabilität und Lieferzeit / B",
+  "Stock en attente de consommation, variabilité et délai / B",
+  "Запас в ожидании потребления, изменчивости и сроков доставки / B"
+ ],
+ "Stock pendiente de consumo, variabilidad y plazo": [
+  "Stock pending consumption, variability and lead time",
+  "Bestand ausstehend Verbrauch, Variabilität und Lieferzeit",
+  "Stock en attente de consommation, variabilité et délai",
+  "Запас в ожидании потребления, изменчивости и сроков доставки"
+ ],
+ "Cobertura al # % bajo demanda diaria independiente, aproximadamente normal y plazo fijo.": [
+  "Coverage at # % under independent daily demand, approximately normal and fixed lead time.",
+  "Abdeckung bei # % unter unabhängiger täglicher Nachfrage, ungefähr normal und feste Lieferzeit.",
+  "Couverture à # % sous demande quotidienne indépendante, approximativement normale et délai fixe.",
+  "Покрытие на # % при независимом ежедневном спросе, приблизительно нормальное и фиксированное время доставки."
+ ],
+ "Gama Minería MTG #": [
+  "Mining range MTG #",
+  "Bergbaubereich MTG #",
+  "Gamme Exploitation MTG #",
+  "Горнодобывающий диапазон MTG #"
+ ],
+ "Código por confirmar": [
+  "Code to confirm",
+  "Code zu bestätigen",
+  "Code à confirmer",
+  "Код для подтверждения"
+ ],
+ "Encaje y trazabilidad": [
+  "Fit and traceability",
+  "Passung und Rückverfolgbarkeit",
+  "Ajustement et traçabilité",
+  "Посадка и отслеживаемость"
+ ],
+ "Código de pedido": [
+  "Order code",
+  "Bestellcode",
+  "Code de commande",
+  "Код заказа"
+ ],
+ "Talla del proveedor": [
+  "Supplier size",
+  "Lieferantengröße",
+  "Taille du fournisseur",
+  "Размер поставщика"
+ ],
+ "Masa": [
+  "Mass",
+  "Masse",
+  "Masse",
+  "Масса"
+ ],
+ "Manual / documento": [
+  "Manual / document",
+  "Handbuch / Dokument",
+  "Manuel / document",
+  "Руководство / документ"
+ ],
+ "Revisión": [
+  "Revision",
+  "Überarbeitung",
+  "Révision",
+  "Редакция"
+ ],
+ "Geometría funcional": [
+  "Functional geometry",
+  "Funktionale Geometrie",
+  "Géométrie fonctionnelle",
+  "Функциональная геометрия"
+ ],
+ "Propósito de desgaste": [
+  "Wear purpose",
+  "Verschleißzweck",
+  "Objectif d'usure",
+  "Назначение износа"
+ ],
+ "Documento de conformidad": [
+  "Conformity document",
+  "Konformitätsdokument",
+  "Document de conformité",
+  "Документ соответствия"
+ ],
+ "He contrastado montaje y posiciones con el proveedor": [
+  "I have contrasted assembly and positions with the supplier",
+  "Ich habe Montage und Positionen mit dem Lieferanten abgeglichen",
+  "J'ai contrasté l'assemblage et les positions avec le fournisseur",
+  "Я сопоставил сборку и позиции с поставщиком"
+ ],
+ "Condiciones de suministro": [
+  "Supply conditions",
+  "Lieferbedingungen",
+  "Conditions de livraison",
+  "Условия поставки"
+ ],
+ "Proveedor": [
+  "Supplier",
+  "Lieferant",
+  "Fournisseur",
+  "Поставщик"
+ ],
+ "Fecha": [
+  "Date",
+  "Datum",
+  "Date",
+  "Дата"
+ ],
+ "Válida hasta": [
+  "Valid until",
+  "Gültig bis",
+  "Valable jusqu'au",
+  "Действительно до"
+ ],
+ "Moneda": [
+  "Currency",
+  "Währung",
+  "Devise",
+  "Валюта"
+ ],
+ "€ por unidad de divisa": [
+  "€ per currency unit",
+  "€ pro Währungseinheit",
+  "€ par unité de devise",
+  "€ за единицу валюты"
+ ],
+ "Transporte total": [
+  "Total transport",
+  "Gesamttransport",
+  "Transport total",
+  "Общий транспорт"
+ ],
+ "Plazo": [
+  "Deadline",
+  "Frist",
+  "Délai",
+  "Срок"
+ ],
+ "días": [
+  "days",
+  "Tage",
+  "jours",
+  "дни"
+ ],
+ "Pedido mínimo": [
+  "Minimum order",
+  "Mindestbestellung",
+  "Commande minimale",
+  "Минимальный заказ"
+ ],
+ "uds.": [
+  "units",
+  "Stück",
+  "unités",
+  "шт."
+ ],
+ "Existencias": [
+  "Stock",
+  "Bestand",
+  "Stock",
+  "Запас"
+ ],
+ "Consumo medido": [
+  "Measured consumption",
+  "Gemessener Verbrauch",
+  "Consommation mesurée",
+  "Измеренное потребление"
+ ],
+ "uds./día": [
+  "units/day",
+  "Stück/Tag",
+  "unités/jour",
+  "шт./день"
+ ],
+ "Desviación diaria": [
+  "Daily deviation",
+  "Tägliche Abweichung",
+  "Déviation quotidienne",
+  "Суточное отклонение"
+ ],
+ "Soporte": [
+  "Support",
+  "Unterstützung",
+  "Support",
+  "Поддержка"
+ ],
+ "Garantía": [
+  "Warranty",
+  "Garantie",
+  "Garantie",
+  "Гарантия"
+ ],
+ "Sensibilidad del contrato": [
+  "Contract sensitivity",
+  "Vertragsempfindlichkeit",
+  "Sensibilité du contrat",
+  "Чувствительность контракта"
+ ],
+ "Importes en la moneda de oferta. La vida corresponde a horas activas hasta el umbral del juego. En blanco se toman las cifras centrales o el modelo. Precio simulado # €": [
+  "Amounts in the offer currency. Life corresponds to active hours until the play threshold. Blank takes central figures or model. Simulated price # €",
+  "Beträge in der Angebotswährung. Die Lebensdauer entspricht aktiven Stunden bis zur Spielschwelle. Leer nimmt zentrale Zahlen oder Modell. Simulierter Preis # €",
+  "Les montants dans la devise de l'offre. La durée de vie correspond aux heures actives jusqu'au seuil de jeu. Blanc prend les chiffres centraux ou le modèle. Prix simulé # €",
+  "Суммы в валюте предложения. Срок службы соответствует активным часам до порога износа. Пусто берет центральные цифры или модель. Смоделированная цена # €"
+ ],
+ "# min por punta.": [
+  "# min per tip",
+  "# min pro Spitze",
+  "# min par pointe",
+  "# мин на острие"
+ ],
+ "Precio / punta": [
+  "Price / tip",
+  "Preis / Spitze",
+  "Prix / pointe",
+  "Цена / острие"
+ ],
+ "baja": [
+  "low",
+  "niedrig",
+  "bas",
+  "низкий"
+ ],
+ "central": [
+  "central",
+  "zentral",
+  "central",
+  "центральный"
+ ],
+ "alta": [
+  "high",
+  "hoch",
+  "haut",
+  "высокий"
+ ],
+ "Vida observada": [
+  "Observed life",
+  "Beobachtete Lebensdauer",
+  "Durée de vie observée",
+  "Наблюдаемый срок службы"
+ ],
+ "Cambio": [
+  "Change",
+  "Änderung",
+  "Changement",
+  "Изменение"
+ ],
+ "min/punta": [
+  "min/tip",
+  "min/Spitze",
+  "min/pointe",
+  "мин/острие"
+ ],
+ "Conversión adicional": [
+  "Additional conversion",
+  "Zusätzliche Umwandlung",
+  "Conversion supplémentaire",
+  "Дополнительное преобразование"
+ ],
+ "Parada inicial": [
+  "Initial stop",
+  "Anfänglicher Stopp",
+  "Arrêt initial",
+  "Начальная остановка"
+ ],
+ "Coste de conversión confirmado por el proveedor": [
+  "Conversion cost confirmed by the supplier",
+  "Umwandlungskosten vom Lieferanten bestätigt",
+  "Coût de conversion confirmé par le fournisseur",
+  "Стоимость преобразования подтверждена поставщиком"
+ ],
+ "Posiciones y lista de materiales": [
+  "Positions and bill of materials",
+  "Positionen und Stückliste",
+  "Positions et nomenclature",
+  "Позиции и спецификация материалов"
+ ],
+ "Cada posición consume una punta por juego. El suplemento se suma a su precio base. Los campos vacíos de materiales se computan como cero. No repitas importes ya incluidos en la conversión.": [
+  "Each position consumes one tip per set. The supplement is added to its base price. Empty material fields are computed as zero. Do not repeat amounts already included in the conversion.",
+  "Jede Position verbraucht einen Zahn pro Satz. Der Zuschlag wird zu seinem Grundpreis addiert. Leere Materialfelder werden als Null berechnet. Wiederholen Sie keine Beträge, die bereits in der Umrechnung enthalten sind.",
+  "Chaque position consomme une pointe par jeu. Le supplément s'ajoute à son prix de base. Les champs de matériaux vides sont calculés comme zéro. Ne répétez pas les montants déjà inclus dans la conversion.",
+  "Каждая позиция потребляет один зуб на комплект. Надбавка добавляется к его базовой цене. Пустые поля материалов вычисляются как ноль. Не повторяйте суммы, уже включенные в преобразование."
+ ],
+ "Suplemento / punta": [
+  "Supplement / tip",
+  "Zuschlag / Zahn",
+  "Supplément / pointe",
+  "Надбавка / зуб"
+ ],
+ "Pasadores": [
+  "Pins",
+  "Passstifte",
+  "Goupilles",
+  "Штифты"
+ ],
+ "Unidades": [
+  "Units",
+  "Einheiten",
+  "Unités",
+  "Единицы"
+ ],
+ "Precio unitario": [
+  "Unit price",
+  "Stückpreis",
+  "Prix unitaire",
+  "Цена за единицу"
+ ],
+ "Frecuencia": [
+  "Frequency",
+  "Häufigkeit",
+  "Fréquence",
+  "Частота"
+ ],
+ "Inicial": [
+  "Initial",
+  "Anfang",
+  "Initial",
+  "Начальный"
+ ],
+ "Por juego": [
+  "Per set",
+  "Pro Satz",
+  "Par jeu",
+  "За комплект"
+ ],
+ "Retenedores": [
+  "Retainers",
+  "Halter",
+  "Retenus",
+  "Держатели"
+ ],
+ "Intermedios": [
+  "Intermediates",
+  "Zwischenstücke",
+  "Intermédiaires",
+  "Промежуточные"
+ ],
+ "Protectores": [
+  "Protectors",
+  "Schutzvorrichtungen",
+  "Protecteurs",
+  "Защитники"
+ ],
+ "Adaptadores": [
+  "Adapters",
+  "Adapter",
+  "Adaptateurs",
+  "Адаптеры"
+ ],
+ "Herramientas": [
+  "Tools",
+  "Werkzeuge",
+  "Outils",
+  "Инструменты"
+ ],
+ "Soldadura": [
+  "Welding",
+  "Schweißen",
+  "Soudure",
+  "Сварка"
+ ],
+ "Otros": [
+  "Others",
+  "Sonstige",
+  "Autres",
+  "Прочие"
+ ],
+ "Desglose, plazos y costes revisados": [
+  "Breakdown, schedules and costs reviewed",
+  "Aufschlüsselung, Zeitpläne und Kosten überprüft",
+  "Ventilation, calendriers et coûts examinés",
+  "Разбивка, графики и затраты проверены"
+ ],
+ "Ensayo energético por etapa de desgaste": [
+  "Energy test by wear stage",
+  "Energietest nach Verschleißstufe",
+  "Test énergétique par étape d'usure",
+  "Энергетический тест по этапам износа"
+ ],
+ "Media de tres ventanas equivalentes en toneladas. Atribución solo con mismo frente, operador, máquina, caja y giro. Los consumos de la simulación general se mantienen independientes.": [
+  "Average of three equivalent windows in tonnes. Attribution only with same front, operator, machine, bucket and rotation. General simulation consumptions remain independent.",
+  "Durchschnitt von drei äquivalenten Fenster in Tonnen. Zuordnung nur mit gleicher Front, Bediener, Maschine, Cazo und Drehung. Verbrauch der allgemeinen Simulation bleiben unabhängig.",
+  "Moyenne de trois fenêtres équivalentes en tonnes. Attribution uniquement avec même front, opérateur, machine, cazo et rotation. Les consommations de la simulation générale restent indépendantes.",
+  "Среднее значение трех эквивалентных окон в тоннах. Атрибуция только с одинаковым фронтом, оператором, машиной, cazo и поворотом. Потребления общего моделирования остаются независимыми."
+ ],
+ "Operador / serie": [
+  "Operator / series",
+  "Bediener / Serie",
+  "Opérateur / série",
+  "Оператор / серия"
+ ],
+ "Giro": [
+  "Rotation",
+  "Drehung",
+  "Rotation",
+  "Поворот"
+ ],
+ "inicio": [
+  "start",
+  "Anfang",
+  "début",
+  "начало"
+ ],
+ "mitad": [
+  "middle",
+  "Mitte",
+  "milieu",
+  "середина"
+ ],
+ "fin": [
+  "end",
+  "Ende",
+  "fin",
+  "конец"
+ ],
+ "Condiciones y ventanas equivalentes verificadas": [
+  "Conditions and equivalent windows verified",
+  "Bedingungen und äquivalente Fenster überprüft",
+  "Conditions et fenêtres équivalentes vérifiées",
+  "Условия и эквивалентные окна проверены"
+ ],
+ "Aplicar oferta A": [
+  "Apply offer A",
+  "Angebot A anwenden",
+  "Appliquer l'offre A",
+  "Применить предложение A"
+ ],
+ "Restablecer oferta": [
+  "Reset offer",
+  "Angebot zurücksetzen",
+  "Réinitialiser l'offre",
+  "Сбросить предложение"
+ ],
+ "Alternativa": [
+  "Alternative",
+  "Alternative",
+  "Alternative",
+  "Альтернатива"
+ ],
+ "Montaje propuesto": [
+  "Proposed assembly",
+  "Vorgeschlagene Montage",
+  "Assemblage proposé",
+  "Предложенная сборка"
+ ],
+ "Directo": [
+  "Direct",
+  "Direkt",
+  "Direct",
+  "Прямой"
+ ],
+ "Requiere conversión": [
+  "Requires conversion",
+  "Erfordert Umrechnung",
+  "Nécessite une conversion",
+  "Требует преобразования"
+ ],
+ "He comprobado equivalencia funcional y talla con A": [
+  "I have verified functional equivalence and size with A",
+  "Ich habe funktionale Äquivalenz und Größe mit A überprüft",
+  "J'ai vérifié l'équivalence fonctionnelle et la taille avec A",
+  "Я проверил функциональную эквивалентность и размер с A"
+ ],
+ "Aplicar oferta B": [
+  "Apply offer B",
+  "Angebot B anwenden",
+  "Appliquer l'offre B",
+  "Применить предложение B"
+ ],
+ "# min": [
+  "# min",
+  "# min",
+  "# min",
+  "# мин"
+ ],
+ "Desembolso inicial y parada": [
+  "Initial outlay and downtime",
+  "Anfangsausgaben und Ausfallzeiten",
+  "Débours initial et arrêt",
+  "Первоначальные затраты и простой"
+ ],
+ "Costes únicos y transporte": [
+  "Unique costs and transport",
+  "Einmalige Kosten und Transport",
+  "Coûts uniques et transport",
+  "Уникальные затраты и транспорт"
+ ],
+ "Desgaste imputado": [
+  "Imputed wear",
+  "Zugerechneter Verschleiß",
+  "Usure imputée",
+  "Начисленный износ"
+ ],
+ "Valor residual del juego": [
+  "Residual value of set",
+  "Restwert des Satzes",
+  "Valeur résiduelle de l'ensemble",
+  "Остаточная стоимость набора"
+ ],
+ "Energía adicional": [
+  "Additional energy",
+  "Zusätzliche Energie",
+  "Énergie supplémentaire",
+  "Дополнительная энергия"
+ ],
+ "Umbral estimado de B": [
+  "Estimated threshold of B",
+  "Geschätzter Schwellenwert von B",
+  "Seuil estimé de B",
+  "Расчетный порог B"
+ ],
+ "no es una cotización": [
+  "not a quotation",
+  "keine Angebote",
+  "pas un devis",
+  "не является предложением"
+ ],
+ "Incluso a coste cero por punta, B supera el coste de A. Precio de B en el cálculo: # €. Se mantienen las horas de vida y los demás costes. Se incluyen las reposiciones esperadas por rotura o pérdida.": [
+  "Even at zero cost per tip, B exceeds the cost of A. Price of B in the calculation: # €. Life hours and other costs are maintained. Expected replacements for breakage or loss are included.",
+  "Selbst bei Nullkosten pro Spitze übersteigt B die Kosten von A. Preis von B in der Berechnung: # €. Betriebsstunden und sonstige Kosten bleiben erhalten. Erwartete Ersetzungen durch Bruch oder Verlust sind enthalten.",
+  "Même à coût zéro par pointe, B dépasse le coût de A. Prix de B dans le calcul : # €. Les heures de vie et les autres coûts sont maintenus. Les remplacements attendus pour casse ou perte sont inclus.",
+  "Даже при нулевой стоимости наконечника B превышает стоимость A. Цена B в расчете: # €. Часы работы и прочие затраты сохраняются. Включены ожидаемые замены из-за поломки или потери."
+ ],
+ "Previsión a igual objetivo, sin límite de días. Se ajusta la última palada. Repuestos prorrateados: cuenta lo gastado de cada juego, también del que queda montado. El relevo cuenta como tiempo de máquina. La conversión se imputa según la oferta. Se excluye el acarreo. P/A/I de competidores por analogía. Ahorro de B = coste de A menos coste de B, incluidos máquina, operador, repuestos y daños esperados en trituradora. Las lesiones son valores esperados del modelo, no accidentes registrados.": [
+  "Forecast at equal target, no day limit. Last bucket adjusted. Spare parts prorated: accounts for consumption of each set, including the one remaining mounted. Changeover counts as machine time. Conversion is charged according to the offer. Haulage excluded. P/A/I of competitors by analogy. B savings = cost of A minus cost of B, including machine, operator, spare parts and expected crusher damage. Injuries are expected model values, not recorded accidents.",
+  "Prognose bei gleichem Ziel, ohne Tagelimit. Letzte Schaufel angepasst. Ersatzteile anteilig: berücksichtigt den Verbrauch jedes Satzes, einschließlich des noch montierten. Wechsel zählt als Maschinenzeit. Umrechnung wird gemäß Angebot berechnet. Transport ausgeschlossen. P/A/I von Wettbewerbern nach Analogie. B-Einsparungen = Kosten von A minus Kosten von B, einschließlich Maschine, Bediener, Ersatzteile und erwartete Brecher-Schäden. Verletzungen sind erwartete Modellwerte, keine registrierten Unfälle.",
+  "Prévision à objectif égal, sans limite de jours. Dernière pelle ajustée. Pièces de rechange au prorata : compte la consommation de chaque ensemble, y compris celui qui reste monté. Le changement compte comme temps machine. La conversion est imputée selon l'offre. Transport exclu. P/A/I des concurrents par analogie. Économies de B = coût de A moins coût de B, y compris machine, opérateur, pièces de rechange et dommages attendus du concasseur. Les blessures sont des valeurs attendues du modèle, pas des accidents enregistrés.",
+  "Прогноз при равной цели, без ограничения по дням. Последний ковш отрегулирован. Запасные части распределены пропорционально: учитывает расход каждого набора, включая оставшийся установленным. Переналадка считается машинным временем. Конверсия начисляется согласно предложению. Доставка исключена. P/A/I конкурентов по аналогии. Экономия B = стоимость A минус стоимость B, включая машину, оператора, запасные части и ожидаемые повреждения дробилки. Травмы - это ожидаемые значения модели, а не зарегистрированные несчастные случаи."
+ ],
+ "Autoapriete bajo carga": [
+  "Self-locking under load",
+  "Selbstsperrung unter Last",
+  "Autoblocage sous charge",
+  "Самоблокировка под нагрузкой"
+ ],
+ "E# en construcción. E y EXX en minería.": [
+  "E# under construction. E and EXX in mining.",
+  "E# im Bau. E und EXX im Bergbau.",
+  "E# en construction. E et EXX en exploitation minière.",
+  "E# в разработке. E и EXX в горнодобывающей промышленности."
+ ],
+ "Puntuaciones: Minería MTG # p. #": [
+  "Scores: Mining MTG # p. #",
+  "Bewertungen: Bergbau MTG # p. #",
+  "Scores : Exploitation minière MTG # p. #",
+  "Оценки: Горнодобыча MTG # p. #"
+ ],
+ "P/A/I estimados por analogía": [
+  "P/A/I estimated by analogy",
+  "P/A/I geschätzt nach Analogie",
+  "P/A/I estimés par analogie",
+  "P/A/I оценены по аналогии"
+ ],
+ "No compatible": [
+  "Not compatible",
+  "Nicht kompatibel",
+  "Non compatible",
+  "Несовместимо"
+ ],
+ "placa": [
+  "plate",
+  "Platte",
+  "plaque",
+  "пластина"
+ ],
+ "Labio de placa": [
+  "Plate lip",
+  "Plattenlabium",
+  "Lèvre de plaque",
+  "Губка пластины"
+ ],
+ "Protección del adaptador": [
+  "Adapter protection",
+  "Adapterschutz",
+  "Protection de l'adaptateur",
+  "Защита адаптера"
+ ],
+ "Retención sin golpes": [
+  "Retention without impact",
+  "Halterung ohne Schlag",
+  "Retenue sans choc",
+  "Удержание без удара"
+ ],
+ "El perfil y la talla requieren validación de ESCO": [
+  "Profile and size require ESCO validation",
+  "Profil und Größe erfordern ESCO-Validierung",
+  "Le profil et la taille nécessitent une validation ESCO",
+  "Профиль и размер требуют проверки ESCO"
+ ],
+ "Costes, tiempos y P/A/I estimados por analogía": [
+  "Costs, times and P/A/I estimated by analogy",
+  "Kosten, Zeiten und P/A/I geschätzt nach Analogie",
+  "Coûts, délais et P/A/I estimés par analogie",
+  "Затраты, время и P/A/I оценены по аналогии"
+ ],
+ "Adaptador soldable central o de esquina": [
+  "Weldable central or corner adapter",
+  "Schweißbarer Mittel- oder Eckenadapter",
+  "Adaptateur central ou d'angle soudable",
+  "Сварной центральный или угловой адаптер"
+ ],
+ "Protección superior opcional": [
+  "Optional upper protection",
+  "Optionaler Oberschutz",
+  "Protection supérieure optionnelle",
+  "Дополнительная верхняя защита"
+ ],
+ "Cierre integral sin martillo": [
+  "Integral closure without hammer",
+  "Integraler Verschluss ohne Hammer",
+  "Fermeture intégrale sans marteau",
+  "Интегральное закрытие без молотка"
+ ],
+ "Según manual de la referencia": [
+  "According to reference manual",
+  "Gemäß Referenzhandbuch",
+  "Selon le manuel de référence",
+  "Согласно справочному руководству"
+ ],
+ "Excavadoras hidráulicas de # a # t. El folleto ilustra N#S. Confirmar las demás combinaciones con ESCO.": [
+  "Hydraulic excavators from # to # t. The brochure illustrates N#S. Confirm other combinations with ESCO.",
+  "Hydraulikbagger von # bis # t. Die Broschüre zeigt N#S. Bestätigen Sie andere Kombinationen mit ESCO.",
+  "Pelles hydrauliques de # à # t. La brochure illustre N#S. Confirmez les autres combinaisons avec ESCO.",
+  "Гидравлические экскаваторы от # до # т. Брошюра иллюстрирует N#S. Подтвердите другие комбинации с ESCO."
+ ],
+ "Retención mecánica sin martillo": [
+  "Mechanical retention without hammer",
+  "Mechanische Halterung ohne Hammer",
+  "Retenue mécanique sans marteau",
+  "Механическое удержание без молотка"
+ ],
+ "Comprobar el manual aplicable": [
+  "Check applicable manual",
+  "Überprüfen Sie das anwendbare Handbuch",
+  "Vérifiez le manuel applicable",
+  "Проверьте применимое руководство"
+ ],
+ "Verifica el catálogo de la talla con el proveedor.": [
+  "Verify size catalog with supplier",
+  "Größenkatalog beim Lieferanten überprüfen",
+  "Vérifiez le catalogue des tailles auprès du fournisseur",
+  "Проверьте каталог размеров у поставщика"
+ ],
+ "Puntuaciones: ESCO P#MIN": [
+  "Scores: ESCO P#MIN",
+  "Bewertungen: ESCO P#MIN",
+  "Scores : ESCO P#MIN",
+  "Оценки: ESCO P#MIN"
+ ],
+ "Bradken Zenith": [
+  "Bradken Zenith",
+  "Bradken Zenith",
+  "Bradken Zenith",
+  "Bradken Zenith"
+ ],
+ "Referencia económica de formación: #–#× más barata que la original (W)": [
+  "Economic training reference: #–#× cheaper than original (W)",
+  "Wirtschaftliche Schulungsreferenz: #–#× günstiger als Original (W)",
+  "Référence économique de formation : #–#× moins chère que l'original (W)",
+  "Экономический справочник обучения: #–#× дешевле оригинала (W)"
+ ],
+ "Verificar útiles y medios de protección": [
+  "Check tools and protective equipment",
+  "Überprüfen Sie Werkzeuge und Schutzausrüstung",
+  "Vérifiez les outils et équipements de protection",
+  "Проверьте инструменты и средства защиты"
+ ],
+ "Pasador convencional (S)": [
+  "Conventional pin (S)",
+  "Herkömmlicher Stift (S)",
+  "Goupille conventionnelle (S)",
+  "Обычный штифт (S)"
+ ],
+ "Consultar el manual del fabricante": [
+  "Consult manufacturer's manual",
+  "Konsultieren Sie das Herstellerhandbuch",
+  "Consultez le manuel du fabricant",
+  "Обратитесь к руководству производителя"
+ ],
+ "Referencia genérica para formación": [
+  "Generic reference for training",
+  "Generische Referenz für Schulung",
+  "Référence générique pour la formation",
+  "Общая справка для обучения"
+ ],
+ "Peligro de proyección de fragmentos": [
+  "Risk of fragment projection",
+  "Gefahr der Fragmentprojektion",
+  "Risque de projection de fragments",
+  "Риск проекции фрагментов"
+ ],
+ "REVERSIBLE #°": [
+  "REVERSIBLE #°",
+  "REVERSIBLE #°",
+  "REVERSIBLE #°",
+  "REVERSIBLE #°"
+ ],
+ "Elementos reversibles según talla y referencia": [
+  "Reversible elements according to size and reference",
+  "Umkehrbare Elemente nach Größe und Referenz",
+  "Éléments réversibles selon taille et référence",
+  "Обратимые элементы по размеру и ссылке"
+ ],
+ "Hipótesis por peso": [
+  "Weight hypothesis",
+  "Gewichtshypothese",
+  "Hypothèse de poids",
+  "Гипотеза по весу"
+ ],
+ "Labios fundidos de catálogo (mm / posiciones)": [
+  "Cast bucket lips from catalog (mm / positions)",
+  "Gegossene Schaufellefzen aus Katalog (mm / Positionen)",
+  "Lèvres de godet coulées du catalogue (mm / positions)",
+  "Литые губы ковша из каталога (мм / позиции)"
+ ],
+ "#MT#CL#": [
+  "#MT#CL#",
+  "#MT#CL#",
+  "#MT#CL#",
+  "#MT#CL#"
+ ],
+ "fundido": [
+  "cast",
+  "gegossen",
+  "coulé",
+  "литой"
+ ],
+ "Labio fundido": [
+  "Cast bucket lip",
+  "Gegossene Schaufellefze",
+  "Lèvre de godet coulée",
+  "Литая губа ковша"
+ ],
+ "guía de clases # / # / # / # t": [
+  "class guide # / # / # / # t",
+  "Klassenleitfaden # / # / # / # t",
+  "guide de classe # / # / # / # t",
+  "руководство класса # / # / # / # t"
+ ],
+ "Protectores de labio": [
+  "Bucket lip protectors",
+  "Schaufellefzenschützer",
+  "Protecteurs de lèvre de godet",
+  "Защитники губ ковша"
+ ],
+ "Cierre integral": [
+  "Integral closure",
+  "Integraler Verschluss",
+  "Fermeture intégrale",
+  "Интегральное закрытие"
+ ],
+ "Retro o frontal de minería. La clase y el servicio estándar o XHD condicionan la nariz. El intervalo es orientativo.": [
+  "Backhoe or frontal mining. Class and standard or XHD service condition the adapter nose. The interval is indicative.",
+  "Baggerschaufel oder Frontabbau. Klasse und Standard- oder XHD-Service bedingen die Adapternase. Das Intervall ist indikativ.",
+  "Rétro ou frontal minier. La classe et le service standard ou XHD conditionnent la nariz. L'intervalle est indicatif.",
+  "Обратный или фронтальный майнинг. Класс и стандартное или XHD обслуживание обусловливают адаптер. Интервал является ориентировочным."
+ ],
+ "Cat Advansys": [
+  "Cat Advansys",
+  "Cat Advansys",
+  "Cat Advansys",
+  "Cat Advansys"
+ ],
+ "Cat #–#": [
+  "Cat #–#",
+  "Cat #–#",
+  "Cat #–#",
+  "Cat #–#"
+ ],
+ "Conjunto sin martillo": [
+  "Assembly without hammer",
+  "Montage ohne Hammer",
+  "Ensemble sans marteau",
+  "Сборка без молотка"
+ ],
+ "Geometría asimétrica de la nariz": [
+  "Asymmetric adapter nose geometry",
+  "Asymmetrische Adapternasegeometrie",
+  "Géométrie asymétrique de la nariz d'adaptateur",
+  "Асимметричная геометрия носа адаптера"
+ ],
+ "Clases # a # t y códigos cortos orientativos del simulador": [
+  "Classes # to # t and short indicative simulator codes",
+  "Klassen # bis # t und kurze indikative Simulatorcodes",
+  "Classes # à # t et codes courts indicatifs du simulateur",
+  "Классы # до # t и короткие ориентировочные коды симулятора"
+ ],
+ "Verificar modelo y tamaño en Cat. Los adaptadores para conversión no prueban intercambiabilidad de puntas.": [
+  "Verify model and size in Cat. Adapters for conversion do not test tip interchangeability.",
+  "Modell und Größe in Cat überprüfen. Adapter zur Umwandlung testen nicht die Austauschbarkeit von Spitzen.",
+  "Vérifier le modèle et la taille dans Cat. Les adaptateurs de conversion ne testent pas l'interchangeabilité des pointes.",
+  "Проверьте модель и размер в Cat. Адаптеры для преобразования не проверяют взаимозаменяемость наконечников."
+ ],
+ "Punta con retenedor": [
+  "Tip with retainer",
+  "Spitze mit Halter",
+  "Pointe avec retenue",
+  "Наконечник с фиксатором"
+ ],
+ "Adaptador de nariz asimétrica": [
+  "Asymmetric adapter nose",
+  "Asymmetrische Adapternase",
+  "Nariz d'adaptateur asymétrique",
+  "Асимметричный нос адаптера"
+ ],
+ "CapSure integrado": [
+  "Integrated CapSure",
+  "Integriertes CapSure",
+  "CapSure intégré",
+  "Интегрированный CapSure"
+ ],
+ "Excavadoras hidráulicas Cat #–#. Otras marcas solo para estudiar una posible conversión.": [
+  "Cat hydraulic excavators #–#. Other brands only to study a possible conversion.",
+  "Cat Hydraulikbagger #–#. Andere Marken nur zur Untersuchung einer möglichen Umwandlung.",
+  "Pelles hydrauliques Cat #–#. Autres marques uniquement pour étudier une conversion possible.",
+  "Гидравлические экскаваторы Cat #–#. Другие марки только для изучения возможного преобразования."
+ ],
+ "Retenedor integrado en la punta": [
+  "Retainer integrated in the tip",
+  "Halter in die Spitze integriert",
+  "Retenue intégrée dans la pointe",
+  "Фиксатор, интегрированный в наконечник"
+ ],
+ "Puntuaciones: Cat PEDJ#-#": [
+  "Scores: Cat PEDJ#-#",
+  "Bewertungen: Cat PEDJ#-#",
+  "Scores : Cat PEDJ#-#",
+  "Оценки: Cat PEDJ#-#"
+ ],
+ "Punta con cierre integrado": [
+  "Tip with integral closure",
+  "Spitze mit Integralverschluss",
+  "Pointe avec fermeture intégrale",
+  "Наконечник с интегральным закрытием"
+ ],
+ "COMET # admite L, U y V. Las tallas #, # y # añaden F y W.": [
+  "COMET # supports L, U and V. Sizes #, # and # add F and W.",
+  "COMET # unterstützt L, U und V. Die Größen #, # und # fügen F und W hinzu.",
+  "COMET # supporte L, U et V. Les tailles #, # et # ajoutent F et W.",
+  "COMET # поддерживает L, U и V. Размеры #, # и # добавляют F и W."
+ ],
+ "Confirmado por el usuario": [
+  "Confirmed by user",
+  "Vom Benutzer bestätigt",
+  "Confirmé par l'utilisateur",
+  "Подтверждено пользователем"
+ ],
+ "Adaptador y preparación MFS pendientes": [
+  "Adapter and MFS preparation pending",
+  "Adapter- und MFS-Vorbereitung ausstehend",
+  "Adaptateur et préparation MFS en attente",
+  "Адаптер и подготовка MFS ожидают"
+ ],
+ "Detección hipotética": [
+  "Hypothetical detection",
+  "Hypothetische Erkennung",
+  "Détection hypothétique",
+  "Гипотетическое обнаружение"
+ ],
+ "Solo punta sobre el adaptador instalado.": [
+  "Tip only on installed adapter.",
+  "Spitze nur auf installiertem Adapter.",
+  "Pointe uniquement sur l'adaptateur installé.",
+  "Наконечник только на установленном адаптере."
+ ],
+ "Cambio de sistema con costes de adaptación.": [
+  "System change with adaptation costs.",
+  "Systemwechsel mit Anpassungskosten.",
+  "Changement de système avec frais d'adaptation.",
+  "Изменение системы с затратами на адаптацию."
+ ],
+ "Ensayo energético pareado aplicado.": [
+  "Paired energy test applied.",
+  "Gepaarter Energietest angewendet.",
+  "Test énergétique appairé appliqué.",
+  "Применен парный энергетический тест."
+ ],
+ "Cambia la oferta más económica. Realiza un ensayo pareado antes de adjudicar.": [
+  "Changes the most economical offer. Perform a paired test before awarding.",
+  "Ändert das wirtschaftlichste Angebot. Führen Sie einen gepaarten Test vor der Vergabe durch.",
+  "Change l'offre la plus économique. Effectuez un test appairé avant l'attribution.",
+  "Изменяет наиболее экономичное предложение. Проведите парный тест перед присуждением."
+ ],
+ "Datos declarados completos para revisión de compras.": [
+  "Complete declared data for purchase review.",
+  "Vollständige erklärte Daten zur Überprüfung des Kaufs.",
+  "Données déclarées complètes pour examen des achats.",
+  "Полные объявленные данные для проверки покупки."
+ ],
+ "Incluida en tarifa": [
+  "Included in tariff",
+  "In Tarif enthalten",
+  "Inclus dans le tarif",
+  "Включено в тариф"
+ ],
+ "Tarifa pendiente": [
+  "Tariff pending",
+  "Tarif ausstehend",
+  "Tarif en attente",
+  "Тариф ожидает"
+ ],
+ "% simulado": [
+  "Simulated %",
+  "Simuliert %",
+  "% simulé",
+  "Смоделировано %"
+ ],
+ "esquinas con mayor desgaste supuesto": [
+  "corners with highest assumed wear",
+  "Ecken mit höchstem angenommenem Verschleiß",
+  "coins avec l'usure supposée la plus élevée",
+  "углы с наибольшим предполагаемым износом"
+ ],
+ "Límite alcanzado": [
+  "Limit reached",
+  "Grenzwert erreicht",
+  "Limite atteinte",
+  "Предел достигнут"
+ ],
+ "Margen # mm": [
+  "Margin # mm",
+  "Spielraum # mm",
+  "Marge # mm",
+  "Допуск # мм"
+ ],
+ "Introduce tres longitudes desde la misma referencia para superponerlas.": [
+  "Enter three lengths from the same reference to overlay them.",
+  "Geben Sie drei Längen von derselben Referenz ein, um sie zu überlagern.",
+  "Entrez trois longueurs à partir de la même référence pour les superposer.",
+  "Введите три длины из одной и той же ссылки для их наложения."
+ ],
+ "Nuevo / medido / límite": [
+  "New / measured / limit",
+  "Neu / gemessen / Grenzwert",
+  "Nouveau / mesuré / limite",
+  "Новое / измеренное / предельное"
+ ],
+ "Alerta solo por pérdida completa. Posición ilustrativa.": [
+  "Alert only for complete loss. Illustrative position.",
+  "Warnung nur bei vollständigem Verlust. Illustrative Position.",
+  "Alerte uniquement en cas de perte complète. Position illustrative.",
+  "Предупреждение только при полной потере. Иллюстративное положение."
+ ],
+ "Esquina derecha": [
+  "Right corner",
+  "Rechte Ecke",
+  "Coin droit",
+  "Правый угол"
+ ],
+ "Central": [
+  "Central",
+  "Zentral",
+  "Central",
+  "Центральный"
+ ],
+ "Ficha guardada": [
+  "Record saved",
+  "Datensatz gespeichert",
+  "Fiche enregistrée",
+  "Запись сохранена"
+ ],
+ "Equipo aplicado": [
+  "Equipment applied",
+  "Ausrüstung angewendet",
+  "Équipement appliqué",
+  "Оборудование применено"
+ ],
+ "En rango": [
+  "In range",
+  "Im Bereich",
+  "En plage",
+  "В диапазоне"
+ ],
+ "desmarca para ver solo excluidos": [
+  "uncheck to see only excluded",
+  "deaktivieren, um nur ausgeschlossene anzuzeigen",
+  "décochez pour voir uniquement les exclus",
+  "снимите флажок, чтобы увидеть только исключенные"
+ ],
+ "Misma familia": [
+  "Same family",
+  "Gleiche Familie",
+  "Même famille",
+  "Одно семейство"
+ ],
+ "Explorar perfiles": [
+  "Explore profiles",
+  "Profile erkunden",
+  "Explorer les profils",
+  "Изучить профили"
+ ],
+ "modelo base sin ofertas ni conversión": [
+  "base model without offers or conversion",
+  "Basismodell ohne Angebote oder Umwandlung",
+  "modèle de base sans offres ni conversion",
+  "базовая модель без предложений или преобразования"
+ ],
+ "Sin perfiles para estos filtros.": [
+  "No profiles for these filters.",
+  "Keine Profile für diese Filter.",
+  "Aucun profil pour ces filtres.",
+  "Нет профилей для этих фильтров."
+ ],
+ "Falta carga neta al alcance real y detalle de masas.": [
+  "Missing net load at actual reach and mass detail.",
+  "Fehlende Nettolast bei tatsächlicher Reichweite und Massendetail.",
+  "Charge nette manquante à la portée réelle et au détail des masses.",
+  "Отсутствует чистая нагрузка при фактическом вылете и деталях масс."
+ ],
+ "Vista orientativa": [
+  "Indicative view",
+  "Hinweisansicht",
+  "Vue indicative",
+  "Ориентировочный вид"
+ ],
+ "Intermedio / punta maciza": [
+  "Intermediate / solid tip",
+  "Zwischenstück / Vollspitze",
+  "Intermédiaire / pointe massive",
+  "Промежуточный / сплошной наконечник"
+ ],
+ "Pasador convencional": [
+  "Conventional pin",
+  "Herkömmlicher Bolzen",
+  "Goupille conventionnelle",
+  "Обычный штифт"
+ ],
+ "Encaje en V": [
+  "V-groove",
+  "V-Nut",
+  "Logement en V",
+  "V-образный паз"
+ ],
+ "Autoapriete": [
+  "Self-locking",
+  "Selbstsperrung",
+  "Autoblocage",
+  "Самоблокировка"
+ ],
+ "Retenedor elastomérico": [
+  "Elastomeric retainer",
+  "Elastomere Halterung",
+  "Retenue élastomère",
+  "Эластомерный фиксатор"
+ ],
+ "Nariz hexagonal": [
+  "Hexagonal nose",
+  "Sechskant-Nase",
+  "Nez hexagonal",
+  "Шестигранный адаптер"
+ ],
+ "Cierre del intermedio": [
+  "Intermediate closure",
+  "Zwischenstück-Verschluss",
+  "Fermeture de l'intermédiaire",
+  "Закрытие промежуточного"
+ ],
+ "Retén del intermedio": [
+  "Intermediate seal",
+  "Zwischenstück-Dichtung",
+  "Joint de l'intermédiaire",
+  "Уплотнение промежуточного"
+ ],
+ "# % simulado": [
+  "# % simulated",
+  "# % simuliert",
+  "# % simulé",
+  "# % смоделировано"
+ ],
+ "# cierres": [
+  "# closures",
+  "# Verschlüsse",
+  "# fermetures",
+  "# закрытия"
+ ],
+ "Densidad superior a los # t/m³ de la ficha Komatsu seleccionada.": [
+  "Density exceeding # t/m³ from the selected Komatsu datasheet.",
+  "Dichte über # t/m³ aus dem ausgewählten Komatsu-Datenblatt.",
+  "Densité supérieure à # t/m³ de la fiche Komatsu sélectionnée.",
+  "Плотность превышает # т/м³ из выбранного паспорта Komatsu."
+ ],
+ "Montaje laminado fuera de la guía TM# de # mm o TM#/# de # y # mm.": [
+  "Laminated assembly outside TM# guide of # mm or TM#/# of # and # mm.",
+  "Laminierte Montage außerhalb der TM#-Führung von # mm oder TM#/# von # und # mm.",
+  "Montage laminée en dehors du guide TM# de # mm ou TM#/# de # et # mm.",
+  "Ламинированная сборка вне направляющей TM# размером # мм или TM#/# размером # и # мм."
+ ],
+ "Conversión pendiente de proveedor": [
+  "Conversion pending from supplier",
+  "Umwandlung ausstehend vom Lieferanten",
+  "Conversion en attente du fournisseur",
+  "Преобразование ожидает поставщика"
+ ],
+ "Sin datos": [
+  "No data",
+  "Keine Daten",
+  "Pas de données",
+  "Нет данных"
+ ],
+ "En el paso Diente puedes registrar la punta y el lote de cada posición.": [
+  "In the Tooth step you can register the tip and batch for each position.",
+  "Im Schritt Zahn können Sie die Spitze und den Chargensatz für jede Position registrieren.",
+  "À l'étape Dent, vous pouvez enregistrer la pointe et le lot de chaque position.",
+  "На этапе «Зуб» вы можете зарегистрировать наконечник и партию для каждой позиции."
+ ],
+ "Horas por fase": [
+  "Hours per phase",
+  "Stunden pro Phase",
+  "Heures par phase",
+  "Часов за фазу"
+ ],
+ "Nueva oferta": [
+  "New quote",
+  "Neues Angebot",
+  "Nouvelle offre",
+  "Новое предложение"
+ ],
+ "Punto de pedido # uds.": [
+  "Reorder point # units",
+  "Bestellpunkt # Einheiten",
+  "Point de commande # unités",
+  "Точка заказа # единиц"
+ ],
+ "Reponer # uds.": [
+  "Replenish # units",
+  "Nachfüllen # Einheiten",
+  "Réapprovisionner # unités",
+  "Пополнить # единиц"
+ ],
+ "Faltan datos energéticos.": [
+  "Missing energy data.",
+  "Fehlende Energiedaten.",
+  "Données énergétiques manquantes.",
+  "Отсутствуют данные об энергии."
+ ],
+ "Oferta A pendiente de mediciones, desglose o cotización vigente.": [
+  "Quote A pending measurements, breakdown or current quotation.",
+  "Angebot A ausstehend Messungen, Aufschlüsselung oder aktuelle Angebote.",
+  "Offre A en attente de mesures, ventilation ou devis en vigueur.",
+  "Предложение A ожидает измерений, разбивки или текущего предложения."
+ ],
+ "Oferta B pendiente de mediciones, desglose o cotización vigente.": [
+  "Quote B pending measurements, breakdown or current quotation.",
+  "Angebot B ausstehend Messungen, Aufschlüsselung oder aktuelle Angebote.",
+  "Offre B en attente de mesures, ventilation ou devis en vigueur.",
+  "Предложение B ожидает измерений, разбивки или текущего предложения."
+ ],
+ "Confirma la conversión y la parada con el proveedor.": [
+  "Confirm conversion and downtime with supplier.",
+  "Bestätigen Sie Umwandlung und Ausfallzeit mit dem Lieferanten.",
+  "Confirmez la conversion et l'arrêt avec le fournisseur.",
+  "Подтвердите преобразование и простой у поставщика."
+ ],
+ "Faltan referencias o validación documental del montaje A/B.": [
+  "Missing references or document validation of assembly A/B.",
+  "Fehlende Referenzen oder Dokumentvalidierung der Montage A/B.",
+  "Références manquantes ou validation documentaire du montage A/B.",
+  "Отсутствуют ссылки или проверка документов сборки A/B."
+ ],
+ "Verifica servicio, geometría, aplicación y equivalencia de tallas.": [
+  "Verify service, geometry, application and size equivalence.",
+  "Überprüfen Sie Service, Geometrie, Anwendung und Größenäquivalenz.",
+  "Vérifiez le service, la géométrie, l'application et l'équivalence des tailles.",
+  "Проверьте обслуживание, геометрию, применение и эквивалентность размеров."
+ ],
+ "Falta comprobar el montaje": [
+  "Missing assembly verification",
+  "Montageüberprüfung fehlt",
+  "Vérification du montage manquante",
+  "Отсутствует проверка сборки"
+ ],
+ "Verifica variante, brazo y ficha de carga.": [
+  "Verify variant, arm and load datasheet.",
+  "Überprüfen Sie Variante, Arm und Lasten-Datenblatt.",
+  "Vérifiez la variante, le bras et la fiche de charge.",
+  "Проверьте вариант, стрелу и паспорт нагрузки."
+ ],
+ "Completa el rango y la ficha del cazo equipado.": [
+  "Complete the range and datasheet of the equipped bucket.",
+  "Vervollständigen Sie den Bereich und das Datenblatt des ausgestatteten Schaufel.",
+  "Complétez la gamme et la fiche du cazo équipé.",
+  "Заполните диапазон и паспорт оборудованного ковша."
+ ],
+ "Comprueba la holgura de descarga sobre la caja.": [
+  "Check discharge clearance over the box.",
+  "Überprüfen Sie die Austragsfreiheit über dem Kasten.",
+  "Vérifiez le jeu de décharge sur la boîte.",
+  "Проверьте зазор разгрузки над коробкой."
+ ],
+ "Faltan cotas o referencias del montaje.": [
+  "Missing dimensions or assembly references.",
+  "Fehlende Abmessungen oder Montagereferenzen.",
+  "Cotes ou références du montage manquantes.",
+  "Отсутствуют размеры или ссылки на сборку."
+ ],
+ "El cálculo se actualiza al aplicar cada oferta.": [
+  "The calculation updates when each quote is applied.",
+  "Die Berechnung wird aktualisiert, wenn jedes Angebot angewendet wird.",
+  "Le calcul se met à jour lors de l'application de chaque offre.",
+  "Расчет обновляется при применении каждого предложения."
+ ],
+ "Para comparar dos cotizaciones de una misma punta puedes elegir el mismo perfil en A y B.": [
+  "To compare two quotes for the same tip you can choose the same profile in A and B.",
+  "Um zwei Angebote für die gleiche Spitze zu vergleichen, können Sie das gleiche Profil in A und B wählen.",
+  "Pour comparer deux devis d'une même pointe, vous pouvez choisir le même profil en A et B.",
+  "Чтобы сравнить два предложения для одного наконечника, вы можете выбрать один и тот же профиль в A и B."
+ ],
+ "A y B comparten hipótesis de perfil. Introduce los precios y las condiciones de cada proveedor.": [
+  "A and B share profile assumptions. Enter the prices and conditions from each supplier.",
+  "A und B teilen Profilannahmen. Geben Sie die Preise und Bedingungen jedes Lieferanten ein.",
+  "A et B partagent des hypothèses de profil. Entrez les prix et les conditions de chaque fournisseur.",
+  "A и B используют одинаковые предположения профиля. Введите цены и условия каждого поставщика."
+ ],
+ "La comparación económica es provisional hasta verificar el montaje.": [
+  "The economic comparison is provisional until assembly is verified.",
+  "Der wirtschaftliche Vergleich ist vorläufig, bis die Montage überprüft wird.",
+  "La comparaison économique est provisoire jusqu'à vérification du montage.",
+  "Экономическое сравнение является предварительным до проверки сборки."
+ ],
+ "Los campos vacíos de materiales se computan como cero.": [
+  "Empty material fields are computed as zero.",
+  "Leere Materialfelder werden als Null berechnet.",
+  "Les champs de matériaux vides sont calculés comme zéro.",
+  "Пустые поля материалов вычисляются как ноль."
+ ],
+ "Opciones de catálogo": [
+  "Catalog Options",
+  "Katalogoptionen",
+  "Options de catalogue",
+  "Параметры каталога"
+ ],
+ "Equipos y contratos": [
+  "Equipment and Contracts",
+  "Ausrüstung und Verträge",
+  "Équipements et contrats",
+  "Оборудование и контракты"
+ ],
+ "Configuración de referencia": [
+  "Reference Configuration",
+  "Referenzkonfiguration",
+  "Configuration de référence",
+  "Конфигурация ссылки"
+ ],
+ "Esquema orientativo, sin escala": [
+  "Indicative Diagram, Not to Scale",
+  "Orientierungsschema, nicht maßstabsgetreu",
+  "Schéma indicatif, sans échelle",
+  "Ориентировочная схема, без масштаба"
+ ],
+ "Catálogos de MTG, ESCO, Bradken y Cat.": [
+  "MTG, ESCO, Bradken and Cat. catalogs.",
+  "MTG-, ESCO-, Bradken- und Cat.-Kataloge.",
+  "Catalogues MTG, ESCO, Bradken et Cat.",
+  "Каталоги MTG, ESCO, Bradken и Cat."
+ ],
+ "Menor coste modelado de B": [
+  "Lower modeled cost of B",
+  "Niedrigere modellierte Kosten von B",
+  "Coût modélisé inférieur de B",
+  "Более низкая смоделированная стоимость B"
+ ],
+ "Mayor coste modelado de B": [
+  "Higher modeled cost of B",
+  "Höhere modellierte Kosten von B",
+  "Coût modélisé supérieur de B",
+  "Более высокая смоделированная стоимость B"
+ ],
+ "# comprobaciones pendientes": [
+  "# pending checks",
+  "# ausstehende Überprüfungen",
+  "# vérifications en attente",
+  "# ожидающих проверок"
+ ],
+ "Escenarios y existencias": [
+  "Scenarios and inventory",
+  "Szenarien und Bestand",
+  "Scénarios et stocks",
+  "Сценарии и запасы"
+ ],
+ "Escenario": [
+  "Scenario",
+  "Szenario",
+  "Scénario",
+  "Сценарий"
+ ],
+ "Favorable": [
+  "Favorable",
+  "Günstig",
+  "Favorable",
+  "Благоприятный"
+ ],
+ "Adverso": [
+  "Adverse",
+  "Ungünstig",
+  "Défavorable",
+  "Неблагоприятный"
+ ],
+ "Se cruzan los tres escenarios de cada oferta y los extremos de tarifa. La vida varía en sentido inverso al coste.": [
+  "The three scenarios of each offer and the rate extremes are crossed. Life varies inversely with cost.",
+  "Die drei Szenarien jedes Angebots und die Tarifextreme werden gekreuzt. Die Lebensdauer variiert umgekehrt proportional zu den Kosten.",
+  "Les trois scénarios de chaque offre et les extrêmes de tarif sont croisés. La durée de vie varie inversement avec le coût.",
+  "Три сценария каждого предложения и крайние значения тарифа перекрещиваются. Срок службы варьируется обратно пропорционально стоимости."
+ ],
+ "Escenario central. Introduce los extremos de cotización, vida, tiempo de cambio y tarifa para probar la sensibilidad.": [
+  "Central scenario. Enter the quotation extremes, life, change time and rate to test sensitivity.",
+  "Zentrales Szenario. Geben Sie die Notierungsextreme, Lebensdauer, Wechselzeit und Tarif ein, um die Empfindlichkeit zu testen.",
+  "Scénario central. Entrez les extrêmes de cotation, la durée de vie, le temps de changement et le tarif pour tester la sensibilité.",
+  "Центральный сценарий. Введите крайние значения котировок, срок службы, время замены и тариф для проверки чувствительности."
+ ],
+ "Equipo instalado / B": [
+  "Installed equipment / B",
+  "Installierte Ausrüstung / B",
+  "Équipement installé / B",
+  "Установленное оборудование / B"
+ ],
+ "La previsión utiliza los turnos configurados. La parada se suma al cerrar la palada que alcanza el umbral. El plazo se comprueba después de cada ciclo. Vida útil, tiempos de cambio, costes y riesgos son supuestos del modelo.": [
+  "The forecast uses the configured shifts. The downtime is added when closing the bucket that reaches the threshold. The deadline is checked after each cycle. Useful life, change times, costs and risks are model assumptions.",
+  "Die Prognose verwendet die konfigurierten Schichten. Die Ausfallzeit wird hinzugefügt, wenn der Schaufel geschlossen wird, der den Schwellenwert erreicht. Die Frist wird nach jedem Zyklus überprüft. Nutzungsdauer, Wechselzeiten, Kosten und Risiken sind Modellannahmen.",
+  "La prévision utilise les équipes configurées. Le temps d'arrêt s'ajoute à la fermeture du godet qui atteint le seuil. Le délai est vérifié après chaque cycle. La durée de vie utile, les temps de changement, les coûts et les risques sont des hypothèses du modèle.",
+  "Прогноз использует настроенные смены. Время простоя добавляется при закрытии ковша, достигающего порога. Срок проверяется после каждого цикла. Срок службы, время замены, затраты и риски являются предположениями модели."
+ ],
+ "Para una recomendación de flota completa Mi cazo y verifica la carga neta. Puedes comparar supuestos en A/B.": [
+  "For a complete fleet recommendation My bucket and verify the net load. You can compare assumptions in A/B.",
+  "Für eine vollständige Flottenempfehlung Mein Schaufel und überprüfen Sie die Nettolast. Sie können Annahmen in A/B vergleichen.",
+  "Pour une recommandation de flotte complète Mon godet et vérifiez la charge nette. Vous pouvez comparer les hypothèses en A/B.",
+  "Для полной рекомендации по флоту Мой ковш и проверьте чистую нагрузку. Вы можете сравнить предположения в A/B."
+ ],
+ "Catálogo de construcción": [
+  "Construction catalog",
+  "Konstruktionskatalog",
+  "Catalogue de construction",
+  "Каталог строительства"
+ ],
+ "Talla de simulación": [
+  "Simulation size",
+  "Simulationsgröße",
+  "Taille de simulation",
+  "Размер моделирования"
+ ],
+ "Escenarios": [
+  "Scenarios",
+  "Szenarien",
+  "Scénarios",
+  "Сценарии"
+ ],
+ "Informe de compras": [
+  "Purchase report",
+  "Kaufbericht",
+  "Rapport d'achat",
+  "Отчет о покупке"
+ ],
+ "Punto de pedido": [
+  "Reorder point",
+  "Bestellpunkt",
+  "Point de commande",
+  "Точка переупорядочения"
+ ],
+ "ficha de carga": [
+  "Load sheet",
+  "Lastblatt",
+  "Fiche de charge",
+  "Лист нагрузки"
+ ],
+ "Sin atribución de ahorro energético al perfil.": [
+  "No energy saving attribution to the profile.",
+  "Keine Energieeinsparungszuordnung zum Profil.",
+  "Aucune attribution d'économie d'énergie au profil.",
+  "Нет атрибуции экономии энергии профилю."
+ ],
+ "La alerta solo se activa ante una pérdida completa.": [
+  "The alert only activates on complete loss.",
+  "Die Warnung wird nur bei vollständigem Verlust aktiviert.",
+  "L'alerte ne s'active qu'en cas de perte totale.",
+  "Оповещение активируется только при полной потере."
+ ],
+ "Activar detección": [
+  "Activate detection",
+  "Erkennung aktivieren",
+  "Activer la détection",
+  "Активировать обнаружение"
+ ],
+ "Energía y costes": [
+  "Energy and costs",
+  "Energie und Kosten",
+  "Énergie et coûts",
+  "Энергия и затраты"
+ ],
+ "Confirma si se conserva el adaptador o se convierte el labio.": [
+  "Confirm if the nariz is retained or the lip is converted.",
+  "Bestätigen Sie, ob der Adapter beibehalten oder die Lippe umgewandelt wird.",
+  "Confirmez si l'adaptateur est conservé ou si la lèvre est convertie.",
+  "Подтвердите, сохраняется ли адаптер или губа преобразуется."
+ ],
+ "Falta confirmar talla y adaptador.": [
+  "Size and nariz confirmation pending.",
+  "Größen- und Adapterbestätigung ausstehend.",
+  "Confirmation de taille et d'adaptateur en attente.",
+  "Ожидается подтверждение размера и адаптера."
+ ]
+}

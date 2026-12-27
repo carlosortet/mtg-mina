@@ -108,7 +108,7 @@ export function crea(cv){
 
   // ---------- excavadora ----------
   let ex=null,exKey='',X={}
-  function excavadora(S){const key=S.maq+S.C1+S.n;if(key===exKey)return;exKey=key;if(ex){vaciar(ex);sc.remove(ex)}
+  function excavadora(S){const key=S.maq+S.C1+S.n+S.perfil;if(key===exKey)return;exKey=key;if(ex){vaciar(ex);sc.remove(ex)}
     const e=S.esc,acero=mat('#3d4652',{metalness:.45,roughness:.55});ex=new THREE.Group();sc.add(ex)
     for(const sd of [-1,1]){pon(box(1*e,.9*e,4.4*e,'#2f3339'),sd*1.35*e,.45*e,0,ex);for(const u of [-1.8,1.8]){const r=cil(.42*e,.42*e,1.02*e,'#1f2226');r.rotation.z=Math.PI/2;pon(r,sd*1.35*e,.45*e,u*e,ex)}}
     pon(box(1.4*e,.4*e,1.4*e,'#3d4652'),0,1.1*e,0,ex)
@@ -123,9 +123,20 @@ export function crea(cv){
     const sh=new THREE.Shape([[0,0],[.25,-1.5],[1.25,-1.55],[1.6,-.8],[1.05,.15]].map(([a,b])=>new THREE.Vector2(a*e,b*e)))
     const cz=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:2.1*e,bevelEnabled:false}).translate(0,0,-1.05*e),acero);sombra(cz);bk.add(cz)
     const carga=esf(1,'#8f8a86');carga.scale.set(.6*e,.38*e,.85*e);pon(carga,.75*e,-.25*e,0,bk)
-    const dientes=[],tg=new THREE.ConeGeometry(.13*e,1,4).translate(0,.5,0)
+    const dientes=[],doble=['W','T','DS'].includes(S.perfil),grueso=['A','EX','EXX','EHD','HD','R','SW'].includes(S.perfil)
+    const ancho=.82*e/S.n,filo=grueso?.78:S.perfil==='F'?1.1:doble?.21:.27
+    // Secciones rectangulares de raíz y filo. El perfil doble divide la sección en dos puntas.
+    const tg=new THREE.BoxGeometry(2,1,2).translate(0,.5,0),p=tg.attributes.position
+    for(let i=0;i<p.count;i++){
+      const y=p.getY(i)
+      p.setX(i,p.getX(i)*e*(y?(grueso?.065:.023):.125))
+      p.setZ(i,p.getZ(i)*ancho*(y?filo:doble?.47:1))
+    }
+    tg.computeVertexNormals()
     for(let i=0;i<S.n;i++){const pv=new THREE.Group();pon(pv,1.6*e,-.8*e,(-1+(2*i+1)/S.n)*.95*e,bk);pv.rotation.z=-3*Math.PI/4
-      const d=sombra(new THREE.Mesh(tg,new THREE.MeshStandardMaterial({color:'#d9d2c4',metalness:.5,roughness:.4})));d.rotation.y=Math.PI/4;pv.add(d)
+      const d=new THREE.Group();pv.add(d)
+      d.material=new THREE.MeshStandardMaterial({color:'#d9d2c4',metalness:.5,roughness:.4})
+      for(const z of doble?[-.52,.52]:[0])pon(sombra(new THREE.Mesh(tg,d.material)),0,0,z*ancho,d)
       const punta=esf(.09*e,d.material);pv.add(punta);dientes.push({pv,d,punta})}
     const foco=new THREE.SpotLight(0xfff2d6,0,26,.55,.6,0);pon(foco,.9*e,3.5*e,0,up);const fT=new THREE.Object3D();pon(fT,1.2*e,-1*e,0,bk);foco.target=fT;up.add(foco)
     X={up,brazo,balancin,cilin,bk,carga,dientes,foco,vid}}
@@ -238,6 +249,8 @@ export function crea(cv){
   const caida=[],caidaM=mat('#8f8a86');for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.13),caidaM);m.userData={x:Math.random()-.5,z:Math.random()-.5,v:.7+Math.random()*.6};m.visible=false;sc.add(m);caida.push(m)}
   const vtmp=new THREE.Vector3(),cielo={k:''}
 
+  const detalle=cam.clone()
+  let enfoque=0,activa=cam
   function render(S){
     estatico(S);montón(S);excavadora(S);if(!torres.length)S.torres.forEach(torre)
     const e=S.esc,t=S.t,n=S.noche
@@ -281,8 +294,19 @@ export function crea(cv){
       if(q>=.2&&q<.62){camilla.visible=true;const f=Math.min(1,(q-.2)/.38);camilla.position.set(lerp(11.5,14,f),0,lerp(9.5,AY-2.4,f))}}
     // polvo de voladura
     const vo=S.voladura;for(const m of polvo){m.visible=!!vo&&vo.t<2.5;if(m.visible){const u=m.userData,k=vo.t/2.5,r=.6+k*3.2*(.6+u.r);m.position.set(S.XF+1.5+Math.cos(u.a)*k*3,.6+k*2.5*u.y+r*.4,S.EY+Math.sin(u.a)*k*4.5);m.scale.setScalar(r)}};polvoM.opacity=vo?.55*(1-vo.t/2.5):0
-    ctl.update();R.render(sc,cam)}
-  const proj=(Xw,Yw,Zw)=>{vtmp.set(Xw,Zw,Yw).project(cam);return [(vtmp.x+1)/2*W,(1-vtmp.y)/2*H,vtmp.z<1]}
+    ctl.update()
+    const acercar=S.pickup&&!matchMedia('(prefers-reduced-motion: reduce)').matches?S.pickup.paso:0
+    enfoque=lerp(enfoque,acercar,.12)
+    activa=cam
+    if(enfoque>.001){
+      detalle.copy(cam)
+      const objetivo=X.bk.localToWorld(V(1.3*e,-.8*e,0))
+      detalle.position.addScaledVector(objetivo.sub(ctl.target),enfoque)
+      detalle.zoom=lerp(cam.zoom,Math.max(cam.zoom,3.8),enfoque)
+      detalle.updateProjectionMatrix();activa=detalle
+    }
+    R.render(sc,activa)}
+  const proj=(Xw,Yw,Zw)=>{vtmp.set(Xw,Zw,Yw).project(activa);return [(vtmp.x+1)/2*W,(1-vtmp.y)/2*H,vtmp.z<1]}
   function gira(da){const o=vtmp.copy(cam.position).sub(ctl.target);o.applyAxisAngle(V(0,1,0),da);cam.position.copy(ctl.target).add(o);ctl.update()}
   function zoom(f){cam.zoom=Math.max(ctl.minZoom,Math.min(ctl.maxZoom,cam.zoom*f));cam.updateProjectionMatrix()}
   // Ascenso, cruce alto sobre los bancos y regreso al encuadre del operador.

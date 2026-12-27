@@ -1,6 +1,31 @@
 // Perfiles comerciales de las fichas enlazadas. Las puntuaciones son hipótesis
 // de equivalencia geométrica, sin ensayo cruzado ni certificación de montaje.
+const nemisys={
+ min:2,riesgo:.0004,perdida:.00004,afilado:.1,prima:1.6,
+ bloqueo:'Cierre integral sin martillo',herramienta:'Según manual de la referencia',
+ pasos:['Retención mecánica sin martillo','Comprobar el manual aplicable'],
+ pros:['Protección del adaptador','Retención sin golpes'],
+ contras:['El perfil y la talla requieren validación de ESCO','Costes, tiempos y P/A/I estimados por analogía']
+}
 export const RIVALES={
+ nemiplaca:{...nemisys,nombre:'ESCO Nemisys · placa',rango:[160,250],
+  url:'https://www.global.weir/globalassets/resources/product-pdfs/nemisys/esco-nemisys-tooth-system-for-plate-lip-excavators.pdf',
+  perfiles:{S:['Standard',2,2,2]},lema:'Labio de placa · N65, N70, N80 y N90',
+  piezas:['Punta','Adaptador soldable central o de esquina','Protección superior opcional'],
+  ideal:'Excavadoras hidráulicas de 160 a 250 t. El folleto ilustra N90S. Confirmar las demás combinaciones con ESCO.'},
+ nemicast:{...nemisys,nombre:'ESCO Nemisys · fundido',rango:[350,800],
+  url:'https://www.global.weir/globalassets/resources/product-pdfs/nemisys/esco-nemisys-cast-lip-systems-for-mining-excavators-face-shovels-and-dragline-buckets.pdf',
+  perfiles:{S:['Standard',2,2,2],SW:['Standard Wear Cap',2,2.5,2],R:['Rock',2,3,3],V:['V-Bit',3,1,1]},
+  lema:'Labio fundido · guía de clases 350 / 500 / 600 / 800 t',
+  piezas:['Punta','Adaptador','Protectores de labio','Cierre integral'],
+  ideal:'Retro o frontal de minería. La clase y el servicio estándar o XHD condicionan la nariz. El intervalo es orientativo.'},
+ advansys:{nombre:'Cat Advansys',rango:[11,90],min:1.5,riesgo:.0003,perdida:.00004,afilado:.1,prima:1.6,
+  url:'https://s7d2.scene7.com/is/content/Caterpillar/CM20190503-4aafa-f8880',
+  perfiles:{HD:['Heavy Duty',1.5,3,3],GP:['General Purpose',2,2,2],EXC:['Excavator',2,2,2],F:['Wide',2,2,2],PP:['Penetration Plus',2.5,1.5,2],P:['Penetration',3,1,1],SP:['Spike',3,1,1],DS:['Double Spike',3,1,2]},
+  lema:'Cat 311–390 · PEDJ0339-03',piezas:['Punta con retenedor','Adaptador de nariz asimétrica'],
+  bloqueo:'CapSure integrado',herramienta:'Según manual de la referencia',pasos:['Retenedor integrado en la punta'],
+  pros:['Conjunto sin martillo','Geometría asimétrica de la nariz'],contras:['Clases 11 a 90 t y códigos cortos orientativos del simulador','Verificar modelo y tamaño en Cat. Los adaptadores para conversión no prueban intercambiabilidad de puntas.'],
+  ideal:'Excavadoras hidráulicas Cat 311–390. Otras marcas solo para estudiar una posible conversión.'},
  ultralok:{
   nombre:'ESCO Ultralok',rango:[6,75],min:1.5,riesgo:.0003,perdida:.00004,afilado:.1,prima:1.6,
   url:'https://www.global.weir/globalassets/resources/product-pdfs/ultralok/esco-ultralok-tooth-system.pdf',

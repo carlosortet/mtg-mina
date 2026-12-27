@@ -1,41 +1,41 @@
-import {RIVALES} from './competencia.js?v=29bdc2d1a761'
+import {RIVALES} from './competencia.js?v=63998b152f82'
 // v13 · Catálogo técnico: infografía de sistemas de fijación, arte de dientes y mapa de posicionamiento.
 // (D) = dato publicado por MTG (catálogos/flyers en data/mtg-mina/fuentes) · (W) = contrastado en fuentes web (model.js FUENTES_WEB) · (S) = supuesto del modelo.
-import {tallaTwinmet,disenosPara,minutos,riesgoDiente,SISTEMAS,DISENOS,diente,ciclo,estado,reparto,encaje,TERRENOS,advertencias,sistemasPara} from './model.js?v=29bdc2d1a761'
+import {tallaTwinmet,disenosPara,minutos,riesgoDiente,SISTEMAS,DISENOS,diente,ciclo,estado,reparto,encaje,TERRENOS,advertencias,sistemasPara} from './model.js?v=63998b152f82'
 
 const f0=(v,d=0)=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d})
-export const COLSIS={ultralok:'#008477',zenith:'#ac5315',comet:'#f2ae1c',starmet:'#2f8fd8',veemet:'#cd003a',twinmet:'#7a4fd0',martillo:'#7d858c'}
+export const COLSIS={advansys:'#bd7600',nemiplaca:'#06648e',nemicast:'#524480',ultralok:'#008477',zenith:'#ac5315',comet:'#f2ae1c',starmet:'#2f8fd8',veemet:'#cd003a',twinmet:'#7a4fd0',martillo:'#7d858c'}
 
 // ---------- Ficha técnica de cada sistema ----------
 export const INFO={...RIVALES,
   comet:{lema:'Sin martillo para máquinas pequeñas',piezas:['Diente reversible','Adaptador soldable','Retenedor elastomérico con pestaña'],
     bloqueo:'Retenedor elastomérico con pestaña que evita la pérdida del diente (D)',herramienta:'Destornillador',
-    pasos:['Colocar el diente sobre la nariz','Girar el retenedor con el destornillador · listo'],
+    pasos:['Retenedor elastomérico con pestaña'],
     pros:['Cambio en 2 pasos, sin martillo (D)','Diente reversible: dura más (D)','Contacto en la punta +30 % → menos deformación (D)','Protege adaptador y soldaduras del flujo de material (D)'],
     contras:['Solo máquinas de 1,5–15 t (D)','Retenedor de elastómero: revisar con calor o frío extremos (S)','Precio ≈1,5× el genérico (W)','Menos diseños (5) que VEEMET/STARMET (D)'],
     ideal:'Miniexcavadoras, minicargadoras y retros en obra urbana'},
   starmet:{lema:'El todoterreno: de 1 a 250 t',piezas:['Diente','Portadiente (adaptador)','Pasador sin martillo'],
     bloqueo:'Anclaje sin martillo con efecto de autoapriete del encaje (D)',herramienta:'Sin martillo · herramienta manual (S)',
-    pasos:['Encajar el diente en el portadiente','Insertar y girar el anclaje · el encaje se autoaprieta al cargar'],
+    pasos:['Autoapriete bajo carga'],
     pros:['Gama más amplia: construcción, minería, cargadoras y dragalinas (D)','Diseños específicos Coal (C) e Impacto (I) (D)','Excelente retención, evita la pérdida de dientes (D)','Autoafilable (D)'],
     contras:['Encaje convencional: menos área de contacto que la V de VEEMET (S)','Cambio algo más lento que VEEMET: 2 min/diente (W: el mercado sin martillo va de 45 s a 2 min)','Los finos compactados pueden dificultar sacar el anclaje: limpiar antes del cambio (W, patentes)','Precio ≈1,5× el diente genérico (W)'],
     ideal:'Flotas mixtas, carbón, trabajos de impacto'},
   veemet:{lema:'Nueva generación: encaje en V',piezas:['Diente autoafilable con vaciado inferior','Adaptador con nariz en V','Pasador reforzado','Wear cap con indicador'],
-    bloqueo:'Anclaje sin martillo en 2 pasos con confirmación acústica (D)',herramienta:'Sin martillo · llave estándar (S)',
-    pasos:['Insertar el pasador en el diente','Girar hasta oír el «clic» de confirmación'],
+    bloqueo:'Anclaje sin martillo en 2 pasos con confirmación acústica (D)',herramienta:'Herramienta de montaje MTG',
+    pasos:['Inserción con herramienta de montaje MTG','Confirmación acústica del cierre'],
     pros:['Área de contacto +80 % y nariz 5 % más esbelta (D)','Pasador 52 % más resistente al doblado (D)','Vaciado inferior → mejor penetración toda la vida (D)','Tallas ≥190 compatibles con GET DETECTION (D)','Cambio de los más rápidos: 1,5 min/diente (W: 45 s–2 min en sistemas sin martillo comparables)'],
     contras:['Solo 15–250 t: no cubre miniexcavadoras ni grandes mineras (D)','Precio por diente ≈1,6× el genérico a martillo (W: el original cuesta 1,2–4× el de importación)','Requiere su herramienta y limpiar los finos del alojamiento (W, patentes)'],
     ideal:'Excavadoras y cargadoras de cantera y minería media'},
   twinmet:{lema:'Minería pesada: 3 piezas reversibles',piezas:['Diente reversible','Portadiente intermedio reversible','Nariz soldada / labio fundido','Anclaje dual sin martillo'],
     bloqueo:'Sistema de anclaje dual sin martillo (D)',herramienta:'Herramienta extractora MTG (D)',
-    pasos:['Retirar el anclaje con la herramienta extractora','Cambiar o invertir el diente','Asegurar el anclaje · el intermedio se cambia a otro ritmo'],
+    pasos:['Elementos reversibles según talla y referencia'],
     pros:['Diente e intermedio reversibles → más vida (D)','Nariz y encaje reforzados, grandes superficies de estabilización (D)','Labio fundido 4 % más delgado, 5 % más ligero, +19 % carga (D)','Solo cambias la pieza gastada (S)'],
     contras:['Solo 250–1000 t (D)','3 piezas: más referencias en stock (S)','Piezas pesadas: el cambio exige medios de elevación, 3 min/diente (W/S)','Precio ≈1,6× el genérico (W)'],
     ideal:'Excavadoras y palas mineras de gran tonelaje'},
   martillo:{lema:'Referencia convencional (no MTG)',piezas:['Diente','Adaptador','Pasador + retén de goma'],
-    bloqueo:'Pasador introducido a golpe de maza (S)',herramienta:'Maza y botador',
-    pasos:['Golpear el pasador para sacarlo','Cambiar el diente','Volver a golpear el pasador'],
-    pros:['Pieza barata y universal: 1,5–4× más barata que la original (W)','No requiere herramienta específica (S)'],
+    bloqueo:'Pasador convencional (S)',herramienta:'Consultar el manual del fabricante',
+    pasos:['Referencia genérica para formación','Peligro de proyección de fragmentos'],
+    pros:['Referencia económica de formación: 1,5–4× más barata que la original (W)','Verificar útiles y medios de protección'],
     contras:['Golpear genera proyecciones: esquirlas clavadas en brazo e ingle en cambios de dientes (Queensland 2011 · W); riesgo ×10 (S)','Cambio lento: 10 min/diente (W: 3–5 min experto, 8–12 min con pasador agarrotado o resina)','El diente se redondea y pierde ~50 % de penetración (S)','Mayor riesgo de que el diente se suelte (S)'],
     ideal:'Solo como referencia de comparación'},
 }
@@ -67,7 +67,6 @@ export function mecanismoSVG(sis,dos=false){
      <path d="M130 96l110 18-110 18" fill="none" stroke="#cd003a" stroke-width="3"/>
      <path d="M250 150q30-8 60-28" fill="none" stroke="#cd003a" stroke-width="1.6" stroke-dasharray="4 3"/>
      <rect x="176" y="70" width="14" height="88" rx="4" fill="#ffd6df" stroke="${AC}"/>
-     <path d="M183 60a10 10 0 1 1 9 6" fill="none" stroke="#cd003a" stroke-width="1.6" marker-end="url(#fl)"/>
      <g stroke="#cd003a" stroke-width="1.4" fill="none"><path d="M200 50q6 6 0 12M207 46q10 10 0 20"/></g><text x="214" y="58" font-size="10" font-weight="800" fill="#cd003a">«clic»</text>
      <path d="M86 140h58v18H86z" fill="#ffe9a8" stroke="${AC}"/><text x="90" y="152" font-size="8">WEAR CAP</text>`
     calls=etiq(1,200,111,232,195)+etiq(2,183,108,150,30)+etiq(3,300,112,360,60)+etiq(4,288,138,330,190)+etiq(5,109,158,100,205)
@@ -129,15 +128,15 @@ export function mecanismoSVG(sis,dos=false){
 
 // ---------- Comparativa de sistemas (barras normalizadas) ----------
 const METS=[
-  ['min','Cambio por diente',s=>s.min,v=>f0(v,1)+' min',true],
+  ['min','Cambio por diente',(s,c,k)=>k===c.sistema?minutos(c):s.min,v=>f0(v,1)+' min',true],
   ['riesgo','Riesgo de lesión en el cambio',(s,c,k)=>riesgoDiente(c,k)*1e4,v=>f0(v,2)+' / 10 000',true],
   ['perdida','Riesgo de perder el diente',s=>s.perdida*1e5,v=>f0(v,0)+' / 100 000 h',true],
   ['afilado','Penetración retenida al gastarse',s=>100*(1-s.afilado),v=>f0(v)+' %',false],
   ['prima','Precio por diente',s=>(s.prima-1)*100,v=>v?'+'+f0(v)+' %':'base',true],
 ]
 export function comparativa(sel,validos,c){
-  const ks=Object.keys(SISTEMAS)
-  return `<div class="comp"><div class="comp-h"><span></span>${ks.map(k=>`<b style="--c:${COLSIS[k]}" class="${k===sel?'sel':''}${validos.includes(k)?'':' off'}">${SISTEMAS[k].nombre.replace('Pasador a martillo','Martillo')}</b>`).join('')}</div>
+  const ks=validos
+  return `<div class="comp" style="--columnas:${ks.length}"><div class="comp-h"><span></span>${ks.map(k=>`<b style="--c:${COLSIS[k]}" class="${k===sel?'sel':''}${validos.includes(k)?'':' off'}">${SISTEMAS[k].nombre.replace('Pasador a martillo','Martillo')}</b>`).join('')}</div>
    ${METS.map(([id,nom,get,fmt,menos])=>{const vs=ks.map(k=>get(SISTEMAS[k],c,k)),mx=Math.max(...vs)
      const best=menos?Math.min(...vs):Math.max(...vs)
      return `<div class="comp-r"><span>${nom}<small>${menos?'menos es mejor':'más es mejor'}</small></span>${ks.map((k,i)=>`<div class="${k===sel?'sel':''}${validos.includes(k)?'':' off'}"><i style="width:${Math.max(4,vs[i]/mx*100)}%;background:${COLSIS[k]}"></i><em>${fmt(vs[i])}${vs[i]===best?' ★':''}</em></div>`).join('')}</div>`}).join('')}
@@ -146,11 +145,13 @@ export function comparativa(sel,validos,c){
 }
 
 export function infografia(sis,c,validos){
-  const dos=sis==='twinmet'&&tallaTwinmet(c.peso)==='TM1'
-  const S=SISTEMAS[sis],I=dos?{...INFO.twinmet,lema:'TWINMET 1 para labio laminado de 140 mm',
+  const maciza=sis==='twinmet'&&tallaTwinmet(c.peso,c)==='TM5'&&c.tallas.inter==='MT5U'
+  const dos=sis==='twinmet'&&(tallaTwinmet(c.peso,c)==='TM1'||maciza)
+  const S=SISTEMAS[sis],I=dos?{...INFO.twinmet,lema:maciza?'MT5U · punta maciza sin intermedio':'TWINMET 1 · dos piezas · placa de 140 mm o labio fundido según referencia',
     piezas:['Portadiente soldable','Punta reversible','Pasador y retenedor'],bloqueo:'Anclaje sin martillo',
-    pasos:['Retirar el anclaje con la herramienta extractora','Cambiar o invertir el diente','Confirmar cierre y retención'],
+    pasos:['Elementos reversibles según talla y referencia'],
     pros:['Sin adaptador intermedio','Punta reversible',INFO.twinmet.pros[1]],contras:['Requiere verificar el espesor del labio',INFO.twinmet.contras[2]]}:INFO[sis],tot=minutos(c)*c.n+6
+  if(maciza)Object.assign(I,{piezas:['Nariz','Punta maciza MT5U','Pasador y retenedor'],pros:['Sin intermedio'],pasos:['Consultar el manual de MT5U']})
   return `<article class="infog" style="--c:${COLSIS[sis]}">
    <header><div><span class="kick">${sis==='martillo'?'Referencia':RIVALES[sis]?'Competencia · '+(sis==='zenith'?'rango supuesto':'catálogo'):'Sistema MTG'} · ${S.rango[0]}–${S.rango[1]} t</span><h3>${S.nombre}</h3><p>${I.lema}</p></div>
     <div class="big"><b>${f0(minutos(c),1)}<small> min</small></b><span>por diente</span></div>
@@ -161,7 +162,7 @@ export function infografia(sis,c,validos){
      <div class="pc"><div class="pro"><h5>Ventajas</h5><ul>${I.pros.map(t=>`<li>${t}</li>`).join('')}</ul></div>
       <div class="con"><h5>Desventajas</h5><ul>${I.contras.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
      <dl class="ft"><dt>Piezas</dt><dd>${sis==='twinmet'?(dos?2:3)+' piezas · ':''}${I.piezas.join(' · ')}</dd><dt>Bloqueo</dt><dd>${I.bloqueo}</dd><dt>Herramienta</dt><dd>${I.herramienta}</dd><dt>Ideal para</dt><dd>${I.ideal}</dd></dl>
-     <div class="pasos"><h5>Principio de cierre · consulta el manual</h5><ol>${I.pasos.map((t,i)=>`<li><b>${i+1}</b>${t}</li>`).join('')}</ol></div>
+     <div class="pasos"><h5>Características · solo el manual de cada referencia define el procedimiento</h5><ol>${I.pasos.map((t,i)=>`<li><b>${i+1}</b>${t}</li>`).join('')}</ol></div>
     </div></div>
    ${validos.includes(sis)?'':`<p class="alerta">No disponible para una máquina de ${f0(c.peso,1)} t.</p>`}
   </article>`
@@ -175,15 +176,15 @@ export function metricas(c,sis,k){
   const coste=d.coste*c.n+(minutos(cc)*c.n+6)/60*c.coste_hora
   const [nombre,pen,abr,imp]=DISENOS[sis][k]
   return {sis,k,nombre,pen,abr,imp,vida,th,ekt:coste/(vida*3600/q.base*c.contenedor/pasadas)*1000,enc:encaje(c,sis,k),penG:d.penF*(1-d.afilado)*100,
-    precio:d.coste,rot:d.rotura*1e4,ok:sistemasPara(c.peso).includes(sis)&&disenosPara(sis,c.peso).includes(k),adv:advertencias(c,sis,k)}
+    precio:d.coste,rot:d.rotura*1e4,ok:sistemasPara(c.peso,c).includes(sis)&&disenosPara(sis,c.peso,c).includes(k),adv:advertencias(c,sis,k)}
 }
 export const todos=c=>Object.keys(DISENOS).flatMap(s=>Object.keys(DISENOS[s]).map(k=>metricas(c,s,k)))
 
 // ---------- Arte del diente: vista lateral + planta, generada por diseño ----------
 function forma(k){ // [longitud punta, ancho filo, grosor, tipo]
-  if(/^(V|C|EP)$/.test(k))return {lp:1,wt:.18,t:.55,tipo:'v'}
-  if(k==='W'||k==='T')return {lp:.9,wt:.2,t:.6,tipo:'w'}
-  if(/^(EX|EXX|EHD|H|A|R)$/.test(k))return {lp:.55,wt:.95,t:.9,tipo:'ex'}
+  if(/^(V|C|EP|SP)$/.test(k))return {lp:1,wt:.18,t:.55,tipo:'v'}
+  if(k==='W'||k==='T'||k==='DS')return {lp:.9,wt:.2,t:.6,tipo:'w'}
+  if(/^(EX|EXX|EHD|H|HD|A|R)$/.test(k))return {lp:.55,wt:.95,t:.9,tipo:'ex'}
   if(/^(PR|ROCA)$/.test(k))return {lp:.75,wt:.45,t:.85,tipo:'pr'}
   if(k==='I')return {lp:.5,wt:.7,t:1,tipo:'pr'}
   if(k==='P'||k==='PEN'||k==='AP')return {lp:.85,wt:.4,t:.65,tipo:'pr'}
@@ -253,21 +254,16 @@ export const EJES={
 }
 export function mapaSVG(items,ex,ey,{sel,T,soloOk}){
   const W=900,H=500,ml=72,mr=20,mt=24,mb=56,iw=W-ml-mr,ih=H-mt-mb
-  const vis=items.filter(m=>!soloOk||m.ok)
+  const vis=items.filter(m=>soloOk?m.ok:!m.ok)
+  if(!vis.length)return '<p>Sin perfiles para estos filtros.</p>'
   const rango=e=>{const E=EJES[e];if(E[3]){const [a,b]=E[3],p=(b-a)*.06;return [a-p,b+p]}const vs=vis.map(E[1]);let a=Math.min(...vs),b=Math.max(...vs);const p=(b-a)*.08||1;return [Math.max(0,a-p),b+p]}
   const [x0,x1]=rango(ex),[y0,y1]=rango(ey),sx=v=>ml+(v-x0)/(x1-x0)*iw,sy=v=>mt+ih-(v-y0)/(y1-y0)*ih
   // separar puntos coincidentes en un pequeño círculo
   const grupos={};for(const m of vis){const key=Math.round(sx(EJES[ex][1](m)))+','+Math.round(sy(EJES[ey][1](m)));(grupos[key]??=[]).push(m)}
-  // girasol: cada punto del grupo en espiral de ángulo áureo (sin solaparse)
-  const pts=[];for(const g of Object.values(grupos)){g.sort((a,b)=>(b.sis+b.k===sel)-(a.sis+a.k===sel)||a.sis.localeCompare(b.sis))
-    g.forEach((m,i)=>{const a=i*2.39996,r=g.length>1?13*Math.sqrt(i+.35):0
-    pts.push([m,sx(EJES[ex][1](m))+Math.cos(a)*r,sy(EJES[ey][1](m))+Math.sin(a)*r])})}
-  // relajación: separa puntos que se tocan (ejes continuos)
-  for(let it=0;it<60;it++){let mov=0
-    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const A=pts[i],B=pts[j],dx=B[1]-A[1],dy=B[2]-A[2],d=Math.hypot(dx,dy)||.01
-      if(d<23){const k=(23-d)/2/d;A[1]-=dx*k;A[2]-=dy*k;B[1]+=dx*k;B[2]+=dy*k;mov++}}
-    if(!mov)break}
-  for(const P of pts){P[1]=Math.min(ml+iw-6,Math.max(ml+6,P[1]));P[2]=Math.min(mt+ih-6,Math.max(mt+6,P[2]))}
+  const pts=Object.values(grupos).map(g=>{
+    const m=g.find(o=>o.sis+o.k===sel)||g[0]
+    return [m,sx(EJES[ex][1](m)),sy(EJES[ey][1](m)),g]
+  })
   const ticks=(a,b)=>{const st=niceStep((b-a)/5),out=[];for(let v=Math.max(0,Math.ceil(a/st)*st);v<=b+1e-9;v+=st)out.push(+v.toFixed(6));return out}
   const cxm=(x0+x1)/2,cym=(y0+y1)/2,mx=!!EJES[ex][4],my=!!EJES[ey][4],nm=e=>EJES[e][0].split(' (')[0].toLowerCase()
   let s=`<svg viewBox="0 0 ${W} ${H}" class="mapa-svg" role="img" aria-label="Mapa de posicionamiento: ${EJES[ex][0]} frente a ${EJES[ey][0]}">
@@ -283,12 +279,12 @@ export function mapaSVG(items,ex,ey,{sel,T,soloOk}){
   if(T&&ejeT[ex]&&ejeT[ey])s+=`<g class="obj"><circle cx="${sx(T[ex])}" cy="${sy(T[ey])}" r="16" fill="none" stroke="#202020" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M${sx(T[ex])-22} ${sy(T[ey])}h44M${sx(T[ex])} ${sy(T[ey])-22}v44" stroke="#202020" stroke-width=".8"/>
     <text x="${sx(T[ex])+(sx(T[ex])>ml+iw*.7?-20:20)}" y="${sy(T[ey])-20}" text-anchor="${sx(T[ex])>ml+iw*.7?'end':'start'}" class="tk" style="font-weight:800;fill:#202020">Lo que pide ${T.nombre.toLowerCase()}</text></g>`
   pts.sort((a,b)=>(a[0].sis+a[0].k===sel)-(b[0].sis+b[0].k===sel))
-  for(const [m,x,y] of pts){const on=m.sis+m.k===sel,c=COLSIS[m.sis]
-    s+=`<g class="pt${on?' on':''}${m.ok?'':' no'}${m.adv.length?' malo':''}" data-sis="${m.sis}" data-k="${m.k}" tabindex="0" role="button" aria-label="${m.sis.toUpperCase()} ${m.k} ${m.nombre}">
+  for(const [m,x,y,g] of pts){const on=m.sis+m.k===sel,c=COLSIS[m.sis]
+    s+=`<g data-grupo="${g.map(v=>v.sis+'.'+v.k).join(',')}" class="pt${on?' on':''}${m.ok?'':' no'}${m.adv.length?' malo':''}" data-sis="${m.sis}" data-k="${m.k}" tabindex="0" role="button" aria-label="${m.sis.toUpperCase()} ${m.k} ${m.nombre}">
      <title>${m.sis==='martillo'?'Martillo':m.sis.toUpperCase()} ${m.k} · ${m.nombre}\n${EJES[ex][0]}: ${EJES[ex][2](EJES[ex][1](m))}\n${EJES[ey][0]}: ${EJES[ey][2](EJES[ey][1](m))}\nVida ${f0(m.vida)} h · ${f0(m.ekt,1)} €/1000 t · encaje ${m.enc}${m.ok?'':'\n(no compatible con esta máquina)'}</title>
      ${on?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${c}" stroke-width="2"><animate attributeName="r" values="13;19;13" dur="2s" repeatCount="indefinite"/></circle>`:''}
      <circle cx="${x}" cy="${y}" r="${on?13:10.5}" fill="${m.ok?c:'#fff'}" stroke="${m.ok?'#fff':c}" stroke-width="${m.ok?1.5:2}"/>
-     <text x="${x}" y="${y+3.2}" text-anchor="middle" class="lb${m.ok?'':' h'}" style="font-size:${m.k.length>2?7.5:m.k.length>1?8.5:10}px">${m.k}</text>
+     <text x="${x}" y="${y+3.2}" text-anchor="middle" class="lb${m.ok?'':' h'}" style="font-size:${m.k.length>2?7.5:m.k.length>1?8.5:10}px">${g.length>1?g.length:m.k}</text>
      ${on?`<text x="${x}" y="${y-20}" text-anchor="middle" class="sel-lb">${m.sis==='martillo'?'Martillo':m.sis.toUpperCase()} ${m.k} · equipado</text>`:''}</g>`}
   return s+'</svg>'
 }

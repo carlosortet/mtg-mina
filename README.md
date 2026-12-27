@@ -19,3 +19,9 @@ Desde la carpeta del proyecto ejecuta `python3 -m http.server 8080` y abre http:
 - Los autores, enlaces y licencias de las fotografías de países y minas se detallan en [fotos.js](fotos.js) y en el visor de la aplicación.
 - Las fichas y los dibujos de producto enlazan los catálogos y las páginas de los fabricantes. Las marcas e imágenes de producto pertenecen a sus titulares.
 - [Three.js y OrbitControls](vendor/three/LICENSE.txt) se distribuyen bajo licencia MIT. [Raleway](fonts/OFL.txt) se distribuye bajo SIL Open Font License.
+
+## Flota y compras
+
+En **Mi cazo y mi flota** puedes importar una máquina JSON a partir del ejemplo descargable y guardar fichas por ID en el navegador. La imagen de placa solo se previsualiza. El enlace omite identificadores, ofertas, mediciones de campo y tarifas introducidas. Conserva los presupuestos mediante la impresión del informe antes de recargar la página.
+
+La comparación permite indicar el equipo instalado en A y una alternativa en B, registrar las referencias por posición y valorar energía, conversión, consumo de repuestos y stock. Los cálculos de operación y contrato se encuentran en `operacion.js` y `contrato.js`. Las fichas de proveedor requieren confirmación documental. Una clasificación por peso o un perfil por analogía nunca acredita que una punta se pueda montar.

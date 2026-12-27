@@ -1,6 +1,6 @@
-import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=29bdc2d1a761'
-import {PAGINAS,GENERAL} from './galeria.js?v=29bdc2d1a761'
-import {MINAS,fuenteMina} from './lugares.js?v=29bdc2d1a761'
+import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=63998b152f82'
+import {PAGINAS,GENERAL} from './galeria.js?v=63998b152f82'
+import {MINAS,fuenteMina} from './lugares.js?v=63998b152f82'
 export function preguntas(c,origen,fase=1,todas=false){
  const enlace=(url,t)=>`<a href="${url}" target="_blank" rel="noopener">${t} ↗</a>`
  const mtg=k=>enlace(origen[k][1],origen[k][0])
@@ -60,7 +60,7 @@ export function preguntas(c,origen,fase=1,todas=false){
  ['¿Por qué el registro y las pérdidas esperadas no coinciden?', 'El registro muestra incidentes sorteados. La previsión suma probabilidades a lo largo de los ciclos. Una fracción de incidente representa una media entre campañas equivalentes. No predice qué turno tendrá una pérdida.',metodo]
  ]],
  ['Comparar',ficha.nombre+' · '+TERRENOS[c.terreno].nombre,[paradas[2],
- ['¿Cómo interpreto el precio de equilibrio de la oferta B?', 'Del coste total de A resta máquina, detección y daños esperados de B. Divide el saldo entre las puntas consumidas de B, incluidas las reposiciones previstas. Si varían la vida o las paradas, vuelve a calcular el precio antes de negociar.',metodo]
+ ['¿Cómo interpreto el precio de equilibrio de la oferta B?', 'Al precio central de B suma la diferencia de costes totales A menos B dividida entre las puntas consumidas de B. El saldo incluye energía adicional, conversión y reposiciones previstas. Si varían la vida o las paradas, vuelve a calcular el precio antes de negociar.',metodo]
  ]]
  ]
  const [nombre,contexto]=fases[fase-1],total=fases.reduce((n,f)=>n+f[2].length,0)

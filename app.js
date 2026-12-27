@@ -1,14 +1,19 @@
-import {iniciaIdiomas,traducir} from './idiomas.js?v=29bdc2d1a761'
-import {motores} from './flota.js?v=29bdc2d1a761'
-import {perspectiva} from './perfiles.js?v=29bdc2d1a761'
-import {fotoLugar,estadistica} from './fotos.js?v=29bdc2d1a761'
-import {preguntas} from './faq.js?v=29bdc2d1a761'
-import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=29bdc2d1a761'
-import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=29bdc2d1a761'
-import {RIVALES,criterio} from './competencia.js?v=29bdc2d1a761'
-import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=29bdc2d1a761'
-import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=29bdc2d1a761'
-import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=29bdc2d1a761'
+import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=63998b152f82'
+import {funcion,referencia} from './contrato.js?v=63998b152f82'
+import {compras,evaluacion,desglose} from './compras.js?v=63998b152f82'
+import {jornada,aptitud} from './operacion.js?v=63998b152f82'
+import {estadoSensor,origenPAI} from './model.js?v=63998b152f82'
+import {iniciaIdiomas,traducir} from './idiomas.js?v=63998b152f82'
+import {motores} from './flota.js?v=63998b152f82'
+import {perspectiva} from './perfiles.js?v=63998b152f82'
+import {fotoLugar,estadistica} from './fotos.js?v=63998b152f82'
+import {preguntas} from './faq.js?v=63998b152f82'
+import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=63998b152f82'
+import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=63998b152f82'
+import {RIVALES,criterio} from './competencia.js?v=63998b152f82'
+import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=63998b152f82'
+import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=63998b152f82'
+import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=63998b152f82'
 const $=id=>document.getElementById(id)
 const nombresPaso=[...document.querySelectorAll('.paso .actions .next')].map(b=>b.textContent)
 // v14 · Render oficial de cada diseño, recortado de los catálogos MTG (PDF públicos de mtgcorp.com)
@@ -18,6 +23,7 @@ const ORIGEN={veemet:['Catálogo Construcción y Canteras 2025, p. 19',CAT_CONS+
   comet:['Catálogo Construcción y Canteras 2025, p. 25',CAT_CONS+'#page=25'],twinmet:['Catálogo Minería 2024, p. 23',CAT_MIN+'#page=23']}
 // Las miniaturas permanecen por debajo de la resolución de origen, incluso con pantallas HiDPI.
 function miniatura(sis,k){
+ if(sis==='starmet'&&['E','EXX'].includes(k))return ''
  const alt=SISTEMAS[sis].nombre+' '+k+' · original MTG'
  if(sis==='twinmet'&&['I','P'].includes(k))return `<span class="recorte" role="img" aria-label="${alt}" style="background-position:${k==='I'?-366:-424}px -31px"></span>`
  return `<img class="miniOriginal" src="img/dientes/${sis}-${k}.webp" alt="${alt}">`
@@ -55,14 +61,14 @@ $('abrirFAQ').onclick=()=>{
  $('faq').showModal();$('faq').scrollTop=0
 }
 const fmt=(v,d=0)=>v.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d})
-const horas=h=>h===0?'0 min':h>0&&h<1/120?'<1 min':h<1?fmt(h*60)+' min':h<48?fmt(h,1)+' h':fmt(h/24,1)+' días'
+const horas=h=>h===0?'0 min':h>0&&h<1/120?'<1 min':h<1?fmt(h*60)+' min':h<48?fmt(h,1)+' h':fmt(h/jornada(c),1)+' días de trabajo'
 
 // ---------- configuración (en la URL para poder compartirla) ----------
 const campos=['limiteCarga','maniobra','riesgoBase','riesgoSensor','tarifaSensor','relevo','densidad','objetivo','n','cazo','umbral','contenedor','coste_hora','coste_trituradora','coste_diente','acc']
 const codigo=o=>o.sistema+'.'+o.diseno
 const etq=o=>SISTEMAS[o.sistema].nombre+' '+o.diseno
 const opcion=id=>{const [sistema,diseno]=id.split('.');return {sistema,diseno}}
-const disponible=id=>typeof id==='string' && sistemasPara(c.peso).some(k=>disenosPara(k,c.peso).some(d=>id===k+'.'+d))
+const disponible=id=>typeof id==='string' && sistemasPara(c.peso,c).some(k=>disenosPara(k,c.peso,c).some(d=>id===k+'.'+d))
 let c={...defecto,vel:14400,horizonte:0},fija='',alternativa=''
 try{
   const h=JSON.parse(decodeURIComponent(location.hash.slice(1))||'{}')
@@ -71,23 +77,21 @@ try{
   if(typeof h.pais==="string"&&Object.hasOwn(PAISES,h.pais))c.pais=h.pais
   if(typeof h.mina==='string'&&Object.hasOwn(MINAS,h.mina)&&MINAS[h.mina].pais===c.pais)c.mina=h.mina
   c.densidad=TERRENOS[c.terreno].dens
-  for(const [key,v] of Object.entries(h.medidas||{})){
-    const [m,t,sis,d]=key.split('.')
-    if(!Object.hasOwn(MAQUINAS,m)||!Object.hasOwn(TERRENOS,t)||!Object.hasOwn(DISENOS,sis)||!Object.hasOwn(DISENOS[sis],d))continue
-    const a={}
-    for(const [k,min,max] of [['precio',0,1e6],['vida',1,12000],['min',.1,240]])if(Number.isFinite(v?.[k])&&v[k]>=min&&v[k]<=max)a[k]=v[k]
-    if(Object.keys(a).length)c.medidas[key]=a
-  }
+  if([8,10,12].includes(h.turno)&&[1,2,3].includes(h.turnos)&&h.turnos*h.turno<=24)Object.assign(c,{turno:h.turno,turnos:h.turnos})
+  if(['mineria','construccion'].includes(h.aplicacion))c.aplicacion=h.aplicacion
+  if(typeof h.arranque==='string'&&[...$('arranque').options].some(o=>o.value===h.arranque))c.arranque=h.arranque
+  for(const [s,t] of Object.entries(h.tallas||{}))if(Object.hasOwn(SISTEMAS,s)&&/^[A-Z0-9]{1,10}$/.test(t)&&typeof t==='string')c.tallas[s]=t
+  limitar(c)
   if(disponible(codigo(h)))Object.assign(c,opcion(codigo(h)))
   if(!disponible(codigo(c))){
-    c.sistema=sistemasPara(c.peso)[0]
-    c.diseno=disenosPara(c.sistema,c.peso)[0]
+    c.sistema=sistemasPara(c.peso,c)[0]
+    c.diseno=disenosPara(c.sistema,c.peso,c)[0]
   }
   for(const k of campos){
     if(!Number.isFinite(h[k]))continue
     const input=$(k)
     input.value=h[k]
-    if(input.validity.valid && input.valueAsNumber===h[k])c[k]=h[k]
+    if(input.validity.valid && input.valueAsNumber===h[k]&&(k!=='limiteCarga'||h[k]===0||h[k]>=.01))c[k]=h[k]
   }
   if(typeof h.insights==='boolean')c.insights=h.insights&&insightsCompatible(c)
   if(typeof h.clima==='string'&&Object.hasOwn(TIEMPOS,h.clima))c.clima=h.clima
@@ -96,7 +100,18 @@ try{
   if(disponible(h.a))fija=h.a
   if(disponible(h.b))alternativa=h.b
 }catch{}
-const guardar=()=>history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify({...c,a:fija,b:alternativa})))
+const guardar=()=>{
+ const {equipo,energia,medidas,mfs,tallas,coste_diente,coste_hora,coste_trituradora,tarifaSensor,insights,...publico}=c
+ const t=Object.fromEntries(Object.entries(tallas).filter(([k,v])=>['twinmet','comet','veemet'].includes(k)&&/^(TM)?[0-9]+$/.test(v)))
+ const datos=c.maquina==='cliente'||equipo.id||equipo.placa||equipo.variante?{pais:c.pais,terreno:c.terreno,objetivo:c.objetivo}:{...publico,tallas:t,a:fija,b:alternativa}
+ history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(datos)))
+}
+$('existente').onclick=()=>{irPaso(4);$('taller').open=true}
+$('proyecto').onclick=()=>{$('taller').open=false;$('pais').scrollIntoView({block:'center'})}
+$('arranque').onchange=e=>cambia({arranque:e.target.value})
+$('durTurno').onchange=e=>cambia({turno:+e.target.value,turnos:Math.min(c.turnos,Math.floor(24/+e.target.value))})
+$('turnos').onchange=e=>cambia({turnos:+e.target.value})
+
 
 // Silueta lateral del diente según la familia del diseño (lectura de las fichas del catálogo)
 const silueta=k=>/^(V|W|C)$/.test(k)?'M4 6h30l32 10-32 10H4z':/^(EX|EXX|X)$/.test(k)?'M4 3h40l14 7v12l-14 7H4z':
@@ -104,18 +119,18 @@ const silueta=k=>/^(V|W|C)$/.test(k)?'M4 6h30l32 10-32 10H4z':/^(EX|EXX|X)$/.tes
 const puntos=(v,cls='')=>{let h='';for(let i=1;i<=4;i++)h+=`<i class="${v>=i?'on':v>=i-.5?'half':''} ${cls}"></i>`;return `<span class="dots" role="img" aria-label="${fmt(v,Number.isInteger(v)?0:1)} de 4">${h}</span>`}
 
 function elegirMaquina(k){Object.assign(c,desdeMaquina(k))
-  const v=sistemasPara(c.peso);if(!v.includes(c.sistema))c.sistema=v.find(x=>x!=='martillo')||v[0]
-  if(!disenosPara(c.sistema,c.peso).includes(c.diseno))c.diseno=mejorDiseno(c.sistema)
+  const v=sistemasPara(c.peso,c);if(!v.includes(c.sistema))c.sistema=v.find(x=>x!=='martillo')||v[0]
+  if(!disenosPara(c.sistema,c.peso,c).includes(c.diseno))c.diseno=mejorDiseno(c.sistema)
   Object.assign(c,ajustesMina(c.mina,k))}
 function ajustesMina(id,k){
   const m=MINAS[id]
   if(!m||m.maquina!==k)return {}
   return {contenedor:m.camion,cazo:m.cazo??MAQUINAS[k].cazo}
 }
-const mejorDiseno=sis=>disenosPara(sis,c.peso).slice().sort((a,b)=>encaje(c,sis,b)-encaje(c,sis,a))[0]
+const mejorDiseno=sis=>disenosPara(sis,c.peso,c).slice().sort((a,b)=>encaje(c,sis,b)-encaje(c,sis,a))[0]
 
 // ---------- dibujos técnicos: máquina (lateral, con persona a escala) y diente ----------
-const COLOR={cat:['#f2ae1c','#1d1d1d'],komatsu:['#f5c518','#2d3e66'],liebherr:['#f3efe4','#f2b61b']}
+const COLOR={volvo:['#e8af24','#272e34'],cliente:['#e5a331','#1e3341'],cat:['#f2ae1c','#1d1d1d'],komatsu:['#f5c518','#2d3e66'],liebherr:['#f3efe4','#f2b61b']}
 function maqSVG(m,{cotas=false}={}){
   // Alzado del equipo con escala humana, tren de rodaje y cilindros hidráulicos.
   const [paint]=COLOR[m.marca],mine=m.clase==='mineria'
@@ -170,7 +185,7 @@ function pintaMaquinas(){
     const base=k===c.maquina?c:{...desdeMaquina(k),...ajustesMina(c.mina,k)}
     const {t,seg,volumen}=capacidad(base,{...TERRENOS[c.terreno],dens:c.densidad})
     const pasadas=Math.ceil(base.contenedor/t),th=3600*base.contenedor/(pasadas*(seg/ritmo(c)+base.maniobra)+c.relevo)
-    return {t,th,pasadas,volumen,seg:seg/ritmo(c)+base.maniobra,dias:c.objetivo/th/24}
+    return {t,th,pasadas,volumen,seg:seg/ritmo(c)+base.maniobra,dias:c.objetivo/th/jornada(c)}
   }
   const lista=Object.entries(MAQUINAS).map(([id,m])=>{
     const v=nominal(id,m)
@@ -183,7 +198,7 @@ function pintaMaquinas(){
    <small>${fmt(m.cazo,m.cazo<2?2:1)} m³ · ${m.n} dientes</small><span class="maqmeta">${fmt(th)} t/h · ${fmt(coste,3)} €/t</span>
    <span class="barraMaq"><i style="width:${100*th/max}%"></i></span>
    <small>${fmt(dias,2)} días · ${pasadas} paladas/camión</small></button>`).join('')
-  const m=MAQUINAS[c.maquina],k=nominal(c.maquina,m),resto=c.contenedor-k.t*(k.pasadas-1)
+  const m=MAQUINAS[c.maquina],varM=variante(c),k=nominal(c.maquina,m),resto=c.contenedor-k.t*(k.pasadas-1)
   $('maniobraOut').textContent='+'+c.maniobra+' s'
   $('estadoCarga').textContent=m.nombre+' · '+k.pasadas+' paladas/camión · '+fmt(k.th)+' t/h'
   $('detalleCarga').innerHTML=`<strong>${fmt(Math.min(k.t,c.contenedor),2)} t · ${fmt(k.seg,1)} s</strong>
@@ -191,10 +206,11 @@ function pintaMaquinas(){
     <small>Última palada · ${fmt(resto,2)} t · ${fmt(resto/k.t*100)} %</small>`
   const cargas=Array.from({length:Math.min(24,k.pasadas)},(_,i)=>`<i style="--pct:${i===Math.min(24,k.pasadas)-1?100*resto/k.t:100}%"></i>`).join('')
   $('fichaMaq').innerHTML=`<div class="blueprint"><span>Ficha técnica</span><strong>${m.nombre}</strong>${maqSVG(m,{cotas:true})}</div>
-   <dl class="ft"><dt>${m.tipo}</dt><dd>${fmt(m.peso,1)} t · ${fmt(m.kw)} kW</dd>
-   <dt>Cazo de referencia · ${m.n} dientes</dt><dd>${fmt(m.cazo,2)} m³</dd>
-   ${m.ficha?`<dt>Fuerza de arranque ISO</dt><dd>${fmt(m.fuerza)} kN · <a href="${m.ficha}" target="_blank" rel="noopener">Komatsu PDF ↗</a></dd>`:`<dt>Rango de cazo</dt><dd>${fmt(m.cazoR[0],2)}–${fmt(m.cazoR[1],2)} m³</dd>`}
-   <dt>Alcance máximo</dt><dd>${fmt(m.alcance,1)} m</dd><dt>Camión</dt><dd>${m.camion.t===c.contenedor?m.camion.nombre:c.contenedor+" t · personalizado"}</dd><dt>Cazo configurado</dt><dd>${fmt(c.cazo,2)} m³</dd>
+   <dl class="ft"><dt>${varM?m.nombre+' · '+varM[0]:m.tipo}</dt><dd>${fmt(m.peso,1)} t · ${fmt(m.kw)} kW</dd>
+   <dt>Cazo de referencia · ${varM?.[3]||m.n} dientes</dt><dd>${fmt(varM?.[1]||m.cazo,2)} m³</dd>
+   ${m.ficha?`<dt>Fuerza de arranque ISO</dt><dd>${fmt(varM?.[5]||m.fuerza)} kN · <a href="${m.ficha}" target="_blank" rel="noopener">Komatsu PDF ↗</a></dd>`:`<dt>Rango de cazo</dt><dd>${fmt(m.cazoR[0],2)}–${fmt(m.cazoR[1],2)} m³</dd>`}
+   ${m.url?`<dt>Datos de fabricante</dt><dd><a href="${m.url}" target="_blank" rel="noopener">Ficha regional ↗</a></dd>`:''}
+   <dt>Alcance orientativo</dt><dd>${fmt(varM?.[6]||m.alcance,1)} m</dd><dt>Camión</dt><dd>${m.camion.t===c.contenedor?m.camion.nombre:c.contenedor+" t · personalizado"}</dd><dt>Cazo configurado</dt><dd>${fmt(c.cazo,2)} m³</dd>
    <dt>Producción nominal</dt><dd>≈ ${fmt(k.t,1)} t/pasada · ${fmt(k.th)} t/h</dd>
    <dt>Sistemas por peso</dt><dd>${sistemasPara(m.peso).filter(x=>x!=='martillo').map(x=>SISTEMAS[x].nombre).join(', ')}</dd></dl>
    <div class="pasadas"><b>${k.pasadas} paladas/camión · ${c.contenedor} t</b><div>${cargas}</div><small>${k.pasadas>24?'… · ':''}Última palada · ${fmt(resto,2)} t · ${fmt(100*resto/k.t)} %</small></div>`
@@ -211,7 +227,7 @@ $('minas').onclick=e=>{
  const {pais,terreno,objetivo,maquina}=ref
  for(const k of numeros)errorCampo(k,'')
  const sistema=ref.sistema||'twinmet',frente={...c,terreno,...desdeMaquina(maquina)}
- const diseno=disenosPara(sistema,frente.peso).slice().sort((a,b)=>advertencias(frente,sistema,a).length-advertencias(frente,sistema,b).length||encaje(frente,sistema,b)-encaje(frente,sistema,a))[0]
+ const diseno=disenosPara(sistema,frente.peso,frente).slice().sort((a,b)=>advertencias(frente,sistema,a).length-advertencias(frente,sistema,b).length||encaje(frente,sistema,b)-encaje(frente,sistema,a))[0]
  cambia({...desdeMaquina(maquina),...ajustesMina(m,maquina),mina:m,pais,clima:'',terreno,densidad:TERRENOS[terreno].dens,objetivo,sistema,diseno},true)
 }
 for(const id of ['pais','minas'])$(id).addEventListener('click',e=>{
@@ -237,7 +253,7 @@ function pintarLugar(){
  $('densOut').textContent=fmt(c.densidad,2)+' t/m³'
  $('relevoOut').textContent=c.relevo+' s'
  $('volumen').innerHTML=`<small>${lugar()} · ${T.nombre}</small><b>${fmt(c.objetivo/c.densidad)} m³</b>Volumen suelto a ${fmt(c.densidad,2)} t/m³`
- $('resMaq').textContent=lugar()+' · '+T.nombre+' · '+fmt(c.objetivo)+' t. Compara los días de carga continua con cazo al 90 % y cambios de camión de '+c.relevo+' s.'
+ $('resMaq').textContent=lugar()+' · '+T.nombre+' · '+fmt(c.objetivo)+' t. Compara jornadas de '+jornada(c)+' h con cazo al 90 % y cambios de camión de '+c.relevo+' s. Las posiciones, el alcance y las tarifas son supuestos de trabajo.'
 }
 $('enlacesMTG').innerHTML=[...GENERAL,...Object.values(PAGINAS).flat().filter(x=>!/manuals/.test(x[1]))].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')
 function galeria(sis,max=99){
@@ -255,7 +271,7 @@ function sensorUI(){
  const activo=conSensor(c),apto=insightsCompatible(c)
  $('insights').checked=activo
  $('insights').disabled=!apto
- $('notaSensor').textContent=apto?'Confirma la talla y la referencia del adaptador antes de comprar.':'Disponible en el simulador para VEEMET y TWINMET.'
+ $('notaSensor').textContent=estadoSensor(c)+(apto&&!estadoSensor(c).startsWith('Confirmado')?' · Solo simulación hipotética':'')
  $('datosSensor').hidden=!activo
  $('basePlan').value=c.riesgoBase
  $('basePlanOut').textContent=$('riesgoBaseOut').textContent=c.riesgoBase+' %'
@@ -268,6 +284,12 @@ function sensorUI(){
  <div><small>Saldo al objetivo</small><b>${neto>0?'+':''}${fmt(neto,2)} €</b></div>`
 }
 function pintarConfig(){
+  limitar(c)
+  $('durTurno').value=c.turno;$('turnos').value=c.turnos;$('turnos').lastElementChild.disabled=c.turno>8
+  $('arranque').value=c.arranque||'Voladura'
+  $('jornada').textContent=jornada(c)+' h/día'
+  taller(c,cambia,cambiaMaquina,fija||codigo(c),id=>{fija=id;guardar();pintaMenu()})
+  ajuste(c,cambia);despiece(c)
   pintaMaquinas()
   for(const k of campos)if(!$(k).hasAttribute('aria-invalid') && $(k)!==document.activeElement)$(k).value=c[k]
   $('clima').value=c.clima
@@ -277,13 +299,13 @@ function pintarConfig(){
   $('terrenoNota').textContent=TERRENOS[c.terreno].nota
   pintarLugar()
   $('f_accOut').textContent=fmt(c.acc,1)+' / 10.000'
-  $('f_accTxt').textContent=`Lesiones por cada 10.000 dientes cambiados a martillo. Con este valor: ${fmt(pAccidente(c,'martillo')*100,2)} % por cambio a martillo y ${fmt(pAccidente(c,sistemasPara(c.peso)[0])*100,3)} % sin martillo (${SISTEMAS[sistemasPara(c.peso)[0]].nombre}). 0 = sin accidentes.`
+  $('f_accTxt').textContent=sistemasPara(c.peso,c)[0]==='martillo'?'Solo hay perfiles de formación para esta combinación.':`Lesiones por cada 10.000 dientes cambiados a martillo. Con este valor: ${fmt(pAccidente(c,'martillo')*100,2)} % por cambio a martillo y ${fmt(pAccidente(c,sistemasPara(c.peso,c)[0])*100,3)} % sin martillo (${SISTEMAS[sistemasPara(c.peso,c)[0]].nombre}). 0 = sin accidentes.`
   $('galeriaSis').innerHTML=galeria(c.sistema)
-  if(c.sistema==='twinmet')$('galeriaSis').insertAdjacentHTML('afterbegin','<p class="callout">'+(c.maquina==='pc4000'?'Referencia de catálogo para PC4000 · labio TM3 de 3.760 mm, código 1MT3CL148, cinco posiciones.':c.maquina!=='r9800'?'Talla orientativa · '+tallaTwinmet(c.peso)+' · Confirma labio, número de posiciones y adaptador con el fabricante.':'La talla TM7 cubre la clase de 650 a 1.000 t con labios de cinco o seis posiciones. La compatibilidad con la R 9800 requiere confirmación.')+' <a href="'+CAT_MIN+'#page=21" target="_blank" rel="noopener">Catálogo MTG ↗</a></p>')
+  if(c.sistema==='twinmet')$('galeriaSis').insertAdjacentHTML('afterbegin','<p class="callout">'+(c.maquina==='pc4000'&&tallaTwinmet(c.peso,c)==='TM3'?'Referencia de catálogo para PC4000 · labio TM3 de 3.760 mm, código 1MT3CL148, cinco posiciones.':c.maquina!=='r9800'?'Talla orientativa · '+tallaTwinmet(c.peso,c)+' · Confirma labio, número de posiciones y adaptador con el fabricante.':'La talla TM7 cubre la clase de 650 a 1.000 t con labios de cinco o seis posiciones. La compatibilidad con la R 9800 requiere confirmación.')+' <a href="'+CAT_MIN+'#page=21" target="_blank" rel="noopener">Catálogo MTG ↗</a></p>')
   // sistemas válidos para el peso de la máquina
-  const val=sistemasPara(c.peso)
-  $('sistemaNota').textContent='Para la '+MAQUINAS[c.maquina].nombre+' de '+fmt(c.peso,1)+' t el filtro de peso es orientativo. Verifica labio, adaptador y talla. El rango de Zenith es un supuesto del ejercicio. Los minutos son estimados salvo Zenith (fabricante).'
-  $('sistema').innerHTML=Object.entries(SISTEMAS).map(([k,s])=>`<button role="radio" data-k="${k}" aria-checked="${k===c.sistema}" ${val.includes(k)?'':'disabled'} title="${s.rango[0]}–${s.rango[1]} t" style="--c:${COLSIS[k]}"><span class="sbar"></span>${s.nombre}<small>${s.rango[0]}–${s.rango[1]} t${k==='zenith'?' (S)':''}${val.includes(k)?'':' · no apto'}</small><b>${fmt(s.min,1)} min/diente</b><span class="mini">${(val.includes(k)?disenosPara(k,c.peso):Object.keys(DISENOS[k])).length} diseños · ${k==='martillo'?'con martillo':'sin martillo'}</span></button>`).join('')
+  const val=sistemasPara(c.peso,c)
+  $('sistemaNota').textContent=(val.length===1?'Solo hay perfiles de formación. Revisa la aplicación. ':'')+'Para la '+MAQUINAS[c.maquina].nombre+' de '+fmt(c.peso,1)+' t el filtro de peso es orientativo. Verifica labio, adaptador y talla. Los rangos de Zenith, Cat y Nemisys fundido son orientativos. Los minutos son estimados salvo Zenith (fabricante).'
+  $('sistema').innerHTML=Object.entries(SISTEMAS).sort(([a],[b])=>Number(val.includes(b))-Number(val.includes(a))).map(([k,s])=>`<button role="radio" data-k="${k}" aria-checked="${k===c.sistema}" ${val.includes(k)?'':'disabled'} title="${s.rango[0]}–${s.rango[1]} t" style="--c:${COLSIS[k]}"><span class="sbar"></span>${s.nombre}<small>${s.rango[0]}–${s.rango[1]} t${k==='zenith'?' (S)':''}${val.includes(k)?'':' · no apto'}</small><b>${fmt(s.min,1)} min/diente</b><span class="mini">${(val.includes(k)?disenosPara(k,c.peso,c):Object.keys(DISENOS[k])).length} diseños · ${k==='martillo'?'con martillo':'sin martillo'}</span></button>`).join('')
   $('infog').innerHTML=infografia(c.sistema,c,val)
   const plano=$('infog').querySelector('.mec')
   plano.insertAdjacentHTML('beforeend','<button class="abrirPlano">Ampliar esquema ⤢</button>')
@@ -298,7 +320,7 @@ function pintarConfig(){
   // catálogo: métricas de todos los productos en la máquina y terreno actuales
   const TODOS=todos(c),deSis=TODOS.filter(m=>m.ok&&m.sis===c.sistema).sort((a,b)=>b.enc-a.enc)
   const mejorEkt=Math.min(...deSis.map(m=>m.ekt)),mejorVida=Math.max(...deSis.map(m=>m.vida))
-  $('catSis').textContent=SISTEMAS[c.sistema].nombre+(c.sistema==='twinmet'?' '+tallaTwinmet(c.peso):'')+' · '+deSis.length+' diseños'
+  $('catSis').textContent=SISTEMAS[c.sistema].nombre+(c.sistema==='twinmet'?' '+tallaTwinmet(c.peso,c):'')+' · '+deSis.length+' diseños'
   $('disenos').innerHTML=deSis.map((m,i)=>{const {k,nombre:nom,pen:p,abr:a,imp:im,enc:e,adv}=m
     return `<button class="carta diseno${adv.length?' malo':''}" aria-haspopup="dialog" data-k="${k}" aria-pressed="${k===c.diseno}" title="${adv.length?'No adecuado: '+adv[0]:'Adecuado para el terreno'}" style="--c:${COLSIS[c.sistema]}">
     <span class="top"><b class="cod">${k}</b> ${nom}${i===0?' <em>mejor encaje</em>':''}${adv.length?'<span class="warn" aria-label="No adecuado">!</span>':''}</span>
@@ -308,7 +330,7 @@ function pintarConfig(){
     <span class="enc"><i style="width:${e}%"></i></span><small>encaje con el terreno ${e}/100</small></button>`}).join('')
   pintaHero(TODOS)
   pintaMapa(TODOS)
-  $('fuenteDis').textContent='Puntuaciones: '+FUENTE_DISENOS[c.sistema]+(c.sistema==='twinmet'?' · MTG usa tres puntos para penetración y abrasión y cuatro para impacto. El gráfico los presenta en una escala común de 0 a 4 sin normalizarlos.':'')
+  $('fuenteDis').textContent='Puntuaciones: '+origenPAI(c)+(c.sistema==='twinmet'?' · MTG usa tres puntos para penetración y abrasión y cuatro para impacto. El gráfico los presenta en una escala común de 0 a 4 sin normalizarlos.':'')
   const d=diente(c)
   $('perfil').innerHTML=`<div><b>${fmt(vidaJuego(d))} h</b><small>vida del juego al ${c.umbral} %</small></div>
    <div><b>${fmt(d.penF*100)} → ${fmt(d.penF*(1-d.afilado)*100)} %</b><small>penetración nuevo → gastado</small></div>
@@ -338,7 +360,7 @@ function pintaHero(TODOS){
      <div><b>${fmt(m.penG)}<small> %</small></b><span>penetración gastado</span><em>nº ${pos(x=>x.penG)} de ${comp.length}</em></div>
      <div><b>${fmt(m.th)}<small> t/h</small></b><span>producción estimada</span><em>${fmt(m.precio)} €/diente</em></div></div>
     <div class="hd-acc"><button class="go" id="heroFicha">Ver ficha completa</button><button id="heroMapa">Ver en el mapa ↓</button></div></div>
-   <div class="hd-radar">${radar(m.pen,m.abr,m.imp,T,{oscuro:true,col:COLSIS[c.sistema]==='#7d858c'?'#cfd6dc':'#ff3d6b'})}<small><i class="ln"></i> exigencia de ${T.nombre.toLowerCase()}</small></div>`
+   <div class="hd-radar">${radar(m.pen,m.abr,m.imp,T,{oscuro:true,col:COLSIS[c.sistema]==='#7d858c'?'#cfd6dc':'#ff3d6b'})}<small><i class="ln"></i> exigencia de ${T.nombre.toLowerCase()}</small><small>${origenPAI(c)}</small></div>`
   $('heroFicha').onclick=()=>abrirFicha(c.sistema,c.diseno,'foto')
   $('heroMapa').onclick=()=>document.querySelector('.mapa').scrollIntoView({behavior:'smooth',block:'start'})
 }
@@ -350,13 +372,23 @@ $('ejeX').onchange=e=>{mapaX=e.target.value;pintaMapa()}
 $('ejeY').onchange=e=>{mapaY=e.target.value;pintaMapa()}
 $('soloOk').onchange=()=>pintaMapa()
 $('mapaPre').onclick=e=>{const b=e.target.closest('[data-x]');if(b){mapaX=b.dataset.x;mapaY=b.dataset.y;pintaMapa()}}
-const abreMapa=e=>{const g=e.target.closest('.pt');if(g)abrirFicha(g.dataset.sis,g.dataset.k,'foto')}
+const abreMapa=e=>{
+ const g=e.target.closest('.pt');if(!g)return
+ const ids=g.dataset.grupo.split(',')
+ if(ids.length===1)return abrirFicha(g.dataset.sis,g.dataset.k,'foto')
+ $('grupoMapa').innerHTML=ids.map(id=>'<button data-punto="'+id+'">'+etq(opcion(id))+'</button>').join('')
+ $('grupoMapa').querySelector('button').focus()
+}
+$('grupoMapa').onclick=e=>{if(e.target.dataset.punto)abrirFicha(...e.target.dataset.punto.split('.'),'foto')}
+$('funcionMapa').onchange=$('montajeMapa').onchange=()=>pintaMapa()
 $('mapa').onclick=abreMapa
 $('mapa').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abreMapa(e)}}
 function pintaMapa(TODOS=todos(c)){
   $('ejeX').value=mapaX;$('ejeY').value=mapaY
   $('mapaPre').innerHTML=PRESETS.map(([x,y,t])=>`<button data-x="${x}" data-y="${y}" aria-pressed="${x===mapaX&&y===mapaY}">${t}</button>`).join('')
-  $('mapa').innerHTML=mapaSVG(TODOS,mapaX,mapaY,{sel:c.sistema+c.diseno,T:TERRENOS[c.terreno],soloOk:$('soloOk').checked})
+  $('grupoMapa').replaceChildren()
+  const u=$('funcionMapa').value,misma=$('montajeMapa').checked
+  $('mapa').innerHTML=mapaSVG(TODOS.filter(m=>(!u||funcion(m.k)===u)&&(!misma||m.sis===c.sistema)),mapaX,mapaY,{sel:c.sistema+c.diseno,T:TERRENOS[c.terreno],soloOk:$('soloOk').checked})
   $('mapaLey').innerHTML=Object.keys(DISENOS).map(s=>`<span><i style="background:${COLSIS[s]}"></i>${SISTEMAS[s].nombre}</span>`).join('')+'<span><i class="hueco"></i>No compatible con la máquina</span><span><i class="obj"></i>Exigencia del terreno</span>'
 }
 let vista='previa',numPaso=1
@@ -391,10 +423,11 @@ function navegar(id,n=numPaso,focus=true){
   }
 }
 function pintaMenu(){
-  const m=MAQUINAS[c.maquina],num=advertencias(c).length+Number(c.n!==m.n)
+  const m=MAQUINAS[c.maquina],num=advertencias(c).length+Number(c.n!==(variante(c)?.[3]||m.n))
   $('subpasos').querySelector('[href="#p6"]').classList.toggle('mal',!!num)
   $('resumenTop').innerHTML=`<span>${m.nombre}</span><span>${TERRENOS[c.terreno].nombre}</span><span>${etq(c)} × ${c.n}</span><span>${fmt(c.objetivo)} t</span>`+
     (num?`<button data-step="6">${num} aviso${num>1?'s':''}</button>`:'')
+  if(!fija)$('pinStatus').textContent=''
   if(fija)$('pinStatus').textContent='Referencia A · '+etq(opcion(fija))+'. Cambia el sistema o el diente para probar otra opción B.'
   const siguiente=vista==='previa'&&numPaso<7
   $('arrancarTop').classList.toggle('next',siguiente||vista==='simulacion')
@@ -435,13 +468,14 @@ function cambia(patch,maquina=false){
   if(!maquina&&!keys.length)return
   const foco=document.activeElement,grupo=foco.parentElement?.id
   Object.assign(c,patch)
+  if(!sistemasPara(c.peso,c).includes(c.sistema))c.sistema=sistemasPara(c.peso,c)[0]
+  if(!disponible(codigo(c)))c.diseno=mejorDiseno(c.sistema)
+  if(keys.some(k=>['cazo','n','limiteCarga','contenedor'].includes(k))&&!patch.equipo)c.equipo={...c.equipo,verificado:false}
+  if(keys.some(k=>['cazo','n','limiteCarga','equipo'].includes(k)))c.mfs=''
   if(!insightsCompatible(c))c.insights=false
   if(!c.insights)errorCampo('tarifaSensor','')
-  if(maquina||keys.some(k=>!['sistema','diseno','horizonte'].includes(k))){
-    if(fija)$('pinStatus').textContent='Han cambiado las condiciones del trabajo. Vuelve a fijar A para comparar en las nuevas condiciones.'
-    fija=''
-  }
-  alternativa=''
+  if(maquina||!disponible(fija))fija=''
+  if(maquina||!disponible(alternativa)||keys.includes('diseno')||keys.includes('sistema'))alternativa=''
   guardar();pintarConfig();reiniciar();pintaMenu()
   if(numPaso===7)pintaPlan()
   if(!foco.isConnected){
@@ -456,8 +490,8 @@ function errorCampo(k,msg){
   else $(k).removeAttribute('aria-invalid')
 }
 function comprobar(k){
-  const el=$(k),ok=el.validity.valid
-  errorCampo(k,ok?'':(el.step==='1'?'Escribe un número entero':'Escribe un importe con hasta dos decimales')+' entre '+fmt(+el.min)+' y '+fmt(+el.max)+'.')
+  const el=$(k),ok=el.validity.valid&&(k!=='limiteCarga'||el.valueAsNumber===0||el.valueAsNumber>=.01)
+  errorCampo(k,ok?'':k==='limiteCarga'?'Introduce 0 o una carga entre 0,01 y 200 t.':(el.step==='1'?'Escribe un número entero':'Escribe un importe con hasta dos decimales')+' entre '+fmt(+el.min)+' y '+fmt(+el.max)+'.')
   return ok
 }
 function validar(ids=numeros){
@@ -481,7 +515,7 @@ for(const id of ['terreno','sistema'])$(id).onclick=e=>{
   const b=e.target.closest('[data-k]')
   if(!b||b.disabled||b.dataset.k===c[id])return
   const nuevo={...c,[id]:b.dataset.k}
-  const diseno=disenosPara(nuevo.sistema,c.peso).slice().sort((a,b)=>encaje(nuevo,nuevo.sistema,b)-encaje(nuevo,nuevo.sistema,a))[0]
+  const diseno=disenosPara(nuevo.sistema,c.peso,c).slice().sort((a,b)=>encaje(nuevo,nuevo.sistema,b)-encaje(nuevo,nuevo.sistema,a))[0]
   cambia({[id]:b.dataset.k,diseno,...(id==='terreno'?{densidad:TERRENOS[b.dataset.k].dens}:{})})
 }
 $('disenos').onclick=e=>{const b=e.target.closest('[data-k]');if(b)abrirFicha(c.sistema,b.dataset.k,'foto')}
@@ -495,7 +529,7 @@ $('disenos').onkeydown=e=>{
 let fotoVista='foto'
 function abrirFicha(sis,k,vista){
   const D=DISENOS[sis][k],cc={...c,sistema:sis,diseno:k},d=diente(cc),S=SISTEMAS[sis],adv=advertencias(c,sis,k)
-  const foto=ORIGEN[sis];fotoVista=foto?vista||'foto':'plano';$('codigoFicha').textContent=S.nombre+' '+k+' · '+D[0]
+  const foto=sis==='starmet'&&['E','EXX'].includes(k)?['Minería MTG 2024',CAT_MIN+'#page=29']:ORIGEN[sis];fotoVista=foto?vista||'foto':'plano';$('codigoFicha').textContent=S.nombre+' '+k+' · '+D[0]
   const G=GALERIA[sis]||[],L=PAGINAS[sis]||[]
   const vis=fotoVista==='web'&&G.length?`<div class="gal mini">${G.map(([f,tipo,pie])=>`<a href="${L[0][1]}" target="_blank" rel="noopener" class="${tipo}"><img src="${img(f)}" alt="${pie}" loading="lazy"><span><em>${tipo==='dibujo'?'Dibujo':'Foto'}</em>${pie}</span></a>`).join('')}</div>`
    :fotoVista==='foto'&&foto?`<div class="render-w">${perspectiva(sis,k)}<a class="referencia" href="${foto[1]}" target="_blank" rel="noopener">${miniatura(sis,k)} Original MTG ↗</a></div><small>Ilustración orientativa sin escala · <a href="${foto[1]}" target="_blank" rel="noopener">${foto[0]} ↗</a></small>`:`<div class="plano-w">${dienteArte(sis,k,{w:'100%',cotas:true})}${radar(D[1],D[2],D[3],TERRENOS[c.terreno],{col:COLSIS[sis]})}</div><small>${foto?'Perfil ilustrativo. El radar compara la punta con la exigencia del material (trazo discontinuo).':'Esquema orientativo. Las puntuaciones y la geometría son estimaciones.'}</small>`
@@ -510,14 +544,15 @@ function abrirFicha(sis,k,vista){
    <dt>Filo al retirar el juego</dt><dd>${fmt((1-d.afilado*c.umbral/100)*100,1)} % del inicial en esquina</dd>
    <dt>Roturas esperadas</dt><dd>${fmt(d.rotura*10000,2)} / 10.000 h por punta</dd>
    <dt>Exposición al cambio</dt><dd>${fmt(minutos(cc)*c.n,1)} min + 6 min de preparación</dd>
-   <dt>Encaje con el terreno</dt><dd>${encaje(c,sis,k)}/100</dd><dt>Fuente</dt><dd>${FUENTE_DISENOS[sis]}</dd></dl>
+   <dt>Encaje con el terreno</dt><dd>${encaje(c,sis,k)}/100</dd><dt>Fuente</dt><dd>${origenPAI(c,sis,k)}</dd></dl>
    ${adv.length?`<div class="alerta"><b>⚠ No adecuado para ${TERRENOS[c.terreno].nombre.toLowerCase()}</b><br>${adv.join('<br>')}</div>`:`<div class="okmsg">✓ Adecuado para ${TERRENOS[c.terreno].nombre.toLowerCase()}</div>`}
    <p class="nota">Resultados simulados. ${Object.keys(medida(cc)).length?'Incluye ajustes de campo. ':''}Parar y consignar la máquina, asegurar el cazo y verificar la retención según el manual de la talla.</p>
    </div></div><div class="acc fichaAcc">${adv.length&&disponible(sis+'.'+k)?`<b>⚠ No adecuado para ${TERRENOS[c.terreno].nombre.toLowerCase()}</b>`:''}<button class="go" id="equipar">${adv.length?'Equipar igualmente':'Equipar el cazo'} · ${c.n} dientes</button></div>`
   if(sis==='twinmet'&&disponible(sis+'.'+k)){
-    const talla=tallaTwinmet(c.peso),serie={TM1:1,TM3:2,TM5:4,TM7:6}[talla]
-    $('ficha').querySelector('.txt .ft').insertAdjacentHTML('afterbegin',`<dt>Talla estimada por peso</dt><dd>${talla}${serie===1?'':'/'+serie} · ${serie===1?2:3} piezas</dd><dt>Referencia orientativa</dt><dd><a target="_blank" rel="noopener" href="${CAT_MIN}#page=23">MT${serie}${k} ↗</a></dd>`)
+    const talla=tallaTwinmet(c.peso,c),serie=referencia(cc).serie
+    $('ficha').querySelector('.txt .ft').insertAdjacentHTML('afterbegin',`<dt>Talla de simulación</dt><dd>${talla}${serie===1?'':'/'+serie} · ${referencia(cc).inter?3:2} piezas</dd><dt>Referencia orientativa</dt><dd><a target="_blank" rel="noopener" href="${CAT_MIN}#page=23">MT${serie}${k} ↗</a></dd>`)
   }
+  if(sis!=='twinmet'&&referencia(cc).codigo)$('ficha').querySelector('.txt .ft').insertAdjacentHTML('afterbegin','<dt>Referencia orientativa</dt><dd>'+esc(referencia(cc).codigo)+'</dd>')
   const dlg=$('ficha')
   if(!dlg.open)dlg.showModal()
   dlg.scrollTop=0
@@ -526,14 +561,14 @@ function abrirFicha(sis,k,vista){
     $('equipar').disabled=true
     $('equipar').textContent='Fuera de la talla o del rango de la máquina'
   }
-  if(c.n!==MAQUINAS[c.maquina].n)$('equipar').parentNode.insertAdjacentHTML('beforebegin','<div class="alerta">El cazo de referencia tiene '+MAQUINAS[c.maquina].n+' dientes.</div>')
+  if(c.n!==(variante(c)?.[3]||MAQUINAS[c.maquina].n))$('equipar').parentNode.insertAdjacentHTML('beforebegin','<div class="alerta">El cazo de referencia tiene '+(variante(c)?.[3]||MAQUINAS[c.maquina].n)+' dientes.</div>')
   dlg.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>abrirFicha(sis,k,b.dataset.v))
   $('equipar').onclick=()=>{dlg.close();cambia({sistema:sis,diseno:k});irPaso(6);if(numPaso===6){$('heroFicha').focus({preventScroll:true})}}
 
 }
 $('ficha').addEventListener('click',e=>{if(e.target===$('ficha'))$('ficha').close()})
 function sugerencias(){
-  const ok=[];for(const a of sistemasPara(c.peso))for(const k of disenosPara(a,c.peso))if(!advertencias(c,a,k).length)ok.push([a,k,encaje(c,a,k)])
+  const ok=[];for(const a of sistemasPara(c.peso,c))for(const k of disenosPara(a,c.peso,c))if(!advertencias(c,a,k).length)ok.push([a,k,encaje(c,a,k)])
   ok.sort((x,y)=>y[2]-x[2])
   return ok.length?`<div class="sug">Adecuados para esta máquina y terreno: ${ok.slice(0,5).map(([a,k])=>`<button data-sug="${a}.${k}">${SISTEMAS[a].nombre} ${k}</button>`).join('')}</div>`:'<div class="sug">Ningún diseño disponible cubre del todo este terreno: elige el de mayor encaje.</div>'
 }
@@ -542,14 +577,15 @@ function pintaEquipo(){
   let svg='<svg viewBox="0 0 300 110" aria-label="Cazo equipado, vista frontal"><path d="M14 8h272v58q-136 30-272 0z" fill="#3d4652"/>'
   for(let i=0;i<n;i++){const x=20+i*w+w/2,yb=78-(Math.abs(i-(n-1)/2)/((n-1)/2||1))**2*8
     svg+=`<path d="M${x-w*.3} ${yb-8}h${w*.6}l${-w*.18} 28h${-w*.24}z" fill="${adv.length?'#e0a090':'#cfc6b6'}" stroke="#1b2a33" stroke-width=".6"/>`}
-  svg+='</svg>'
-  const dn=n-m.n,nMsg=dn===0?`<div class="okmsg">✓ ${n} dientes: configuración de referencia de la ${m.nombre}</div>`:
+  svg+=Array.from({length:n},(_,i)=>`<g role="button" tabindex="0" data-lip="${i+1}" style="cursor:pointer"><circle cx="${20+i*w+w/2}" cy="48" r="11" fill="#fcfcfc"/><text x="${20+i*w+w/2}" y="52" text-anchor="middle" font-size="12">${i+1}</text></g>`).join('')+'</svg>'
+  const dn=n-(variante(c)?.[3]||m.n),nMsg=dn===0?`<div class="okmsg">✓ ${n} dientes: configuración de referencia de la ${m.nombre}</div>`:
     `<div class="alerta"><b>⚠ El cazo de referencia de la ${m.nombre} · ${m.n} dientes</b><br>${dn<0?`Si mantienes el labio de referencia, quedarían ${-dn} posiciones sin proteger`:`Verifica que el labio admite ${n} posiciones`}</div>`
   $('equipo').innerHTML=`${svg}<div><h4>Cazo equipado: ${SISTEMAS[c.sistema].nombre} ${c.diseno} · ${D[0]}</h4>
    <div class="nsel">Nº de dientes <button data-n="-1" aria-label="Un diente menos">−</button><b>${n}</b><button data-n="1" aria-label="Un diente más">+</button>
    <small style="color:var(--dim)">referencia de la ${m.nombre} · ${m.n}</small></div>
    ${adv.length?`<div class="alerta"><b>⚠ Diente no adecuado para ${TERRENOS[c.terreno].nombre.toLowerCase()}</b><br>${adv.join('<br>')}</div>`:`<div class="okmsg">✓ Diente adecuado para ${TERRENOS[c.terreno].nombre.toLowerCase()}</div>`}
    ${nMsg}${adv.length?sugerencias():''}</div>`
+  $('equipo').querySelectorAll('[data-lip]').forEach(x=>{x.onclick=()=>{despiece(c,+x.dataset.lip);$('despiece').scrollIntoView({block:'center'})};x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.onclick()}}})
   $('equipo').querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const [a,k]=b.dataset.sug.split('.');abrirFicha(a,k)})
   $('equipo').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>cambia({n:Math.max(3,Math.min(11,c.n+ +b.dataset.n))}))
 }
@@ -619,18 +655,18 @@ function reiniciar(){
   pararVuelo();sonido.detener()
   cerrarGET();avisosGET=0;ultimoGET=null
   $('monitorGET').hidden=!conSensor(c)
-  $('estadoGET').textContent='Sensor activo'
+  $('estadoGET').textContent='Sensor activo · '+estadoSensor(c)
   $('ultimoGET').hidden=true
   anim=faseVista=ultimoCamion=vuelo=nEvento=esperaVisual=0;siguiente=3;proximoEvento=7;antesCambio=[];$('cursorHist').value=100
   monton=voladura=null;mordida=fasePrev=0;nVoladuras=1;humo=[];piedras=[];climaPrev=''
   s=estado(c);ev=ciclo(c,s);fase=0;pausa=0;pausaReal=0;cont=0;camion=0;caida=[];log=[];amb=null;fuegos=null;cohetes=[];herido=false
   aviso();anota('ok','Preparado',`${etiqueta()} · ${TERRENOS[c.terreno].nombre}`);ponEtapa('prep');sucio=true}
 function anota(cls,t,d){log.unshift({cls,t,d,h:s.t});if(log.length>80)log.pop();pintarLog()}
-const reloj=h=>{const T=6+h,d=Math.floor(T/24)+1,m=Math.floor((T%24)*60);return {dia:d,hora:m/60,txt:`Día ${d} · ${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`}}
+const reloj=h=>{const T=6+h%jornada(c),d=Math.floor(h/jornada(c))+1,m=Math.floor((T%24)*60);return {dia:d,hora:m/60,txt:`Día ${d} · ${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`}}
 function pintarLog(){$('log').innerHTML=log.map(l=>`<li class="${l.cls}"><b>${l.t}</b> · ${reloj(l.h).txt}<br>${l.d}</li>`).join('')}
 function avisosDe(o){
   const adv=advertencias(c,o.sistema,o.diseno)
-  const n=MAQUINAS[c.maquina].n
+  const n=variante(c)?.[3]||MAQUINAS[c.maquina].n
   if(n!==c.n)adv.push('El cazo de referencia tiene '+n+' dientes. Has elegido '+c.n+'.')
   const di=avisoInsights({...c,sistema:o.sistema||c.sistema});if(di)adv.push(di)
   return adv
@@ -728,7 +764,7 @@ function avanza(segSim,dtReal){
       else if(e.perdido||e.roto)anota('mal',e.roto?'Diente roto por impacto':'Diente perdido',(e.tri?'La pieza ha llegado a la trituradora':'Recuperado en el frente')+' · cambio no planificado')
       ev=ciclo(c,s);sucio=true
       if(s.ton>=c.objetivo){fin(true);return}
-      if(c.horizonte&&s.t>=c.horizonte*24){fin(false);return}
+      if(c.horizonte&&s.t>=c.horizonte*jornada(c)){fin(false);return}
       if(e.cambio){
         if(e.parcial)anota('','Salida parcial',fmt(e.parcial,1)+' t · se libera la zona de mantenimiento')
         antesCambio=e.antes;camion=0;faseVista=0;pausa=0;cambioMin=e.min;pausaReal=CAMBIO_REAL;sonido.golpe()
@@ -766,7 +802,7 @@ let e3d=null,modo3d=false
 const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv,$('alertaGET'))
 const cv3=document.createElement('canvas');cv3.id='cv3';cv3.tabIndex=0;cv3.setAttribute('aria-label','Escena 3D de la mina: arrastra para girar, rueda o pellizco para acercar, flechas para girar');lienzo.prepend(cv3)
 async function pon3d(on){
-  if(on&&!e3d){try{const m=await import('./scene3d.js?v=29bdc2d1a761');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
+  if(on&&!e3d){try{const m=await import('./scene3d.js?v=63998b152f82');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
   modo3d=on;lienzo.classList.toggle('es3d',on);document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vista==='3d')===on)))
   $('giro3d').hidden=!on;sucio=true}
 let recorrido=null
@@ -1104,7 +1140,7 @@ function dibuja(now){
     // faros del camión
     for(const sd of [-.8,.8]){const [x,y]=iso(camX+sd,camY+3.22,1.3),fl=g.createRadialGradient(x,y,0,x,y,k*.8);fl.addColorStop(0,`rgba(255,250,225,${.9*noche})`);fl.addColorStop(1,'rgba(255,250,225,0)');g.fillStyle=fl;g.fillRect(x-k,y-k,k*2,k*2)}
     g.restore()}
-  if(modo3d&&e3d){e3d.render({P,roca0,roca,nieve,moja,XF,EX,EY,MOFF,Hm,veg,gemas:c.terreno==="kimberlita"?gemas:[],m:monton,gr:monton===m?crece:1,esc,maq:c.maquina,C1,C2,marca:M.marca,n:c.n,t,noche,arriba,abajo,tiempo,hh,luz,ocaso,
+  if(modo3d&&e3d){e3d.render({P,roca0,roca,nieve,moja,XF,EX,EY,MOFF,Hm,veg,gemas:c.terreno==="kimberlita"?gemas:[],m:monton,gr:monton===m?crece:1,esc,perfil:c.diseno,maq:c.maquina,C1,C2,marca:M.marca,n:c.n,t,noche,arriba,abajo,tiempo,hh,luz,ocaso,
       yaw,p,fase,entrante,pickup,operarios,evento,parada:!!parada,desg,mart:c.sistema==='martillo',pausaR:pausa>0||pausaReal>0,amb,herido,camX,camY,lleno,torres,voladura})
     if(entrante){
       const [x,y]=e3d.proj(entrante.x,entrante.y,4)
@@ -1145,12 +1181,13 @@ function prevision(){
 let horizonteKey='',conPlazo
 function proyectarLimitado(){
  const k=JSON.stringify(c)
- if(horizonteKey!==k){conPlazo=proyectar(c,c.horizonte*24);horizonteKey=k}
+ if(horizonteKey!==k){conPlazo=proyectar(c,c.horizonte*jornada(c));horizonteKey=k}
  return conPlazo
 }
 function pintaPlan(){
-  const r=prevision(),dias=r.horas/24,lim=c.horizonte&&dias>c.horizonte
+  const r=prevision(),dias=r.horas/jornada(c),lim=c.horizonte&&dias>c.horizonte
   const real=Math.max(1,(r.horas*3600-r.cambios*r.min_cambio*60)/c.vel+r.cambios*MIN_CAMBIO_REAL)
+  energiaUI(c,r,cambia)
   $('planInfo').textContent=lugar()+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+etq(c)+' × '+c.n+' · Objetivo de '+fmt(c.objetivo)+' t'+condiciones()
   $('estimacion').innerHTML=`<div><b>${dias<1?horas(r.horas):fmt(dias,2)+' días'}</b><small>hasta el objetivo</small></div>
    <div><b>${fmt(r.cambios)} ${r.cambios===1?'cambio':'cambios'}</b><small>${fmt(r.cambios*c.n)} puntas de recambio</small></div>
@@ -1166,7 +1203,7 @@ function pintaPlan(){
     const {neto}=balanceSensor(c,r)
     $('planSensor').textContent+=' · Saldo al objetivo · '+(neto>0?'+':'')+fmt(neto,2)+' €'
   }
-  $('baseMedida').textContent=etq(c)+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+'. Introduce la vida observada al '+c.umbral+' % de desgaste máximo. Las casillas vacías usan el modelo. Los ajustes se conservan en el enlace para esta combinación.'
+  $('baseMedida').textContent=etq(c)+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+'. Introduce la vida observada al '+c.umbral+' % de desgaste máximo. Las casillas vacías usan el modelo. Los ajustes se conservan en esta sesión para el montaje y el frente.'
   for(const [k,val] of Object.entries({precio:m.precio,min:m.min,vida:m.vida?+vidaJuego(diente(c)).toFixed(1):undefined})){
     const i=$('medir').elements[k];i.value=val??'';i.placeholder=fmt({precio:diente(c).coste,min:minutos(c),vida:vidaJuego(diente(c))}[k],1)
   }
@@ -1181,7 +1218,8 @@ function pintaPlan(){
   $('planAvisos').innerHTML=(q.ton>c.contenedor?'<p class="alerta">La caja admite menos que una palada completa. La simulación limita la carga a la capacidad del camión.</p>':'')+(lim?`<p class="alerta">El plazo de ${c.horizonte} días terminará antes de llegar al objetivo. Se moverán unas ${fmt(proyectarLimitado().ton)} t.</p>`:'')+lista(avisosDe(c))
 }
 $('buscar').onclick=()=>{
- const validas=opciones().filter(r=>!advertencias(c,r.sistema,r.diseno).length)
+ if(aptitud(c).length){$('candidato').textContent='Para una recomendación de flota completa Mi cazo y verifica la carga neta. Puedes comparar supuestos en A/B.';return}
+ const validas=opciones().filter(r=>r.sistema!=='martillo'&&!advertencias(c,r.sistema,r.diseno).length)
  const best=validas[0],div=$('candidato')
  if(!best){div.textContent='Ninguna combinación pasa todos los criterios. Revisa las advertencias de penetración, abrasión e impacto.';return}
  const actual=prevision(),delta=actual.coste-best.coste
@@ -1206,6 +1244,7 @@ $('borrarMed').onclick=()=>calibrar(null)
 function paneles(){
   const r=resumen(c,s),pct=Math.min(1,s.ton/c.objetivo),est=prevision()
   const set=(id,v,sm)=>{$(id).querySelector('.v').textContent=v;$(id).querySelector('small').innerHTML=sm}
+  $('vivoEnergia').textContent=energiaTexto(r)
   $('saltar').disabled=etapa!=='run'||!!amb||pausaReal>0
   $('saltar').textContent=(c.horizonte?proyectarLimitado().cambios:est.cambios)>s.cambios?'Ir al próximo cambio':'Ir al final'
   $('flotaInfo').innerHTML=`<b>${pausaReal?faseServicio(progresoServicio()):camion?'Relevo · camión '+fmt(ultimoCamion):'Carga · '+fmt(cont,1)+' / '+c.contenedor+' t'}</b><br><small>${fmt(s.contenedores)} completos · ${fmt(s.parciales)} parciales · ${fmt(s.espera,2)} h de relevo${c.vel>10?' · animación por muestreo':''}</small>`
@@ -1216,8 +1255,8 @@ function paneles(){
   const v0=ciclo(c,estado(c)),vNow=Math.min(c.contenedor,ev.ton)/ev.seg*3600,vNew=Math.min(c.contenedor,v0.ton)/v0.seg*3600,caida=1-vNow/vNew
   set('kProd',fmt(vNow)+' t/h',`<span class="${caida>.03?'baja':'ok'}">${caida>.005?'−'+fmt(caida*100,1)+' % por pérdida de filo':'diente con filo'}</span> · penetración ${fmt(ev.pen*100)} % · media ${fmt(r.th)} t/h`)
   set('kCoste',fmt(r.coste_dientes)+' €',!s.ton?'Juego inicial · sin producción aún':`${fmt(s.dientes_cambiados+c.n)} dientes de juego · ${fmt(r.coste_dientes/Math.max(1,s.ton),3)} €/t en dientes · total ${fmt(r.eur_t,3)} €/t`)
-  const R=reloj(s.t),dPrev=est.horas/24
-  set('kDias',`Día ${R.dia}`,`${horas(s.t)} de ~${horas(dPrev*24)}${c.horizonte?' · plazo '+c.horizonte+' días':''}`)
+  const R=reloj(s.t)
+  set('kDias',`Día ${R.dia}`,`${horas(s.t)} de ~${horas(est.horas)}${c.horizonte?' · plazo '+c.horizonte+' días':''}`)
   const n=c.n,rep=reparto(n),w=260/n
   pintaDesgaste(r)
 }
@@ -1297,7 +1336,7 @@ function pintaDesgaste(r){
   // umbral de cambio
   const xu=PX+Ln*(1-.72*U)
   p+=`<path d="M${xu} 12V116" stroke="#cd003a" stroke-width="1.4" stroke-dasharray="5 3"/><text x="${xu-4}" y="30" fill="#cd003a" font-size="10" font-weight="800" text-anchor="end">cambio ${c.umbral}%</text>`
-  p+=`<path d="M${PX+Lc} ${PY+27}H${PX+Ln}" stroke="${heat(u)}" stroke-width="3"/><text x="${(PX*2+Lc+Ln)/2}" y="${PY+40}" fill="#3a3f45" font-size="10" text-anchor="middle">−${fmt(u*72)} % de longitud</text>`
+  p+=`<path d="M${PX+Lc} ${PY+27}H${PX+Ln}" stroke="${heat(u)}" stroke-width="3"/><text x="${(PX*2+Lc+Ln)/2}" y="${PY+40}" fill="#3a3f45" font-size="10" text-anchor="middle">${fmt(u*100)} % simulado</text>`
   p+=`<text x="${PX+Ln}" y="${PY-34}" fill="#6b737c" font-size="10" text-anchor="end">nuevo</text><text x="8" y="14" fill="#202020" font-size="10.5" font-weight="800">PERFIL · diente ${imax+1} de ${n} (${imax===0||imax===n-1?'esquina':'centro'})</text>`
   p+=`<text x="8" y="124" fill="#5b6065" font-size="10">${mart?'Convencional · punta redondeada al desgastarse':SISTEMAS[c.sistema].nombre+' · filo retenido según modelo'}</text>`
   $('perfilDiente').innerHTML=p
@@ -1310,7 +1349,7 @@ function pintaDesgaste(r){
     ['Esquinas vs centro','+'+fmt((Math.max(...rep)/Math.min(...rep)-1)*100)+' %','más desgaste']
   ].map(([a,b,c2])=>`<div><small>${a}</small><b>${b}</b><i>${c2}</i></div>`).join('')
   grafico()
-  const tCorte=rest*3600/ev.seg*c.contenedor/Math.ceil(c.contenedor/ev.ton)
+  const tCorte=rest*3600/ev.base*c.contenedor/Math.ceil(c.contenedor/ev.ton)
   $('desgasteTxt').textContent=cambiando?'El gráfico registra la parada completa. El cazo muestra el cambio punta a punta.':
     `Esquinas 1 y ${n} · ${fmt(Math.max(0,c.umbral-wm*100),1)} puntos hasta el umbral. ${tCorte>c.objetivo-s.ton?'Queda vida de corte al completar el objetivo.':'Próximo cambio en unas '+fmt(rest,1)+' h de corte.'} Longitud esquemática.`
 }
@@ -1342,6 +1381,11 @@ function grafico(){
   const tiempo=inicio+(s.t-inicio)*$('cursorHist').valueAsNumber/100
   const f=H.reduce((a,b)=>Math.abs(a[0]-tiempo)<Math.abs(b[0]-tiempo)?a:b)
   svg+=`<path d="M${x(f[0])} 35V128" stroke="#233443" stroke-dasharray="2 2"/><circle cx="${x(f[0])}" cy="${y(f[2])}" r="3.5" stroke="white" fill="#a52741"/>`
+  for(const l of log)if(l.h>=inicio&&l.h<=fin&&l.t.includes('GET DETECTION'))svg+=`<path d="M${x(l.h)} 35v93" stroke="#ad0031" stroke-width="2"/>`+txt(x(l.h),47,'!','#ad0031')
+  $('bandas').innerHTML='Posiciones · % simulado · esquinas con mayor desgaste supuesto'+reparto(c.n).map((v,i)=>{
+   const w=Math.min(100,f[2]*v/1.25),reg=lectura(c,i+1)
+   return `<div><b>${i+1}</b><i style="--w:${w}%"></i><span>${fmt(w,1)} % ${reg.lote?' · '+esc(reg.lote):''}${reg.medido!=null?' · '+reg.medido+' mm':''}</span></div>`
+  }).join('')
   $('dHist').innerHTML=svg
   $('lectura').textContent=`${fmt(f[0],2)} h · ${fmt(f[1])} t · máx. ${fmt(f[2],1)} % · media ${fmt(f[3]??f[2],1)} %`
   $('cursorHist').setAttribute('aria-valuetext',$('lectura').textContent)
@@ -1355,15 +1399,20 @@ $('dHist').onclick=e=>{
 
 // ---------- A/B. Un único trabajo, dos combinaciones de sistema y diseño. ----------
 const riesgo=v=>v>0&&v<.00005?'<0,0001':fmt(v,4)
-const referencia='martillo.STD'
+
 function par(){
   const actual=codigo(c)
-  const sistema=sistemasPara(c.peso)[0]
-  const mtg=sistema+'.'+mejorDiseno(sistema)
-  const a=fija||(actual===referencia?mtg:referencia)
-  const b=[alternativa,actual,referencia,mtg].find(id=>id&&id!==a)
+  const a=fija||actual
+  const perfiles=sistemasPara(c.peso,c).flatMap(k=>disenosPara(k,c.peso,c).map(d=>k+'.'+d))
+  const parA=opcion(a)
+  const preferidas=perfiles.filter(id=>{
+   const x=opcion(id)
+   return funcion(x.diseno)===funcion(parA.diseno)&&!advertencias(c,x.sistema,x.diseno).length&&x.sistema!=='martillo'
+  })
+  const b=alternativa||[actual,...preferidas,...perfiles.filter(k=>k.split('.')[0]===a.split('.')[0]),...perfiles].find(id=>id&&id!==a)
   return [a,b]
 }
+$('opcionA').onchange=e=>{const [a,b]=par();fija=e.target.value;alternativa=fija===b?a:b;guardar();comparativa();pintaMenu()}
 function fijar(){
   const [a,b]=par()
   fija=codigo(c)
@@ -1403,23 +1452,27 @@ const cifras=[
   ['Horas de parada','parado',3,' h',-1],
   ['Vida del juego','vida',1,' h',1],
   ['Lesiones esperadas','lesiones',4,'',-1],
-  ['Coste de repuestos','coste_dientes',2,' €',-1],
+  ['Desembolso inicial y parada','desembolso',2,' €',-1],
+  ['Costes únicos y transporte','fijo',2,' €',-1],
+  ['Desgaste imputado','desgaste',2,' €',-1],
+  ['Valor residual del juego','residual',2,' €',1],
+  ['Energía adicional','coste_energia',2,' €',-1],
   ['Máquina y operador','coste_maquina',2,' €',-1],
   ['Coste de detección','coste_sensor',2,' €',-1],
   ['Daños esperados','coste_danos',2,' €',-1],
   ['Coste total','coste',2,' €',-1]
 ]
 function compararPar(){
-  const [a,b]=par().map(id=>opciones().find(r=>codigo(r)===id))
+  const q=evaluacion(c,...par().map(opcion)),a=q.x,b=q.y
   const dinero=+(a.coste-b.coste).toFixed(2)
-  const diferencia=dinero>0?'Ahorro total con B':dinero<0?'Sobrecoste total con B':'Mismo coste total'
+  const diferencia=dinero>0?'Menor coste modelado de B':dinero<0?'Mayor coste modelado de B':'Mismo coste total'
   const delta=(v,d,u)=>Math.abs(v)<.5*10**-d?'Sin variación':(v>0?'+':'−')+fmt(Math.abs(v),d)+u
   const balance=`<div><small>${diferencia}</small><b>${fmt(Math.abs(dinero),2)} €</b></div>
     <div><small>Producción de B</small><b>${delta(b.th-a.th,1,' t/h')}</b></div>
     <div><small>Paradas de B</small><b>${delta(b.parado-a.parado,3,' h')}</b></div>`
-  const datos=[a,b].map(r=>({...r,dias:r.horas/24,vida:vidaJuego(r.d)}))
+  const datos=[a,b].map(r=>({...r,dias:r.horas/jornada(c),vida:vidaJuego(r.d)}))
   const sensor=datos.map(x=>`<td>${x.deteccion?'GET DETECTION · '+c.riesgoSensor+' %':'Sin detección · '+c.riesgoBase+' %'}</td>`).join('')
-  const tabla=`<table class="ab" ><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody><tr><th>Llegada a trituradora por pérdida</th>${sensor}</tr>${cifras.map(([label,k,dec,unit,dir])=>{
+  const tabla=`<table class="ab" ><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody><tr><th>Llegada a trituradora por pérdida</th>${sensor}</tr><tr><th>Energía</th>${datos.map(x=>'<td>'+energiaTexto(x)+'</td>').join('')}</tr>${cifras.map(([label,k,dec,unit,dir])=>{
     const real=datos.map(x=>x[k])
     const val=real.map(v=>k==='lesiones'?riesgo(v):fmt(v,k==='dias'&&v<.01?3:dec))
     return `<tr><th scope="row">${label}</th>${val.map((v,i)=>`<td class="${val[0]!==val[1]&&(real[i]-real[1-i])*dir>0?'mejor':''}">${v}${unit}</td>`).join('')}</tr>`
@@ -1427,33 +1480,36 @@ function compararPar(){
   const alertas=[a,b].map((r,i)=>{
     const adv=advertencias(c,r.sistema,r.diseno)
     return adv.length?`<div class="alerta"><b>${i?'B':'A'} · ${etq(r)} · Diente no adecuado</b><br>${adv.join('. ')}</div>`:''
-  }).join('')+(c.n===MAQUINAS[c.maquina].n?'':`<div class="alerta">El cazo de referencia tiene ${MAQUINAS[c.maquina].n} dientes. Ambos escenarios usan ${c.n}.</div>`)
-  return {a,b,balance,tabla,alertas}
+  }).join('')+(c.n===(variante(c)?.[3]||MAQUINAS[c.maquina].n)?'':`<div class="alerta">El cazo de referencia tiene ${variante(c)?.[3]||MAQUINAS[c.maquina].n} dientes. Ambos escenarios usan ${c.n}.</div>`)
+  return {a,b,balance,tabla,alertas,q}
 }
-const metodo='Previsión a igual objetivo, sin límite de días. Se ajusta la última palada. Repuestos prorrateados: cuenta lo gastado de cada juego, también del que queda montado. El relevo cuenta como tiempo de máquina. Se excluyen el acarreo y la conversión del labio. P/A/I de ESCO y Bradken estimados. Ahorro de B = coste de A menos coste de B, incluidos máquina, operador, repuestos y daños esperados en trituradora. Las lesiones son valores esperados del modelo, no accidentes registrados.'
+const metodo='Previsión a igual objetivo, sin límite de días. Se ajusta la última palada. Repuestos prorrateados: cuenta lo gastado de cada juego, también del que queda montado. El relevo cuenta como tiempo de máquina. La conversión se imputa según la oferta. Se excluye el acarreo. P/A/I de competidores por analogía. Ahorro de B = coste de A menos coste de B, incluidos máquina, operador, repuestos y daños esperados en trituradora. Las lesiones son valores esperados del modelo, no accidentes registrados.'
 function trabajo(){
   return lugar()+' · '+fmt(c.densidad,2)+' t/m³ · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+fmt(c.objetivo)+' t · '+c.n+' dientes · Cambio al '+c.umbral+' %'+condiciones()
 }
 function condiciones(){
-  return (c.clima?' · '+TIEMPOS[c.clima].nombre:'')+(c.limiteCarga?' · Carga neta máxima '+fmt(c.limiteCarga,2)+' t':'')+(c.maniobra?' · Maniobra adicional '+c.maniobra+' s':'')
+  return ' · '+(c.arranque||'Voladura')+' · '+c.turnos+' × '+c.turno+' h'+(c.clima?' · '+TIEMPOS[c.clima].nombre:'')+(c.limiteCarga?' · Carga neta máxima '+fmt(c.limiteCarga,2)+' t':'')+(c.maniobra?' · Maniobra adicional '+c.maniobra+' s':'')
 }
 function comparativa(){
-  const {a,b,balance,tabla,alertas}=compararPar()
+  const {a,b,balance,tabla,alertas,q}=compararPar()
+  compras(q,comparativa);opciones()
+  $('detalleContrato').innerHTML=desglose(q)
+  $('swap').disabled=codigo(a)===codigo(b)
   $('cmpTxt').textContent=trabajo()+(c.horizonte?' · Proyección sin el límite de '+c.horizonte+' días':'')
-  $('opcionA').innerHTML=`<strong>A</strong><span>${etq(a)}<small>${fija?'Referencia fija':'Referencia inicial'}</small></span>`
-  $('opcionB').innerHTML=sistemasPara(c.peso).map(sistema=>`<optgroup label="${SISTEMAS[sistema].nombre}">${disenosPara(sistema,c.peso).map(diseno=>{
+  $('opcionB').innerHTML=sistemasPara(c.peso,c).map(sistema=>`<optgroup label="${SISTEMAS[sistema].nombre}">${disenosPara(sistema,c.peso,c).map(diseno=>{
     const o={sistema,diseno}
-    return `<option value="${codigo(o)}" ${codigo(a)===codigo(o)?'disabled':''}>${etq(o)}</option>`
+    return `<option value="${codigo(o)}" >${etq(o)}</option>`
   }).join('')}</optgroup>`).join('')
+  $('opcionA').innerHTML=$('opcionB').innerHTML
+  $('opcionA').value=codigo(a)
   $('opcionB').value=codigo(b)
   $('opcionB').setAttribute('aria-label','Opción B · sistema y diente')
   $('opcionB').parentElement.classList.toggle('precaucion',!!avisosDe(b).length)
-  $('opcionA').classList.toggle('precaucion',!!avisosDe(a).length)
+  $('opcionA').parentElement.classList.toggle('precaucion',!!avisosDe(a).length)
   $('usarB').disabled=codigo(c)===codigo(b)
-  $('equipoActual').textContent='Cazo actual · '+etq(c)+(alertas?' · ⚠ Revisa los avisos bajo la tabla':'')
-  const unidades=b.unidadesConsumidas
-  const tope=(a.coste-b.coste_maquina-b.coste_danos-b.coste_sensor)/unidades
-  $('limitePrecio').innerHTML=`<b>Precio de equilibrio de B</b> · ${tope<0?'Incluso a coste cero por punta, B supera el coste de A.':fmt(tope,2)+' €/punta para igualar el coste total de A.'} Precio de B en el cálculo: ${fmt(b.d.coste,2)} €. Se mantienen las horas de vida y los demás costes. Se incluyen las reposiciones esperadas por rotura o pérdida.`
+  $('equipoActual').textContent='A · Equipo instalado / B · Alternativa · Cazo actual · '+etq(c)+(alertas?' · ⚠ Revisa los avisos bajo la tabla':'')
+  const tope=q.tope
+  $('limitePrecio').innerHTML=`<b>Umbral estimado de B · no es una cotización</b> · ${tope<0?'Incluso a coste cero por punta, B supera el coste de A.':fmt(tope,2)+' €/punta para igualar el coste total de A.'} Precio de B en el cálculo: ${fmt(b.d.coste,2)} €. Se mantienen las horas de vida y los demás costes. Se incluyen las reposiciones esperadas por rotura o pérdida.`
   $('balance').innerHTML=balance
   $('resultados').innerHTML=tabla
   $('avisosAB').innerHTML=alertas
@@ -1461,7 +1517,7 @@ function comparativa(){
   const best=rows.find(r=>!advertencias(c,r.sistema,r.diseno).length)||rows[0]
   $('optimo').textContent=(advertencias(c,best.sistema,best.diseno).length?'Sin opciones libres de avisos. Menor coste · ':'Menor coste sin avisos de terreno · ')+etq(best)+' · '+fmt(best.eur_t,3)+' €/t. Selecciona una opción para verla como B.'
   $('tabla').innerHTML='<table><thead><tr><th>Opción</th><th>t/h</th><th>Días</th><th>Cambios</th><th>Parada (h)</th><th>Lesiones esp.</th><th>€/t</th></tr></thead><tbody>'+rows.map(r=>
-    `<tr class="${r===b?'sel':''}"><th><button data-id="${codigo(r)}" ${r===a?'disabled':''}>${r===a?'A · ':r===b?'B · ':''}${etq(r)}${advertencias(c,r.sistema,r.diseno).length?' ⚠':''}<small>${r.d.nombre} · P${r.d.pen} A${r.d.abr} I${r.d.imp}</small></button></th><td>${fmt(r.th,1)}</td><td>${fmt(r.horas/24,2)}</td><td>${r.cambios}</td><td>${fmt(r.parado,3)}</td><td>${riesgo(r.lesiones)}</td><td>${fmt(r.eur_t,3)}</td></tr>`).join('')+'</tbody></table>'
+    `<tr class="${codigo(r)===codigo(b)?'sel':''}"><th><button data-id="${codigo(r)}" ${codigo(r)===codigo(a)?'disabled':''}>${codigo(r)===codigo(a)?'A · ':codigo(r)===codigo(b)?'B · ':''}${etq(r)}${advertencias(c,r.sistema,r.diseno).length?' ⚠':''}<small>${r.d.nombre} · P${r.d.pen} A${r.d.abr} I${r.d.imp}</small></button></th><td>${fmt(r.th,1)}</td><td>${fmt(r.horas/jornada(c),2)}</td><td>${r.cambios}</td><td>${fmt(r.parado,3)}</td><td>${riesgo(r.lesiones)}</td><td>${fmt(r.eur_t,3)}</td></tr>`).join('')+'</tbody></table>'
 }
 $('tabla').onclick=e=>{
   const b=e.target.closest('button')
@@ -1469,17 +1525,17 @@ $('tabla').onclick=e=>{
   alternativa=b.dataset.id;guardar();navegar('comparar')
 }
 function informe(){
-  const {balance,tabla,alertas,a,b}=compararPar()
+  const {balance,tabla,alertas,a,b,q}=compararPar()
   const r=resumen(c,s),fin=etapa==='fin'
   const resultado=fin?`<h3>${r.ton>=c.objetivo?'Objetivo alcanzado':'Fin del plazo'} · ${etq(c)}</h3>
    <p>${fmt(r.ton,1)} t movidas en ${horas(r.horas)} · ${fmt(r.th,1)} t/h · ${fmt(r.cambios)} cambios de ${fmt(r.min_cambio,1)} min · ${fmt(r.parado,3)} h de parada<br>
    Desgaste máximo al cierre del último juego: ${fmt(Math.max(...s.desgaste),1)} % · ${riesgo(r.lesiones)} lesiones esperadas<br>
-   Repuestos ${fmt(r.coste_dientes,2)} € · <b>Total ${fmt(r.coste,2)} € · ${fmt(r.eur_t,3)} €/t</b></p>${lista(avisosDe(c))}`:''
+   ${energiaTexto(r)}<br>Repuestos ${fmt(r.coste_dientes,2)} € · <b>Total ${fmt(r.coste,2)} € · ${fmt(r.eur_t,3)} €/t</b></p>${lista(avisosDe(c))}`:''
   $('informe').innerHTML=`<header><img src="img/mtg-logo-mob.svg" width="86" alt="MTG"><img src="img/498a-logo.svg" height="40" alt="498advance"><h2>MTG Mina · ${fin?'Informe final':'Comparativa A/B'}</h2><time>${new Date().toLocaleDateString('es-ES')}</time></header>
    <p><b>${trabajo()}</b> · Relevo ${c.relevo} s<br>Cazo de ${fmt(c.cazo,2)} m³ · Camión de ${fmt(c.contenedor)} t · ${c.horizonte?'Plazo de '+c.horizonte+' días':'Sin límite de plazo'} · ${conSensor(c)?'GET DETECTION · '+fmt(c.tarifaSensor,2)+' €/h':'Sin detección'}<br>
    Máquina y operador ${fmt(c.coste_hora,2)} €/h · Diente base ${fmt(c.coste_diente,2)} € · Daño por incidente en trituradora ${fmt(c.coste_trituradora)} €</p>
-   <p>${[a,b].map((r,i)=>(i?'B':'A')+' · '+etq(r)+' · '+fmt(r.d.coste,2)+' €/punta · '+fmt(minutos({...c,sistema:r.sistema,diseno:r.diseno}),1)+' min/punta'+(Object.keys(medida({...c,sistema:r.sistema,diseno:r.diseno})).length?' · ajustes de campo':'')).join('<br>')}</p>
-   ${resultado}<h3>Previsión A/B para ${fmt(c.objetivo)} t</h3><div class="balance">${balance}</div>${tabla}${alertas}
+   <p>${[a,b].map((r,i)=>(i?'B':'A')+' · '+etq(r)+' · '+fmt(r.d.coste,2)+' €/punta · '+fmt((r.min_cambio-6)/c.n,1)+' min/punta'+(Object.keys(medida({...c,sistema:r.sistema,diseno:r.diseno})).length?' · ajustes de campo':'')).join('<br>')}</p>
+   ${resultado}<h3>Previsión A/B para ${fmt(c.objetivo)} t</h3><div class="balance">${balance}</div>${q.resumen.replaceAll('<details','<details open')}${tabla}${alertas}${desglose(q)}
    <footer><b>Ejercicio piloto de 498advance. No es una aplicación oficial de MTG.</b> ${metodo} Estimaciones orientativas. Comprueba los valores de operación, costes y riesgo. Validar con datos de campo.</footer>`
 }
 window.addEventListener('beforeprint',informe)
@@ -1513,12 +1569,12 @@ window.__mina={get s(){return s},get etapa(){return etapa},c,arrancar}
   {const hq=+new URLSearchParams(location.search).get('hora');if(hq>0)salta(hq-6)}
   if(q==='relevo'){salta(4);camion=1;ultimoCamion=s.contenedores;siguiente=8}
   if(q==='noche'){salta(16.5);$('vel').value=$('vel0').value=c.vel=600}
-  {const w=+new URLSearchParams(location.search).get('desg');if(w>0){const sq=new URLSearchParams(location.search).get('sis');if(sq&&sistemasPara(c.peso).includes(sq)){c.sistema=sq;c.diseno=mejorDiseno(sq)}const rep=reparto(c.n),m=Math.max(...rep);s.desgaste=rep.map(r=>w*r/m);for(let k=0;k<40;k++)s.historia.push([k*3,0,(k%14)/13*c.umbral]);s.cambios=2;s.t=Math.max(s.t,120)}}
+  {const w=+new URLSearchParams(location.search).get('desg');if(w>0){const sq=new URLSearchParams(location.search).get('sis');if(sq&&sistemasPara(c.peso,c).includes(sq)){c.sistema=sq;c.diseno=mejorDiseno(sq)}const rep=reparto(c.n),m=Math.max(...rep);s.desgaste=rep.map(r=>w*r/m);for(let k=0;k<40;k++)s.historia.push([k*3,0,(k%14)/13*c.umbral]);s.cambios=2;s.t=Math.max(s.t,120)}}
   {const v=+new URLSearchParams(location.search).get('vel');if(VEL.some(([k])=>k===v))$('vel').value=$('vel0').value=c.vel=v}
   if(q==='taller')avanza(1e9,0)
   if(q==='cambio'){salta(1);antesCambio=reparto(c.n).map(v=>c.umbral*v/1.25);const min=minutos(c)*c.n+6;cambioMin=min;CAMBIO_REAL_DEMO();aviso('Máquina parada · cambio '+(c.sistema==='martillo'?'a':'sin')+' martillo · '+fmt(min)+' min')}
   if(q==='accidente'){salta(40);herido=true;amb={t:Math.max(0,Math.min(9,+new URLSearchParams(location.search).get('k')||4)),dur:9,hold:true};aviso('Accidente · ambulancia en camino',true)}
-  if(q==='final'){s=proyectarEstado(c,c.horizonte?c.horizonte*24:Infinity);cont=s.contenedor;ev=ciclo(c,s);fin(s.ton>=c.objetivo)}}}
+  if(q==='final'){s=proyectarEstado(c,c.horizonte?c.horizonte*jornada(c):Infinity);cont=s.contenedor;ev=ciclo(c,s);fin(s.ton>=c.objetivo)}}}
 // ?ficha=<sistema>.<diseño>[.plano] abre la ficha técnica (enlace directo y QA)
 {const f=new URLSearchParams(location.search).get('ficha');if(f){const [a,b,v]=f.split('.');if(Object.hasOwn(DISENOS,a)&&Object.hasOwn(DISENOS[a],b)){if(!location.hash&&!_q.has('mina')&&a==='twinmet'){
    cambiaMaquina(['E','PR','V'].includes(b)?'pc3000':'pc5500')
@@ -1538,4 +1594,5 @@ function pintaFuentes(){const el=$('fuentesWeb');if(!el||el.dataset.ok)return;el
 {const q=new URLSearchParams(location.search),n=+q.get('paso');if(n>=1&&Number.isInteger(n)&&n<=7&&!q.get('ficha')&&!q.get('demo')){irPaso(n);if(q.has('fuentes')){const d=$('fuentesWeb');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),300)}}}}
 
 if(_q.has('faq'))$('abrirFAQ').click()
+if(_q.get('vista')==='ofertas')navegar('comparar')
 iniciaIdiomas()

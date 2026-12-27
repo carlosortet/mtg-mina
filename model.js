@@ -1,4 +1,5 @@
-import {RIVALES} from './competencia.js?v=29bdc2d1a761'
+import {consumo} from './operacion.js?v=63998b152f82'
+import {RIVALES} from './competencia.js?v=63998b152f82'
 // MTG Mina · modelo de trabajo de una excavadora con dientes MTG.
 // D = dato publicado por MTG (catálogos 2024/2025, flyers, web mtgcorp.com/es).
 // S = supuesto del modelo, editable: hay que sustituirlo por datos de campo.
@@ -65,7 +66,7 @@ const F='Catálogo Construcción y Canteras 2025'
 export const DISENOS={
   veemet:{E:['Extra',2,2,2],EV:['Extra Vector',2,2,2],EX:['Extra X',2,3,3],F:['Flared',2,2,2],
     PR:['Penetración-Rock',2.5,1,4],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,2]},
-  starmet:{C:['Coal',3,0,1],E1:['Extra',2,2,2],EX:['Extra X',2,3,2],I:['Impacto',1,1,4],
+  starmet:{E:['Extra',2,2,2],EXX:['Extra XX',1.5,3,3],C:['Coal',3,0,1],E1:['Extra',2,2,2],EX:['Extra X',2,3,2],I:['Impacto',1,1,4],
     P:['Penetración',2,1,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,2]},
   comet:{F:['Flared',2,2.5,2],L:['Largo',2,1,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,1]},
   // Catálogo Minería 2024, p. 23. Gama por talla en DISENOS_TALLA.
@@ -75,7 +76,7 @@ export const DISENOS={
   ...Object.fromEntries(Object.entries(RIVALES).map(([k,v])=>[k,v.perfiles])),
   martillo:{STD:['Estándar genérico',2,2,2],ROCA:['Roca genérico',1.5,2.5,3],PEN:['Penetración genérico',2.5,1,1.5]},
 }
-export const FUENTE_DISENOS={veemet:F+' p.19',starmet:F+' p.21',comet:F+' p.25 · Flyer COMET 2022',
+export const FUENTE_DISENOS={advansys:'Cat PEDJ0339-03 · P/A/I estimados por analogía',nemicast:'ESCO P3025MIN · P/A/I estimados por analogía',nemiplaca:'ESCO P3053MIN · P/A/I estimados por analogía',veemet:F+' p.19',starmet:F+' p.21',comet:F+' p.25 · Flyer COMET 2022',
   ultralok:'ESCO · perfiles de catálogo, puntuaciones estimadas',zenith:'Bradken · perfiles de catálogo, puntuaciones estimadas',twinmet:'Catálogo Minería 2024 p.23 · gama según talla (TM1/3/5/7)',martillo:'Supuesto (no MTG)'}
 
 // ---- Sistemas de fijación ----
@@ -96,22 +97,49 @@ export const SISTEMAS={
   veemet: {nombre:'VEEMET', rango:[15,250],min:1.5,riesgo:.0003,perdida:.00004,afilado:.10,prima:1.6,
     hechos:['Cambio sin martillo en dos pasos con confirmación acústica','Encaje en V: área de contacto +80 %, nariz 5 % más esbelta','Pasador 52 % más resistente al doblado; wear caps con indicador de desgaste']},
   twinmet:{nombre:'TWINMET',rango:[250,1000],min:3,riesgo:.0004,perdida:.00004,afilado:.10,prima:1.6,
-    hechos:['Sistema sin martillo de 3 piezas para máquinas de 250–1000 t','Dientes e intermedios reversibles','Cast lip TWINMET: 4 % más delgado, 5 % más ligero, +19 % resistencia a carga']},
+    hechos:['Sistema sin martillo de 2 o 3 piezas para máquinas de 250–1000 t','Dientes e intermedios reversibles','Cast lip TWINMET: 4 % más delgado, 5 % más ligero, +19 % resistencia a carga']},
   ...RIVALES,
   martillo:{nombre:'Pasador a martillo',rango:[1,1000],min:10,riesgo:.003,perdida:.0004,afilado:.5,prima:1,
     hechos:['Referencia convencional (no MTG)','Golpear el pasador genera proyecciones (MTG GEN.2.2.1)','El diente se redondea al gastarse y pierde penetración']},
 }
 // TWINMET: cada talla tiene su gama de diseños (D, Catálogo Minería 2024 p.23 · flyer CAST LIPS 2025)
 export const DISENOS_TALLA={TM1:['E','EX','PR','V'],TM3:['EX','U','W'],TM5:['EX','I','P','U','W'],TM7:['EX','P','U','W']}
-export const tallaTwinmet=peso=>peso<350?'TM1':peso<450?'TM3':peso<650?'TM5':'TM7'
-export const disenosPara=(sistema,peso)=>sistema==='twinmet'?DISENOS_TALLA[tallaTwinmet(peso)]:Object.keys(DISENOS[sistema]||{})
-// https://mtgcorp.com/es/digital-solutions · El peso por sí solo no identifica la talla.
-// El usuario simula un montaje apto. Se exige VEEMET ≥190 o TWINMET preparado para MFS.
-export const insightsCompatible=(c,sistema=c.sistema)=>sistema==='veemet'||sistema==='twinmet'
+export const tallasTM=p=>Object.entries({TM1:[250,400],TM3:[350,500],TM5:[450,700],TM7:[650,1000]}).filter(([,r])=>p>=r[0]&&p<=r[1]).map(([t])=>t)
+export const tallaTwinmet=(p,c={})=>tallasTM(p).includes(c.tallas?.twinmet)?c.tallas.twinmet:p<350?'TM1':p<450?'TM3':p<650?'TM5':'TM7'
+export const aplicacion=c=>c.aplicacion||MAQUINAS[c.maquina]?.clase||'mineria'
+export function disenosPara(sistema,peso,c){
+ if(sistema==='twinmet'){
+   const t=tallaTwinmet(peso,c),i=c?.tallas?.inter
+   if(t==='TM5'&&i==='MT5U')return ['U']
+   if(t==='TM5'&&i==='5MT56')return DISENOS_TALLA.TM7
+   if(t==='TM7'&&i==='5MT74')return DISENOS_TALLA.TM5
+   return DISENOS_TALLA[t]
+ }
+ let lista=Object.keys(DISENOS[sistema]||{})
+ if(!c)return lista
+ const mina=aplicacion(c)==='mineria'
+ if(sistema==='veemet'&&mina)return lista.filter(k=>!['F','U'].includes(k))
+ if(sistema==='starmet')return lista.filter(k=>mina?k!=='E1':!['E','EXX'].includes(k))
+ if(sistema==='comet'&&+c.tallas?.comet===5)return ['L','U','V']
+ return lista
+}
+export const origenPAI=(c,s=c.sistema,k=c.diseno)=>s==='starmet'&&['E','EXX'].includes(k)?'Minería MTG 2024 p. 29 · P/A/I estimados por analogía':aplicacion(c)==='mineria'&&['starmet','veemet'].includes(s)?'Gama Minería MTG 2024 · P/A/I del perfil homónimo de construcción':FUENTE_DISENOS[s]
+export function estadoSensor(c,s=c.sistema){
+ const t=c.tallas?.[s]
+ if(!['veemet','twinmet'].includes(s)||s==='veemet'&&t&&(!Number.isInteger(+t)||Number(t)<190))return 'No compatible'
+ if(!t||s==='twinmet'&&!tallasTM(c.peso).includes(t))return 'Talla pendiente'
+ return c.mfs===s+'.'+t&&c.equipo?.adaptador?'Confirmado por el usuario':'Adaptador y preparación MFS pendientes'
+}
+export const insightsCompatible=(c,sistema=c.sistema)=>estadoSensor(c,sistema)!=='No compatible'
 export const conSensor=c=>!!c.insights&&insightsCompatible(c)
-export const avisoInsights=c=>c.insights&&!insightsCompatible(c)?'Detección sin aplicar. Verifica la compatibilidad del sistema.':''
+export const avisoInsights=c=>!c.insights?'':!insightsCompatible(c)?'Detección sin aplicar. Verifica la compatibilidad del sistema.':estadoSensor(c).startsWith('Confirmado')?'':'Detección hipotética · '+estadoSensor(c)
 export const ritmo=c=>TIEMPOS[c.clima]?.f??factorClima(c.pais)
-export const sistemasPara=peso=>Object.keys(SISTEMAS).filter(k=>peso>=SISTEMAS[k].rango[0]&&peso<=SISTEMAS[k].rango[1])
+export const sistemasPara=(peso,c)=>Object.keys(SISTEMAS).filter(k=>{
+ if(peso<SISTEMAS[k].rango[0]||peso>SISTEMAS[k].rango[1])return false
+ if(!c||k==='martillo')return true
+ if(aplicacion(c)==='mineria')return !['comet','ultralok','advansys'].includes(k)
+ return !['twinmet','nemiplaca','nemicast','zenith'].includes(k)
+})
 
 // Ocho máquinas, tres de construcción y cinco de minería. Peso, potencia, cazo y camión
 // según fichas comerciales públicas (redondeados, D*). Nº de dientes del cazo de serie (S); PC4000 y R 9800 según
@@ -123,8 +151,10 @@ export const MAQUINAS={
     camion:{nombre:'Camión bañera 25 t',t:25},coste_hora:120,marca:'cat',esc:.8},
   pc490:{nombre:'Komatsu PC490LC-11',clase:'construccion',tipo:'Excavadora de cantera',peso:48,kw:270,cazo:2.9,cazoR:[1.9,3.5],n:5,alcance:11.6,
     camion:{nombre:'Dúmper articulado 40 t',t:40},coste_hora:175,marca:'komatsu',esc:.92},
+  ec750:{nombre:'Volvo EC750E',clase:'construccion',tipo:'Clase 75 t',peso:75,kw:385,cazo:4.2,cazoR:[3.29,5.12],n:5,alcance:12,camion:{nombre:'Dúmper 60 t',t:60},coste_hora:255,marca:'volvo',esc:1,url:'https://www.volvoce.com/en-us/products/excavators/ec750e/'},
   cat6015:{nombre:'CAT 6015B',clase:'mineria',tipo:'Excavadora minera retro',peso:140,kw:567,cazo:8.1,cazoR:[6.5,9.2],n:6,alcance:15.5,
     camion:{nombre:'CAT 777G · 90 t',t:90},coste_hora:420,marca:'cat',esc:1.05},
+  pc2000:{nombre:'Komatsu PC2000-11',clase:'mineria',tipo:'Excavadora minera',peso:201.5,kw:794,cazo:12,cazoR:[12,12],n:5,alcance:16,camion:{nombre:'Dúmper 100 t',t:100},coste_hora:580,marca:'komatsu',esc:1.09,url:'https://www.komatsu.eu/en/excavators/mining-excavators/pc2000-11'},
   pc3000:{nombre:'Komatsu PC3000-11',clase:'mineria',tipo:'Excavadora minera retro',peso:252,kw:940,cazo:15,n:5,alcance:16.2,fuerza:890,
     ficha:'https://www.komatsu.eu/-/media/projects/komatsu/komatsu-germany-mining-folder/brochures-new/pc3000_11_sp01_0421_v1.ashx?rev=8f2842cbd8a1411ab38431d28e5fa6d4',
     camion:{nombre:'Dúmper de 110 t',t:110},coste_hora:740,marca:'komatsu',esc:1.12},
@@ -133,25 +163,26 @@ export const MAQUINAS={
   pc5500:{nombre:'Komatsu PC5500-11',clase:'mineria',tipo:'Excavadora minera retro',peso:539,kw:1880,cazo:29,n:5,alcance:20,fuerza:1516,
     ficha:'https://www.komatsu.eu/-/media/projects/komatsu/komatsu-germany-mining-folder/brochures-new/pc5500_11_sp01_0224_v1.ashx?rev=938d3794499b416fa0a7e62144eb4765',
     camion:{nombre:'Dúmper de 200 t',t:200},coste_hora:1250,marca:'komatsu',esc:1.25},
+  pc7000:{nombre:'Komatsu PC7000-11',clase:'mineria',tipo:'Clase 678–699 t',peso:699,kw:2500,cazo:38,cazoR:[38,38],n:6,alcance:22,camion:{nombre:'Dúmper 290 t',t:290},coste_hora:1590,marca:'komatsu',esc:1.28,url:'https://www.komatsu.eu/en/excavators/mining-excavators/pc7000-11'},
   r9800:{nombre:'Liebherr R 9800',clase:'mineria',tipo:'Excavadora minera retro',peso:800,kw:2984,cazo:42,cazoR:[38,47],n:6,alcance:24,
     camion:{nombre:'CAT 797F · 363 t',t:363},coste_hora:1850,marca:'liebherr',esc:1.3},
 }
 // Coste de un diente perdido que llega a la trituradora, por máquina (W, v14): obra 8–12 k€; minería, parada de
 // trituradora de 25 000 $/h (caso de cobre en Chile) o un cambio no planificado de 41 368 $ (pala de cobre, 2008).
-export const TRITURADORA={cat308:8000,cat320:10000,pc490:15000,cat6015:40000,pc3000:60000,pc4000:80000,pc5500:95000,r9800:120000}
+export const TRITURADORA={ec750:25000,pc2000:50000,pc7000:110000,cliente:10000,cat308:8000,cat320:10000,pc490:15000,cat6015:40000,pc3000:60000,pc4000:80000,pc5500:95000,r9800:120000}
 // Dimensionado por peso (S, contrastado W v14: 8 t ≈ 45 €, 22 t ≈ 70 €, 140 t ≈ 240 €, 400 t ≈ 550 €; mercado: pin-on
 // mediano 50–90 $, roca pesado 100–180 $, grande original 320–380 $): coste diente €, coste hora €
 export const dimension=peso=>({cazo:+Math.max(.2,.055*peso).toFixed(1),n:peso<12?4:peso<30?5:peso<80?6:peso<200?7:peso<450?5:6,
   coste_diente:Math.round(25+3.2*peso**.85),coste_hora:Math.round(60+2.2*peso)})
 // Toneladas por pasada y ciclo nominal en el terreno elegido (para la ficha de la máquina)
 export const capacidad=(m,T)=>{const volumen=m.cazo*.9*T.dens,t=Math.min(volumen,m.limiteCarga||Infinity),seg=15+4*Math.sqrt(m.cazo)+T.pen/4*16/.9;return {t,seg,volumen,th:t*3600/(seg+(m.maniobra||0))*.83}}
-export const desdeMaquina=k=>{const m=MAQUINAS[k];return {maquina:k,limiteCarga:0,maniobra:0,insights:false,peso:m.peso,cazo:m.cazo,n:m.n,coste_hora:m.coste_hora,contenedor:m.camion.t,coste_diente:dimension(m.peso).coste_diente,coste_trituradora:TRITURADORA[k]}}
-export const clave=c=>[c.maquina,c.terreno,c.sistema,c.diseno].join('.')
+export const desdeMaquina=k=>{const m=MAQUINAS[k];return {maquina:k,equipo:{},energia:{},tallas:{},mfs:'',aplicacion:m.clase,limiteCarga:0,maniobra:0,insights:false,peso:m.peso,cazo:m.cazo,n:m.n,coste_hora:m.coste_hora,contenedor:m.camion.t,coste_diente:dimension(m.peso).coste_diente,coste_trituradora:TRITURADORA[k]}}
+export const clave=c=>[c.maquina,c.terreno,c.sistema,c.diseno,c.mina||c.pais,c.cazo,c.n,c.tallas?.[c.sistema]||'',c.sistema==='twinmet'?c.tallas?.inter||'':'',c.equipo?.id||'',c.equipo?.labio||'',c.equipo?.variante||'',c.equipo?.tipo||'',c.equipo?.adaptador||'',c.equipo?.accion||'',c.equipo?.brazo||'',c.equipo?.frontal||'',c.arranque||'Voladura',c.densidad,c.contenedor,c.maniobra,c.umbral,c.maquina==='cliente'?c.peso:''].map(x=>encodeURIComponent(x)).join('|')
 export const medida=c=>c.medidas?.[clave(c)]||{}
 export const minutos=c=>medida(c).min??SISTEMAS[c.sistema].min
 export const densidad=c=>c.densidad??TERRENOS[c.terreno].dens
 export const defecto={mina:'',relevo:35,medidas:{},densidad:TERRENOS.granito.dens,terreno:'granito',pais:'es',acc:5,sistema:'veemet',diseno:'EX',
-  objetivo:400000,...desdeMaquina('cat6015'),umbral:85,turno:8,clima:"",riesgoBase:70,riesgoSensor:5,tarifaSensor:0}
+  objetivo:400000,...desdeMaquina('cat6015'),umbral:85,turno:8,turnos:3,clima:"",riesgoBase:70,riesgoSensor:5,tarifaSensor:0}
 
 // ---- Cómo pasan las puntuaciones del catálogo a la física del modelo (S) ----
 export function diente(c){
@@ -159,7 +190,7 @@ export function diente(c){
   const vida=medida(c).vida??190*1.7**(abr-.75*T.abr)*(1+.004*c.peso**.8)          // horas hasta 100 % de desgaste
   const rotura=.0005*Math.max(0,T.imp-imp)**1.6+.00002*T.imp     // prob./h·diente de partirse
   const penF=.72+.1*pen-.06*Math.max(0,T.pen-pen)                // capacidad de penetración en nuevo
-  return {nombre,pen,abr,imp,vida,rotura,penF,coste:medida(c).precio??c.coste_diente*sys.prima,afilado:sys.afilado}
+  return {nombre,pen,abr,imp,vida,rotura,penF,min:minutos(c),coste:medida(c).precio??c.coste_diente*sys.prima,afilado:sys.afilado}
 }
 export function estado(c){
   return {t:0,ton:0,ciclos:0,cambios:0,dientes_cambiados:0,parado:0,desgaste:Array(c.n).fill(0),
@@ -199,7 +230,7 @@ export function paso(c,s,rand=Math.random,d=diente(c),rep=reparto(c.n)){
   }
   const inc=pr+pp
   if(inc>0){ // cada incidente: cambio no planificado de un diente
-    const min=minutos(c)+15
+    const min=d.min+15
     s.roturas+=pr;s.perdidos+=pp;s.trituradora+=pr*aTrit+pp*riesgoPerdida
     s.parado+=inc*min/60;s.t+=inc*min/60;s.coste_dientes+=inc*d.coste;s.lesiones+=inc*sys.riesgo*acc
     if(rand()<pr){ev.roto=true;ev.tri=rand()<aTrit}
@@ -211,7 +242,7 @@ export function paso(c,s,rand=Math.random,d=diente(c),rep=reparto(c.n)){
     muestra(s)
     // Se libera el frente para mantenimiento. Un camión parcial sale sin completar.
     if(s.contenedor>0){ev.parcial=s.contenedor;s.parciales++;s.contenedor=0}
-    const min=minutos(c)*c.n+6                 // aproximación, bloqueo y prueba
+    const min=d.min*c.n+6                 // aproximación, bloqueo y prueba
     s.parado+=min/60;s.t+=min/60;s.cambios++;s.dientes_cambiados+=c.n
     s.coste_dientes+=c.n*d.coste;s.lesiones+=c.n*sys.riesgo*acc
     if(rand()<pAccidente(c))ev.lesion=1
@@ -236,8 +267,9 @@ export function resumen(c,s){
   const uso=Math.min(1,Math.max(0,...s.desgaste)/c.umbral),sinGastar=(1-uso)*c.n*diente(c).coste
   const unidadesConsumidas=c.n*(s.cambios+uso)+s.perdidos+s.roturas
   const deteccion=conSensor(c),coste_sensor=deteccion?s.t*(c.tarifaSensor||0):0
-  const h=s.t||1e-9,dientes=Math.max(0,s.coste_dientes-sinGastar),coste=dientes+coste_sensor+s.t*c.coste_hora+s.trituradora*c.coste_trituradora
-  return {deteccion,coste_sensor,maniobras:s.maniobras,horas:s.t,ton:s.ton,th:s.ton/h,cambios:s.cambios,parado:s.parado,disponibilidad:(h-s.parado)/h,
+  const energia=consumo(c,s)
+  const h=s.t||1e-9,dientes=Math.max(0,s.coste_dientes-sinGastar),coste=energia.extra+dientes+coste_sensor+s.t*c.coste_hora+s.trituradora*c.coste_trituradora
+  return {energia,coste_energia:energia.extra,deteccion,coste_sensor,maniobras:s.maniobras,horas:s.t,ton:s.ton,th:s.ton/h,cambios:s.cambios,parado:s.parado,disponibilidad:(h-s.parado)/h,
     lesiones:s.lesiones,perdidos:s.perdidos,coste_dientes:dientes,coste_dientes_pagado:s.coste_dientes,unidadesConsumidas,roturas:s.roturas,trituradora:s.trituradora,coste,
     eur_t:s.ton?coste/s.ton:0,lesiones_millon:s.lesiones/Math.max(1,s.ton)*1e6,min_cambio:minutos(c)*c.n+6,espera:s.espera,activas:s.activas,viajes:s.contenedores+s.parciales+Number(s.contenedor>0),coste_maquina:s.t*c.coste_hora,coste_danos:s.trituradora*c.coste_trituradora}
 }
@@ -288,7 +320,7 @@ export function proyectar(c,limiteHoras){
 // Primero los adecuados al terreno (sin advertencias) por €/t; después el resto, también por €/t.
 export function comparar(c){
   const out=[]
-  for(const sistema of sistemasPara(c.peso))for(const diseno of disenosPara(sistema,c.peso)){
+  for(const sistema of sistemasPara(c.peso,c))for(const diseno of disenosPara(sistema,c.peso,c)){
     const cc={...c,sistema,diseno},r=proyectar(cc),d=diente(cc),avisos=advertencias(c,sistema,diseno)
     out.push({sistema,diseno,d,...r,adecuado:!avisos.length,avisos})
   }
@@ -310,13 +342,23 @@ export function advertencias(c,sistema=c.sistema,diseno=c.diseno){
   if(T.abr-a>=1.5)out.push(`Poca resistencia a la abrasión (${a} de ${T.abr}): se gastará muy rápido`)
   if(T.imp-i>=1.5)out.push(`Resistencia al impacto insuficiente (${i} de ${T.imp}): riesgo alto de rotura`)
   const S=SISTEMAS[sistema];if(c.peso<S.rango[0]||c.peso>S.rango[1])out.push(`${S.nombre} es para máquinas de ${S.rango[0]}–${S.rango[1]} t, no de ${c.peso} t`)
-  else if(sistema==='twinmet'&&!disenosPara(sistema,c.peso).includes(diseno)){const t=tallaTwinmet(c.peso)
+  else if(!sistemasPara(c.peso,c).includes(sistema))out.push('Familia fuera del catálogo de aplicación seleccionado.')
+  else if(sistema==='twinmet'&&!disenosPara(sistema,c.peso,c).includes(diseno)){const t=tallaTwinmet(c.peso,c)
     out.push(`TWINMET ${D[0]} (${diseno}) no se fabrica en la talla ${t} (máquina de ${c.peso} t): en ${t} hay ${DISENOS_TALLA[t].join(', ')}`)}
+  else if(!disenosPara(sistema,c.peso,c).includes(diseno))out.push('Perfil fuera de la aplicación o talla seleccionada')
+  if(sistema==='twinmet'&&c.equipo?.forma==='Placa laminada'){
+   const t=tallaTwinmet(c.peso,c),esp=c.equipo.espesor
+   if(!['TM1','TM3'].includes(t)||esp&&!(t==='TM1'?[140]:[140,160]).includes(esp))out.push('Montaje laminado fuera de la guía TM1 de 140 mm o TM3/2 de 140 y 160 mm.')
+  }
+  if(c.equipo?.volvo&&c.densidad>c.equipo.densidadMax)out.push('Revisa el cazo para la nueva densidad en la tabla Volvo.')
+  if(c.equipo?.getOEM&&c.densidad>1.8)out.push('Densidad superior a los 1,8 t/m³ de la ficha Komatsu seleccionada.')
   return out
 }
 
 // ---- v14 · Fuentes consultadas en la web para contrastar los supuestos (W) ----
 export const FUENTES_WEB=[
+ ['Competencia','Cat Advansys · excavadoras hidráulicas 311–390',RIVALES.advansys.url],
+ ['Competencia','Nemisys fundido · ESCO P3025MIN',RIVALES.nemicast.url],['Competencia','Nemisys placa · ESCO P3053MIN',RIVALES.nemiplaca.url],
  ['Competencia','Bradken Zenith Plate Lip · EP, EPL y EHD, 2 min por punta (abril de 2024)',RIVALES.zenith.url],
  ['Competencia','ESCO Ultralok · perfiles para excavadoras de 6 a 75 t',RIVALES.ultralok.url],
  ['Tiempo de cambio','Bradken Zenith: 1 min por diente frente a 11 min de media con dientes de 1.ª generación','https://www.australianmining.com.au/the-zenith-of-ground-engaging-tools/'],
