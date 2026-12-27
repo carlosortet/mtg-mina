@@ -6,7 +6,7 @@
 <title>MTG Mina · Simulador de dientes</title>
 <meta name="theme-color" content="#202020">
 <link rel="icon" href="img/mtg-logo-mob.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=63998b152f82">
+<link rel="stylesheet" href="style.css?v=fb80cef4aab7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -42,15 +42,16 @@
     </div>
     <aside id="sitio" aria-live="polite"></aside>
    </div>
-   <div class="climaConfig"><label>Condiciones de campaña <select id="clima"><option value="">Media del país</option></select></label><small>Escenario constante o media simulada. Elige según los partes del frente.</small></div>
+   <div class="climaConfig"><div class="climaCab"><b id="climaLbl">Condiciones de campaña</b><small>Media del país o un tiempo constante. Elige según los partes del frente. El ritmo indica la producción relativa.</small></div><select id="clima" hidden aria-hidden="true" tabindex="-1"><option value="">Media del país</option></select><div id="climaChips" class="climaChips" role="radiogroup" aria-labelledby="climaLbl"></div></div>
    <div class="actions"><span id="resSitio"></span><button class="go next" data-step="2">Elegir material</button></div>
   </div>
   <div class="paso" id="p2" hidden>
    <h2 tabindex="-1">Material del frente</h2>
    <p class="lead" id="materialInfo"></p>
-   <div class="tec"><label>Arranque del material <select id="arranque"><option value="Excavación directa">Excavación directa</option><option value="Voladura">Voladura</option><option value="Escarificado">Escarificado</option><option value="Reexcavación">Reexcavación</option></select></label> · Contexto del ensayo. Ajusta la densidad al material suelto.</div><div id="terreno" class="cartas terr" role="radiogroup" aria-label="Tipo de terreno"></div>
-   <div class="bloque"><div><h3 id="materialTit"></h3><p id="terrenoNota"></p></div>
-    <label>Densidad suelta <output id="densOut"></output><input id="densidad" type="range" min="0.6" max="3.6" step=".05"><small>Material ya excavado, en t/m³</small></label>
+   <div class="arranqueBox"><div class="arrCab"><h3 id="arrLbl">¿Cómo se arranca el material?</h3><small>Contexto del ensayo: se anota en el plan y en el informe, pero no cambia el cálculo. Ajusta abajo la densidad al material ya suelto.</small></div><select id="arranque" hidden aria-hidden="true" tabindex="-1"><option value="Excavación directa">Excavación directa</option><option value="Voladura">Voladura</option><option value="Escarificado">Escarificado</option><option value="Reexcavación">Reexcavación</option></select><div id="arranqueCards" class="arrCards" role="radiogroup" aria-labelledby="arrLbl"></div></div><div id="terreno" class="cartas terr" role="radiogroup" aria-label="Tipo de terreno"></div><details class="credMat"><summary>Créditos de las fotos de material</summary><p id="credMat"></p></details>
+   <div class="bloque densBox"><div class="densIzq"><h3 id="materialTit"></h3><p id="terrenoNota"></p>
+    <label class="densLbl">Densidad suelta <output id="densOut"></output><input id="densidad" type="range" min="0.6" max="3.6" step=".05" aria-describedby="densAyuda"></label><div id="densEscala"></div><small id="densAyuda" class="densAyuda">Material ya excavado, en t/m³. ▼ marca el valor típico del material elegido.</small></div>
+    <div id="densViz" class="densViz" aria-live="polite"></div>
    </div>
    <div class="actions"><button class="back" data-step="1">País</button><button class="go next" data-step="3">Definir objetivo</button></div>
   </div>
@@ -62,14 +63,20 @@
       <span class="error" id="error-objetivo" role="alert"></span>
       <div id="atajos"></div>
     </div><div id="volumen"></div></div>
+    <div id="tonViz" class="tonViz" aria-live="polite"></div>
     <div class="actions"><button class="back" data-step="2">Material</button><button class="go next" data-step="4">Elegir máquina</button></div>
   </div>
   <div class="paso" id="p4" hidden>
     <h2 tabindex="-1">Elige tu excavadora</h2>
     <p class="lead" id="resMaq"></p>
     <details class="tec" id="taller"><summary>Mi cazo y mi flota · <span id="tallerResumen"></span></summary><button data-step="1" class="back">País</button><div id="boxTaller"></div></details><div class="ordenFlota"><label>Ordenar por <select id="ordenMaq"><option value="peso">Peso operativo</option><option value="th">Mayor producción</option><option value="coste">Menor coste de máquina por tonelada</option></select></label><small>Coste nominal sin dientes, paradas ni transporte</small></div>
-    <details class="ajusteEquipo" id="ajusteEquipo">
+    <div class="maqs">
+      <div id="maquinas" class="maqgrid" role="radiogroup" aria-label="Excavadora"></div>
+      <div id="fichaMaq" class="fichamaq"></div>
+    </div>
+    <details class="ajusteEquipo" id="ajusteEquipo" open>
       <summary>Acoplamiento con el camión <span id="estadoCarga"></span></summary>
+      <div id="acopleViz" class="acopleViz" aria-live="polite"></div>
       <div class="camposEquipo">
         <label>Carga neta máxima por palada (t)<input id="limiteCarga" type="number" step=".0001" min="0" max="200" required><span id="error-limiteCarga" class="error"></span><small>0 omite el límite. Confirma la carga autorizada con el equipo instalado.</small></label>
         <label>Maniobra adicional por ciclo <output id="maniobraOut"></output><input id="maniobra" type="range" min="0" max="60" step="1"><small>Tiempo extra de giro o posicionamiento, sin desgaste de corte.</small></label>
@@ -77,16 +84,13 @@
       </div>
       <small>Al cambiar de excavadora se restablecen estos ajustes.</small>
     </details>
-    <div class="maqs">
-      <div id="maquinas" class="maqgrid" role="radiogroup" aria-label="Excavadora"></div>
-      <div id="fichaMaq" class="fichamaq"></div>
-    </div>
     <div class="actions"><button class="back" data-step="3">Objetivo</button><button class="go next" data-step="5">Elegir fijación</button></div>
   </div>
   <div class="paso" id="p5" hidden>
     <h2 tabindex="-1">Elige el sistema de fijación</h2>
     <p class="lead" id="sistemaNota"></p>
     <div id="sistema" class="seg" role="radiogroup" aria-label="Sistema de fijación"></div>
+    <div id="montajeViz" class="montajeViz" aria-label="Cómo se monta y desmonta"></div>
     <div id="tallas" class="tec"></div><section class="sensor" aria-labelledby="titSensor">
       <div class="sensorBar"><h3 id="titSensor">Detección de desprendimientos</h3><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></div>
       <div class="puntosSensor" id="compatSensor">
@@ -134,6 +138,7 @@
   <div class="paso" id="p7" hidden>
     <h2 tabindex="-1">Plan de simulación</h2>
     <p id="planInfo" class="lead"></p>
+    <div id="planHero" class="planHero"></div>
     <div id="estadoPlan" class="callout"></div><details class="tec" id="energia"><summary>Energía · <span id="resEnergia"></span></summary><div id="energiaPanel"></div></details><div class="planrow">
       <label>Duración máxima <select id="horizonte"><option value="0">Hasta cumplir el objetivo</option><option value="7">1 semana</option><option value="14">2 semanas</option><option value="30">1 mes</option><option value="91">3 meses</option><option value="182">6 meses</option></select></label>
       <label>Velocidad de simulación <select id="vel0"></select></label>
@@ -210,11 +215,11 @@
     <svg id="dHist" viewBox="0 0 340 160" role="img" aria-label="Historia del desgaste máximo y cambios"></svg>
     <input type="range" id="cursorHist" aria-label="Inspeccionar historial de desgaste" min="0" max="100" value="100"><div id="lectura"></div><div id="bandas"></div><div id="desgasteTxt"></div>
    </div>
-   <div class="registro">
+  </aside>
+  <div class="registro">
     <h3>Registro</h3>
     <ol id="log"></ol>
-   </div>
-  </aside>
+  </div>
   <div class="actions"><button class="back" data-step="7">Revisar plan</button><button class="pin">Fijar actual como A</button><button class="go next compare">Comparar A/B</button></div>
 </main>
 <section id="comparar" class="wrap" hidden>
@@ -249,6 +254,6 @@
   <h2 id="confirmTit">Revisa los avisos</h2><div id="avisos"></div>
   <div class="actions"><button id="corregir" autofocus>Revisar diente</button><button id="aceptar" class="go">Simular igualmente</button></div>
 </dialog>
-<script type="module" src="app.js?v=63998b152f82"></script>
+<script type="module" src="app.js?v=fb80cef4aab7"></script>
 </body>
 </html>

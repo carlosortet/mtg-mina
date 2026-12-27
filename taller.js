@@ -1,6 +1,7 @@
-import {MAQUINAS,desdeMaquina,sistemasPara,disenosPara,SISTEMAS,tallasTM,tallaTwinmet,estadoSensor,insightsCompatible,origenPAI,clave} from './model.js?v=63998b152f82'
-import {rango,cargaNeta,aptitud} from './operacion.js?v=63998b152f82'
-import {referencia,funcion} from './contrato.js?v=63998b152f82'
+import {MAQUINAS,desdeMaquina,sistemasPara,disenosPara,SISTEMAS,tallasTM,tallaTwinmet,estadoSensor,insightsCompatible,origenPAI,clave} from './model.js?v=fb80cef4aab7'
+import {rango,cargaNeta,aptitud} from './operacion.js?v=fb80cef4aab7'
+import {referencia,funcion} from './contrato.js?v=fb80cef4aab7'
+import {montajeSVG,PASOS_MONTAJE,guiaTalla,BP,bpDefs,cota} from './plano.js?v=fb80cef4aab7'
 export const esc=x=>String(x??'').replace(/[<>"'&]/g,k=>'&#'+k.charCodeAt(0)+';')
 export const f=(v,d=2)=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:d})
 export const $=k=>document.getElementById(k)
@@ -89,7 +90,7 @@ export function taller(c,cambia,elegir,actual,instala){
  $('tallerResumen').textContent=(e.id||m.nombre)+' · '+(e.tipo||'Mi cazo')+' · '+f(c.cazo)+' m³ · '+(a.length?'Validación pendiente':'Carga declarada verificada')
  $('boxTaller').innerHTML=`<div class="barraTec"><button type="button" id="crearMaq">Añadir máquina</button><select aria-label="Fichas locales" id="fichas"><option value="">Recuperar por ID local</option>${fleet.map((x,i)=>`<option value="${i}">${esc(x.equipo.id)}</option>`).join('')}</select><label class="archivo">Foto de placa<input type="file" id="placaLocal" accept="image/jpeg,image/png,image/webp"></label></div>
  <img id="prePlaca" alt="Placa del equipo" ${fotoURL?'src="'+fotoURL+'"':'hidden'}><p>La foto solo se previsualiza en este dispositivo. Las fichas se guardan en este navegador al pulsar Guardar. Las ofertas y las medidas privadas quedan fuera del enlace.</p>
- <form id="nuevaMaq" hidden><h4>Máquina del cliente</h4>${inputs({clase:'mineria'},custom)}<p>Importa un JSON con los mismos campos. <button type="button" id="plantilla">Descargar ejemplo</button></p><input type="file" id="jsonMaq" accept=".json?v=63998b152f82"> ${submit('Incorporar máquina')}</form>
+ <form id="nuevaMaq" hidden><h4>Máquina del cliente</h4>${inputs({clase:'mineria'},custom)}<p>Importa un JSON con los mismos campos. <button type="button" id="plantilla">Descargar ejemplo</button></p><input type="file" id="jsonMaq" accept=".json?v=fb80cef4aab7"> ${submit('Incorporar máquina')}</form>
  ${variantes[c.maquina]?`<div class="barraTec">${variantes[c.maquina].map(([x,v,a,n],i)=>`<button data-oem="${i}">${x==='retro'?'Retro':'Frontal'} · ${v} m³ · ${a} mm · ${n} dientes</button>`).join('')}<a target="_blank" rel="noopener" href="${m.ficha}">Komatsu PDF ↗</a></div><p>Paquete Heavy Duty · Hensley ${variantes[c.maquina][0][8]} · máximo 1,8 t/m³. Usar otra familia requiere comprobar la adaptación. La altura publicada es máxima.</p>`:''}
  ${c.maquina==='ec750'?'<div id="guiaVolvo"></div>':''}
  <form id="formEquipo"><h4>01 · Equipo instalado</h4>${inputs({...base,a:actual},[...equipoCampos.slice(0,8),['a','Punta instalada · oferta A',codigos]])}
@@ -182,31 +183,90 @@ export function ajuste(c,cambia){
   if(x.name==='inter')cambia({tallas:{...c.tallas,inter:x.value},mfs:''})
   if(x.name==='talla')cambia({tallas:{...c.tallas,[s]:x.value.trim(),...(s==='twinmet'?{inter:''}:{})},mfs:''})
  }
+ $('tallas').insertAdjacentHTML('beforeend',guiaTalla({sistema:s,peso:c.peso,talla:t,sugerida:s==='twinmet'?tm:null,nombre:SISTEMAS[s].nombre,maquina:MAQUINAS[c.maquina]?.nombre||'tu máquina'}))
+ $('tallas').onclick=ev=>{const b=ev.target.closest('.usaTalla');if(!b)return
+  cambia({tallas:{...c.tallas,[s]:b.dataset.talla,...(s==='twinmet'?{inter:''}:{})},mfs:''})}
+ montaje(c)
+}
+let abierto=false,secuencia=0
+function montaje(c){
+ const d=$('montajeViz');if(!d)return
+ const s=c.sistema,pasos=PASOS_MONTAJE(s),sen=['veemet','twinmet'].includes(s)
+ const lista=(k,t)=>`<div class="mjPasos${(k==='desmontar')===abierto?' activo':''}"><h4>${t}</h4><ol>${pasos[k].map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol></div>`
+ d.innerHTML=`<div class="mjCab"><div><h3>Así se monta y se desmonta</h3><p>Pulsa <b>Desmontar</b> para ver qué pieza sale primero y qué queda en el cazo.</p></div>
+ <div class="mjBtns" role="group" aria-label="Estado del esquema"><button type="button" data-mj="montado" aria-pressed="${!abierto}">Montado</button><button type="button" data-mj="abierto" aria-pressed="${abierto}">Desmontar</button><button type="button" data-mj="play">▶ Ver secuencia</button></div></div>
+ <figure class="mjFig">${montajeSVG('mj',{sistema:s,nombre:SISTEMAS[s].nombre,diseno:c.diseno,talla:c.tallas[s],sensor:sen&&insightsCompatible(c)})}</figure>
+ <div class="mjLado">${lista('desmontar','Desmontar · cambio de punta')}${lista('montar','Montar · punta nueva')}</div>
+ <small>Esquema conceptual sin escala. Sigue siempre el manual de ${esc(SISTEMAS[s].nombre)} y el procedimiento de seguridad de la mina.</small>`
+ const svg=d.querySelector('svg');svg.classList.toggle('abierto',abierto)
+ const pon=v=>{abierto=v;svg.classList.toggle('abierto',v);d.querySelectorAll('[data-mj]').forEach(b=>b.dataset.mj!=='play'&&b.setAttribute('aria-pressed',String((b.dataset.mj==='abierto')===v)));d.querySelectorAll('.mjPasos').forEach((x,i)=>x.classList.toggle('activo',(i===0)===v))}
+ d.onclick=ev=>{const b=ev.target.closest('[data-mj]');if(!b)return
+  if(b.dataset.mj==='play'){const id=++secuencia;pon(true);setTimeout(()=>{if(id===secuencia)pon(false)},2600)}
+  else{secuencia++;pon(b.dataset.mj==='abierto')}}
 }
 function corte(c,w){
  const e=c.equipo,t=referencia(c),sep=vista==='Despiece',med=vista==='Desgaste',sensor=vista==='Sensor'
  const triple=!!t.inter,port=triple?138:210,gap=sep?75:0
  const base=port+(triple?123:0)+gap*(triple?2:1)
  const p=med&&w.nuevo&&w.medido!=null?w.medido/w.nuevo:1,lim=med&&w.nuevo&&w.limite!=null?w.limite/w.nuevo:0
- const pin=x=>`<g transform="translate(${x} ${sep?-64:0})"><rect y="72" width="13" height="92" rx="4" fill="#c52646" stroke="#741236"/><path d="M-3 84h19" stroke="#fdd79e" stroke-width="7"/></g>`
+ const L=BP.linea,P='ct'
+ const pin=x=>`<g transform="translate(${x} ${sep?-64:0})" stroke="${BP.ambar}" stroke-width="1.4"><rect y="72" width="13" height="92" rx="4" fill="url(#${P}ha)"/><path d="M-3 84h19" stroke-width="3"/><path d="M6.5 72V48" stroke="${BP.tenue}" stroke-width=".8" stroke-dasharray="3 2"/></g>`
  const nombrePin={comet:'Retenedor elastomérico',veemet:'Encaje en V',starmet:'Autoapriete',ultralok:'Cierre integrado',advansys:'CapSure',nemicast:'Cierre integral',nemiplaca:'Adaptador soldable',zenith:'Nariz hexagonal',martillo:'Pasador convencional',twinmet:'TWINMET'}[c.sistema]
  const twin=['W','T','DS'].includes(c.diseno),wide=funcion(c.diseno)==='Abrasión'
- const tip=(ratio,fill,stroke,dash='')=>`<path d="M${base} 77h64L${base+84+125*ratio} ${twin?85:wide?102:114} ${twin?'l-49 32 49 32':'V'+(wide?135:122)} L${base+64} 159H${base}l8-21 62-13v-14l-62-13Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="${dash}"/>`
- const label=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#244158" font-size="15" font-weight="700">${esc(s)}</text>`
+ const tipD=ratio=>`M${base} 77h64L${base+84+125*ratio} ${twin?85:wide?102:114} ${twin?'l-49 32 49 32':'V'+(wide?135:122)} L${base+64} 159H${base}l8-21 62-13v-14l-62-13Z`
+ const tip=(ratio,fill,stroke,dash='',sw=1.8)=>`<path d="${tipD(ratio)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`
+ const label=(x,y,s,col=L)=>`<text x="${x}" y="${y}" text-anchor="middle" class="bpT" style="fill:${col}">${esc(String(s).toUpperCase())}</text>`
  const fund=c.sistema==='nemicast'||c.sistema!=='nemiplaca'&&e.forma==='Fundido'
- return `<svg viewBox="0 0 640 215" role="img" aria-label="Corte del labio y la punta"><defs><pattern id="quad" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#dce6eb" fill="none"/></pattern></defs><rect width="640" height="215" fill="url(#quad)"/>
- <g stroke="#243746" stroke-width="2"><path d="M10 73H91L116 99V160H10Z" fill="#465f71"/>
- <path d="M${fund?87:50} 65H${port}l75 46v14l-75 45H${fund?87:50}V146H101V91H${fund?87:50}Z" fill="#87acc1"/>
- ${c.sistema==='veemet'?`<path d="M${port-16} 89l80 28-80 28" stroke="#ad0031" stroke-width="4" fill="none"/>`:''}
- ${['advansys','ultralok','nemicast','nemiplaca'].includes(c.sistema)?`<path d="M${base+8} 66h47v16h-47Z" fill="#087989"/>`:''}
- ${e.protecciones?'<path d="M52 49h91l8 13H52Z" fill="#e1ae44"/>':''}
- ${triple?`<path d="M${port+gap} 73h123l71 38v14l-71 38h-123l75-38v-14Z" fill="#6ba79c"/>${pin(port+gap+27)}`:''}
- ${med?tip(1,'#c7d7e5','#184461','6 4'):''}${tip(p,'#e0ad52','#70441c')}${lim?tip(lim,'none','#b40032','4 3'):''}
- ${c.sistema==='zenith'||c.sistema==='comet'?`<circle cx="${base+33}" cy="117" r="13" fill="#ad2c45"/>`:pin(base+33)}
- ${sensor&&insightsCompatible(c)?`<circle cx="${base+58}" cy="118" r="7" fill="#08eac5"/><path d="M${base+58} 110V40h82" fill="none" stroke="#008374"/>`:''}</g>
- ${label(42,193,'Labio')}${label(port-12,193,'Nariz')}${triple?label(port+gap+67,193,t.inter):''}${label(base+125,193,t.codigo||c.diseno)}
- ${label(320,26,sensor?'MFS · '+estadoSensor(c).split(' ')[0]:med?'Nuevo / medido / límite':nombrePin)}
+ const fin=base+84+125*p
+ return `<svg class="bpCorte" viewBox="0 0 640 235" role="img" aria-label="Corte del labio y la punta">${bpDefs(P)}<rect width="640" height="235" fill="${BP.fondo}"/><rect width="640" height="235" fill="url(#${P}g)"/>
+ <path d="M4 118H636" stroke="${BP.tenue}" stroke-width=".7" stroke-dasharray="18 3 2 3"/>
+ <g stroke="${L}" stroke-width="1.5" stroke-linejoin="round"><path d="M10 73H91L116 99V160H10Z" fill="url(#${P}hx)"/>
+ ${[24,44,64].map(x=>`<circle cx="${x}" cy="116" r="2.2" fill="none" stroke-width=".9"/>`).join('')}
+ <path d="M${fund?87:50} 65H${port}l75 46v14l-75 45H${fund?87:50}V146H101V91H${fund?87:50}Z" fill="url(#${P}h135)"/>
+ <path d="M${port-58} 82L${port+75} 111v14L${port-58} 154" fill="url(#${P}dd)" stroke="${BP.cian}" stroke-width="1.2"/>
+ ${c.sistema==='veemet'?`<path d="M${port-16} 89l80 28-80 28" stroke="${BP.rojo}" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>`:''}
+ ${['advansys','ultralok','nemicast','nemiplaca'].includes(c.sistema)?`<path d="M${base+8} 66h47v16h-47Z" fill="url(#${P}hc)" stroke="${BP.cian}"/>`:''}
+ ${e.protecciones?`<path d="M52 49h91l8 13H52Z" fill="url(#${P}ha)" stroke="${BP.ambar}"/>`:''}
+ ${triple?`<path d="M${port+gap} 73h123l71 38v14l-71 38h-123l75-38v-14Z" fill="url(#${P}h45)" stroke="${BP.cian}"/>${pin(port+gap+27)}`:''}</g>
+ ${med?tip(1,'none',L,'6 4',1.2):''}${tip(p,BP.fondo,BP.rojo)}${tip(p,`url(#${P}hr)`,BP.rojo)}
+ <path d="M${base+70} 80L${base+70+(fin-base-70)*.8} ${twin?88:wide?104:114}" stroke="${BP.rojo}" stroke-width=".8" stroke-dasharray="4 3" fill="none"/>
+ ${lim?tip(lim,'none',BP.ambar,'4 3',1.6):''}
+ ${c.sistema==='zenith'||c.sistema==='comet'?`<circle cx="${base+33}" cy="117" r="13" fill="url(#${P}ha)" stroke="${BP.ambar}" stroke-width="1.4"/>`:pin(base+33)}
+ ${sensor&&insightsCompatible(c)?`<circle cx="${base+58}" cy="118" r="7" fill="url(#${P}dc)" stroke="${BP.cian}" stroke-width="2"/><path d="M${base+58} 110V40h82" fill="none" stroke="${BP.cian}" stroke-dasharray="4 3"/>`:''}
+ ${med&&w.nuevo?cota(P,base,178,base+209,178,'NUEVO '+w.nuevo+' mm',-5)+(w.medido!=null?cota(P,base,196,fin,196,'MEDIDO '+w.medido+' mm',-5):''):cota(P,base,178,base+209,178,'PUNTA',-5)}
+ ${label(42,222,'Labio')}${label(port-12,222,'Nariz',BP.cian)}${triple?label(port+gap+67,222,t.inter):''}${label(Math.min(560,base+125),222,t.codigo||c.diseno,BP.rojo)}
+ ${label(150,26,sensor?'MFS · '+estadoSensor(c).split(' ')[0]:med?'Nuevo / medido / límite':nombrePin)}
+ <g transform="translate(470 8)"><rect width="162" height="34" fill="${BP.fondo}" stroke="${L}"/><path d="M0 17H162" stroke="${BP.tenue}" stroke-width=".6"/><text x="6" y="13" class="bpT bpS">${esc(SISTEMAS[c.sistema].nombre)} · ${esc(c.diseno)} · ${esc(vista.toUpperCase())}</text><text x="6" y="29" class="bpT bpS">CORTE A-A · SIN ESCALA</text></g>
  </svg>`
+}
+
+const ejemplo=(c,ref)=>({codigo:ref.codigo||`${SISTEMAS[c.sistema].nombre} ${c.diseno}${c.tallas[c.sistema]?'-'+c.tallas[c.sistema]:''}`,adaptador:c.equipo.adaptador||'ADP-'+(c.tallas[c.sistema]||'30')+'C',lote:'L2412-018',nuevo:300,medido:228,limite:170})
+function miniDesgaste(w){
+ const n=w.nuevo>0?w.nuevo:300,m=w.medido!=null&&w.nuevo>0?w.medido:null,l=w.limite!=null&&w.nuevo>0?w.limite:null,X=v=>40+Math.max(0,Math.min(1.05,v/n))*190
+ const tipP=x=>`M40 26H70L${x} 44V52L70 70H40Z`,est=m==null||l==null?'':m<=l?'Cambiar ya':`Quedan ${f(m-l)} mm`
+ return `<svg class="rpMini" viewBox="0 0 260 112" role="img" aria-label="Cómo medir la punta">${bpDefs('rp')}<rect width="260" height="112" rx="6" fill="${BP.fondo}"/><rect width="260" height="112" rx="6" fill="url(#rpg)"/>
+ <path d="M8 30H40V66H8Z" fill="url(#rph135)" stroke="${BP.linea}"/><path d="M40 18V104" stroke="${BP.linea}" stroke-width="1.2" stroke-dasharray="4 2"/>
+ <path d="${tipP(X(n))}" fill="none" stroke="${BP.linea}" stroke-dasharray="5 3"/>
+ ${m!=null?`<path d="${tipP(X(m))}" fill="url(#rphr)" stroke="${BP.rojo}" stroke-width="1.5"/>`:''}
+ ${l!=null?`<path d="M${X(l)} 18V74" stroke="${BP.ambar}" stroke-width="1.6" stroke-dasharray="4 2"/><text x="${X(l)}" y="14" text-anchor="middle" class="bpT bpS" style="fill:${BP.ambar}">RETIRADA</text>`:''}
+ ${cota('rp',40,82,X(n),82,'NUEVO'+(w.nuevo>0?' '+w.nuevo:''),-3)}${m!=null?cota('rp',40,100,X(m),100,'MEDIDO '+m,-3):''}
+ <text x="252" y="56" text-anchor="end" class="bpT" style="fill:${m!=null&&l!=null&&m<=l?BP.rojo:BP.cian}">${est}</text>
+ <text x="12" y="104" class="bpT bpS" transform="rotate(-90 12 104)">REF.</text></svg>`
+}
+const AYUDA={
+ codigo:['Referencia de la punta','Código grabado en la punta montada en esta posición, o el de la factura.','Ej. punta U de tu talla'],
+ adaptador:['Adaptador de la posición','Código del adaptador soldado o fundido en el labio, bajo la punta.','Ej. ADP-30C'],
+ lote:['Lote','Número de colada o lote de la caja. Sirve para rastrear una pieza defectuosa.','Ej. L2412-018'],
+ nuevo:['Longitud nueva','Longitud de la punta sin estrenar, desde la referencia (borde del adaptador) hasta la punta. Viene en la ficha de la pieza.','Ej. 300'],
+ medido:['Longitud medida hoy','Mide desde la misma referencia hasta la punta gastada, con cinta o calibre.','Ej. 228'],
+ limite:['Longitud de retirada','Por debajo de este valor hay que cambiar la punta para no dañar el adaptador. Lo indica el fabricante.','Ej. 170'],
+}
+function formPosicion(c,w,ref){
+ const campo=(k,tipo)=>{const [t,ayuda,ej]=AYUDA[k],v=w[k];return `<label class="rpCampo" data-tip="${esc(ayuda)}"><span>${t} <i aria-hidden="true">?</i></span><input name="${k}" type="${tipo}" ${tipo==='number'?'min="0" max="5000" step="any" inputmode="decimal"':'maxlength="120"'} value="${esc(v)}" placeholder="${esc(k==='codigo'&&ref.codigo?'Ej. '+ref.codigo:ej)}" title="${esc(ayuda)}" aria-description="${esc(ayuda)}"><small>${esc(ayuda.split('.')[0])}.</small></label>`}
+ return `<form class="refPos" novalidate><div class="rpCab"><div><h4>Ficha de la posición ${pos}</h4><p>Anota qué pieza hay montada y cuánto se ha gastado. Pasa el ratón por cada campo para ver qué poner. Todo es opcional.</p></div><button type="button" class="rpEjemplo">Rellenar con un ejemplo</button></div>
+ <div class="rpGrid"><fieldset><legend><b>1</b> ¿Qué pieza hay?</legend>${campo('codigo','text')}${campo('adaptador','text')}${campo('lote','text')}</fieldset>
+ <fieldset><legend><b>2</b> ¿Cuánto se ha gastado? · mm</legend><div class="rpMed">${miniDesgaste(w)}<div class="rpNums">${campo('nuevo','number')}${campo('medido','number')}${campo('limite','number')}</div></div></fieldset></div>
+ ${submit('Registrar posición')}</form>`
 }
 export function despiece(c,i){
  pos=Math.min(i||pos,c.n)
@@ -220,11 +280,14 @@ export function despiece(c,i){
  ${ref.serie?`<p>${tallaTwinmet(c.peso,c)} → ${ref.inter?ref.inter+' → ':''}TM${ref.serie} · ${ref.inter?'3 piezas · 2 cierres':'2 piezas · 1 cierre'}<br>${ref.pasador} · ${ref.ret}${ref.segundo?'<br>'+ref.segundo+' · '+ref.ret2:''}</p>`:''}
  </div><div><div class="barraTec">${['Montado','Despiece','Desgaste','Sensor'].map(x=>`<button data-corte="${x}" aria-pressed="${x===vista}">${x}</button>`).join('')}</div>${corte(c,w)}
  <p>${vista==='Sensor'?sensor+' · Alerta solo por pérdida completa. Posición ilustrativa.':vista==='Desgaste'?w.nuevo&&w.medido!=null&&w.limite!=null?`Nuevo ${w.nuevo} · Medido ${w.medido} · Retirada ${w.limite} mm · ${w.medido<=w.limite?'Límite alcanzado':'Margen '+f(w.medido-w.limite)+' mm'}`:'Introduce tres longitudes desde la misma referencia para superponerlas.':'Esquema funcional sin escala. Confirma los códigos y cierres con el manual de cada variante.'}</p></div></div>
- <form><div class="rej">${campos(w,[['codigo','Referencia por posición',txt],['adaptador','Adaptador de posición',txt],['lote','Lote',txt],['nuevo','Nuevo · mm'],['medido','Medido · mm'],['limite','Retirada · mm']])}</div>${submit('Registrar posición')}</form>`
+ ${formPosicion(c,w,ref)}`
  d.onclick=ev=>{const b=ev.target.closest('button');if(!b)return
  if(b.dataset.corte){vista=b.dataset.corte;despiece(c)}
  if(b.dataset.pos)despiece(c,+b.dataset.pos)}
- d.querySelector('form').onsubmit=ev=>{
+ const fm=d.querySelector('form'),mini=()=>{const x=leer(fm);fm.querySelector('.rpMini').outerHTML=miniDesgaste(x)}
+ fm.oninput=mini
+ fm.querySelector('.rpEjemplo').onclick=()=>{const ej=ejemplo(c,ref);for(const k in ej)if(fm.elements[k])fm.elements[k].value=ej[k];mini();fm.querySelector('output').textContent='Ejemplo cargado: pulsa «Registrar posición» para verlo en el corte.'}
+ fm.onsubmit=ev=>{
   ev.preventDefault();const w=leer(ev.target)
   if([w.nuevo,w.medido,w.limite].some(v=>v!=null)&&!(w.nuevo>w.limite&&w.medido<=w.nuevo))return fail(ev.target,'Revisa las tres longitudes y el límite.')
   registros.set(clave(c)+'#'+pos,w);vista='Desgaste';despiece(c)

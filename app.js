@@ -1,19 +1,22 @@
-import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=63998b152f82'
-import {funcion,referencia} from './contrato.js?v=63998b152f82'
-import {compras,evaluacion,desglose} from './compras.js?v=63998b152f82'
-import {jornada,aptitud} from './operacion.js?v=63998b152f82'
-import {estadoSensor,origenPAI} from './model.js?v=63998b152f82'
-import {iniciaIdiomas,traducir} from './idiomas.js?v=63998b152f82'
-import {motores} from './flota.js?v=63998b152f82'
-import {perspectiva} from './perfiles.js?v=63998b152f82'
-import {fotoLugar,estadistica} from './fotos.js?v=63998b152f82'
-import {preguntas} from './faq.js?v=63998b152f82'
-import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=63998b152f82'
-import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=63998b152f82'
-import {RIVALES,criterio} from './competencia.js?v=63998b152f82'
-import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=63998b152f82'
-import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=63998b152f82'
-import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=63998b152f82'
+import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=fb80cef4aab7'
+import {funcion,referencia} from './contrato.js?v=fb80cef4aab7'
+import {compras,evaluacion,desglose} from './compras.js?v=fb80cef4aab7'
+import {jornada,aptitud} from './operacion.js?v=fb80cef4aab7'
+import {estadoSensor,origenPAI} from './model.js?v=fb80cef4aab7'
+import {iniciaIdiomas,traducir} from './idiomas.js?v=fb80cef4aab7'
+import {motores} from './flota.js?v=fb80cef4aab7'
+import {perspectiva} from './perfiles.js?v=fb80cef4aab7'
+import {fotoLugar,estadistica} from './fotos.js?v=fb80cef4aab7'
+import {preguntas} from './faq.js?v=fb80cef4aab7'
+import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=fb80cef4aab7'
+import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=fb80cef4aab7'
+import {RIVALES,criterio} from './competencia.js?v=fb80cef4aab7'
+import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=fb80cef4aab7'
+import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=fb80cef4aab7'
+import {iconoClima,ARRANQUE,iconoArranque,escalaDensidad,fichaDensidad,vistaToneladas,vistaAcople,CRED_MAT,COLOR_MAT} from './visual.js?v=fb80cef4aab7'
+import {cazoIso,cazoFrente} from './plano.js?v=fb80cef4aab7'
+import {resumenPlan,mapaMundi} from './resumen.js?v=fb80cef4aab7'
+import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=fb80cef4aab7'
 const $=id=>document.getElementById(id)
 const nombresPaso=[...document.querySelectorAll('.paso .actions .next')].map(b=>b.textContent)
 // v14 · Render oficial de cada diseño, recortado de los catálogos MTG (PDF públicos de mtgcorp.com)
@@ -168,7 +171,7 @@ function maqSVG(m,{cotas=false}={}){
     ${[ [7,75],[47,34],[101,34],[114,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#818384"/>`).join('')}
    </g>
   </g>
-  ${cotas?`<g stroke="#a2afb8" stroke-width=".7"><path d="M284 38h12m-6 0v81m-6 0h12"/></g><text x="296" y="91" transform="rotate(-90 296 91)" font-size="9" fill="#f3f3f3">≈ ${fmt(H,1)} m</text>`:''}</svg>`
+  ${cotas?`<g stroke="#a2afb8" stroke-width=".7"><path d="M284 38h12m-6 0v81m-6 0h12"/></g><text x="296" y="91" transform="rotate(-90 296 91)" font-size="9" fill="#f3f3f3">≈ ${fmt(H,1)} m</text>`:`<g class="humoMaq" aria-hidden="true">${[0,1,2,3,4].map(i=>`<circle cx="76" cy="40" r="3.4" style="--i:${i}"/>`).join('')}</g>`}</svg>`
 }
 function dienteSVG(k,[,p,a,i]){
   // plano técnico: vista lateral y planta, con cotas relativas
@@ -180,20 +183,20 @@ function dienteSVG(k,[,p,a,i]){
    <text x="159" y="124" font-size="9" fill="#333">PLANTA · ancho de filo ∝ abrasión</text>
    <g font-size="10" fill="#1b2a33" font-family="system-ui"><text x="200" y="30">P penetración ${p}/4</text><text x="200" y="46">A abrasión ${a}/4</text><text x="200" y="62">I impacto ${i}/4</text><text x="200" y="84" fill="#7a5a10">Código diseño: ${k}</text></g></svg>`
 }
+function nominal(k){
+  const base=k===c.maquina?c:{...desdeMaquina(k),...ajustesMina(c.mina,k)}
+  const {t,seg,volumen}=capacidad(base,{...TERRENOS[c.terreno],dens:c.densidad})
+  const pasadas=Math.ceil(base.contenedor/t),th=3600*base.contenedor/(pasadas*(seg/ritmo(c)+base.maniobra)+c.relevo)
+  return {t,th,pasadas,volumen,seg:seg/ritmo(c)+base.maniobra,dias:c.objetivo/th/jornada(c),contenedor:base.contenedor,maniobra:base.maniobra||0}
+}
 function pintaMaquinas(){
-  const nominal=(k,m)=>{
-    const base=k===c.maquina?c:{...desdeMaquina(k),...ajustesMina(c.mina,k)}
-    const {t,seg,volumen}=capacidad(base,{...TERRENOS[c.terreno],dens:c.densidad})
-    const pasadas=Math.ceil(base.contenedor/t),th=3600*base.contenedor/(pasadas*(seg/ritmo(c)+base.maniobra)+c.relevo)
-    return {t,th,pasadas,volumen,seg:seg/ritmo(c)+base.maniobra,dias:c.objetivo/th/jornada(c)}
-  }
   const lista=Object.entries(MAQUINAS).map(([id,m])=>{
     const v=nominal(id,m)
     return {id,m,...v,coste:(id===c.maquina?c.coste_hora:m.coste_hora)/v.th}
   })
   const orden=$('ordenMaq').value,max=Math.max(...lista.map(q=>q.th))
   lista.sort((a,b)=>orden==='coste'?a.coste-b.coste:orden==='th'?b.th-a.th:a.m.peso-b.m.peso)
-  $('maquinas').innerHTML=lista.map(({id,m,dias,pasadas,th,coste})=>`<button class="maq" role="radio" data-k="${id}">
+  $('maquinas').innerHTML=lista.map(({id,m,dias,pasadas,th,coste})=>`<button class="maq ${m.clase==='mineria'?'bocina':'pala'}" role="radio" data-k="${id}">
    <span class="cl">${m.clase==='mineria'?'Minería':'Construcción'} · ${fmt(m.peso,1)} t</span>${maqSVG(m)}<b>${m.nombre}</b>
    <small>${fmt(m.cazo,m.cazo<2?2:1)} m³ · ${m.n} dientes</small><span class="maqmeta">${fmt(th)} t/h · ${fmt(coste,3)} €/t</span>
    <span class="barraMaq"><i style="width:${100*th/max}%"></i></span>
@@ -204,6 +207,9 @@ function pintaMaquinas(){
   $('detalleCarga').innerHTML=`<strong>${fmt(Math.min(k.t,c.contenedor),2)} t · ${fmt(k.seg,1)} s</strong>
     <span>${k.t>c.contenedor?'Límite del camión':k.t<k.volumen?'Límite de carga neta':'Llenado nominal al 90 %'}</span>
     <small>Última palada · ${fmt(resto,2)} t · ${fmt(resto/k.t*100)} %</small>`
+  $('acopleViz').innerHTML=vistaAcople({t:Math.min(k.t,c.contenedor),volumen:k.volumen,limite:c.limiteCarga,contenedor:c.contenedor,pasadas:k.pasadas,segCiclo:k.seg,maniobra:c.maniobra,relevo:c.relevo,th:k.th,
+    camion:m.camion.t===c.contenedor?m.camion.nombre:'Camión personalizado',col:COLOR_MAT[c.terreno]||'#8a6a4a',
+    motivo:k.t>c.contenedor?'Limitada por el camión':k.t<k.volumen?'Limitada por la carga neta máxima':'Cazo de '+fmt(c.cazo,2)+' m³ al 90 %'})
   const cargas=Array.from({length:Math.min(24,k.pasadas)},(_,i)=>`<i style="--pct:${i===Math.min(24,k.pasadas)-1?100*resto/k.t:100}%"></i>`).join('')
   $('fichaMaq').innerHTML=`<div class="blueprint"><span>Ficha técnica</span><strong>${m.nombre}</strong>${maqSVG(m,{cotas:true})}</div>
    <dl class="ft"><dt>${varM?m.nombre+' · '+varM[0]:m.tipo}</dt><dd>${fmt(m.peso,1)} t · ${fmt(m.kw)} kW</dd>
@@ -217,7 +223,7 @@ function pintaMaquinas(){
 }
 $('ordenMaq').onchange=()=>pintarConfig()
 $('maquinas').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return
- if(b.dataset.k!==c.maquina)cambiaMaquina(b.dataset.k)
+ if(b.dataset.k!==c.maquina){cambiaMaquina(b.dataset.k);celebraMaquina(b.dataset.k)}
  if(e.isTrusted&&e.detail>0&&matchMedia('(max-width:930px)').matches)$('fichaMaq').scrollIntoView({block:'start'})}
 $('pais').innerHTML=Object.entries(PAISES).map(([k,p])=>`<button class="paisb" role="radio" data-k="${k}"><span class="flag">${p.bandera}</span><b>${p.nombre}</b></button>`).join('')
 $('minas').innerHTML=Object.entries(MINAS).map(([id,m])=>`<button data-mina="${id}"><span>${m.nombre}</span><small>${PAISES[m.pais].nombre} · ${m.recurso}</small></button>`).join('')
@@ -253,6 +259,10 @@ function pintarLugar(){
  $('densOut').textContent=fmt(c.densidad,2)+' t/m³'
  $('relevoOut').textContent=c.relevo+' s'
  $('volumen').innerHTML=`<small>${lugar()} · ${T.nombre}</small><b>${fmt(c.objetivo/c.densidad)} m³</b>Volumen suelto a ${fmt(c.densidad,2)} t/m³`
+ const M=MAQUINAS[c.maquina],k=nominal(c.maquina),cam=M.camion.t===c.contenedor?M.camion.nombre:fmt(c.contenedor)+' t'
+ $('densEscala').innerHTML=escalaDensidad(c.densidad,T.dens,T.nombre)
+ $('densViz').innerHTML=fichaDensidad({dens:c.densidad,tipico:T.dens,nombre:T.nombre,col:COLOR_MAT[c.terreno]||'#8a6a4a',cazo:c.cazo,carga:Math.min(k.t,c.contenedor),limitada:k.t<k.volumen,contenedor:c.contenedor,pasadas:k.pasadas,objetivo:c.objetivo,maquina:M.nombre})
+ $('tonViz').innerHTML=vistaToneladas({objetivo:c.objetivo,dens:c.densidad,contenedor:c.contenedor,camion:cam,pasadas:k.pasadas,th:k.th,jornadaH:jornada(c),maquina:M.nombre,material:T.nombre})
  $('resMaq').textContent=lugar()+' · '+T.nombre+' · '+fmt(c.objetivo)+' t. Compara jornadas de '+jornada(c)+' h con cazo al 90 % y cambios de camión de '+c.relevo+' s. Las posiciones, el alcance y las tarifas son supuestos de trabajo.'
 }
 $('enlacesMTG').innerHTML=[...GENERAL,...Object.values(PAGINAS).flat().filter(x=>!/manuals/.test(x[1]))].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')
@@ -262,8 +272,20 @@ function galeria(sis,max=99){
   if(!G)return `<div class="gal-vacia">El pasador a martillo es la referencia convencional: no hay fotos de MTG. ${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join(' ')}</div>`
   return `<h4>${SISTEMAS[sis].nombre} en la web de MTG <span>Fotos y dibujos técnicos · mtgcorp.com</span></h4><div class="gal">${G.slice(0,max).map(([f,tipo,pie])=>`<a href="${L[0][1]}" target="_blank" rel="noopener" class="${tipo}"><img src="${img(f)}" alt="${pie}" loading="lazy"><span><em>${tipo==='dibujo'?'Dibujo técnico':'Foto'}</em>${pie}</span></a>`).join('')}</div>
    <p class="links">${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</p>`}
-$('terreno').innerHTML=Object.entries(TERRENOS).map(([k,t])=>`<button class="carta" role="radio" data-k="${k}"><b>${t.nombre}</b>
-  <span class="req">P ${puntos(t.pen,'p')} A ${puntos(t.abr,'a')} I ${puntos(t.imp,'i')}</span></button>`).join('')
+$('terreno').innerHTML=Object.entries(TERRENOS).map(([k,t])=>`<button class="carta matc" role="radio" data-k="${k}" aria-label="${t.nombre}: penetración ${t.pen}, abrasión ${t.abr}, impacto ${t.imp} de 4"><span class="matTxt"><b>${t.nombre}</b>
+  <span class="req3"><span><em>Penetración</em>${puntos(t.pen,'p')}</span><span><em>Abrasión</em>${puntos(t.abr,'a')}</span><span><em>Impacto</em>${puntos(t.imp,'i')}</span></span><small class="matDens">${fmt(t.dens,2)} t/m³ suelto</small></span>
+  <span class="matFoto" style="background:${COLOR_MAT[k]||'#999'}"><img src="img/materiales/${k}.webp" alt="" loading="lazy" onerror="this.remove()"></span></button>`).join('')
+$('credMat').innerHTML='Wikimedia Commons · '+Object.entries(CRED_MAT).map(([k,[a,l,u]])=>`<a href="${u}" target="_blank" rel="noopener">${TERRENOS[k]?.nombre||k}</a> (${a}, ${l})`).join(' · ')
+$('arranqueCards').innerHTML=Object.entries(ARRANQUE).map(([k,a])=>`<button class="arrc" role="radio" data-k="${k}" style="--ac:${a.col}">${iconoArranque(k)}<b>${k}</b><small>${a.txt}</small><em>${a.exige}</em></button>`).join('')
+$('arranqueCards').onclick=e=>{const b=e.target.closest('[data-k]');if(b)cambia({arranque:b.dataset.k})}
+$('climaChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b)cambia({clima:b.dataset.k==='media'?'':b.dataset.k})}
+function pintaClima(){
+ const P=PAISES[c.pais],tot=Object.values(P.clima).reduce((a,b)=>a+b,0),sel=c.clima||'media'
+ $('climaChips').innerHTML=[['media',{nombre:'Media de '+P.nombre,f:null}],...Object.entries(TIEMPOS)].map(([k,t])=>{
+  const p=k==='media'?null:(P.clima[k]||0)/tot,r=k==='media'?ritmo({...c,clima:''}):t.f
+  return `<button class="climc${k==='media'?' media':''}${p===0?' raro':''}" role="radio" data-k="${k}" aria-checked="${k===sel}" tabindex="${k===sel?0:-1}">${iconoClima(k)}<b>${t.nombre}</b>
+   <small>Ritmo ${fmt(r*100)} %</small><span class="prob">${k==='media'?'Mezcla simulada':p?fmt(p*100)+' % del tiempo aquí':'Poco habitual aquí'}</span><i class="ritmo" style="--r:${r}"></i></button>`}).join('')
+}
 
 for(const [k,t] of Object.entries(TIEMPOS))$('clima').add(new Option(t.nombre,k))
 $('clima').onchange=e=>cambia({clima:e.target.value})
@@ -293,6 +315,8 @@ function pintarConfig(){
   pintaMaquinas()
   for(const k of campos)if(!$(k).hasAttribute('aria-invalid') && $(k)!==document.activeElement)$(k).value=c[k]
   $('clima').value=c.clima
+  pintaClima()
+  for(const b of $('arranqueCards').children){const on=b.dataset.k===(c.arranque||'Voladura');b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}
   sensorUI()
   $('nOut').textContent=c.n;$('cazoOut').textContent=fmt(c.cazo,2)+' m³';$('umbralOut').textContent=c.umbral+' %'
   for(const b of $('terreno').children)b.setAttribute('aria-checked',b.dataset.k===c.terreno)
@@ -395,6 +419,7 @@ let vista='previa',numPaso=1
 const porId=id=>document.querySelector('#'+id+' h2')
 function navegar(id,n=numPaso,focus=true){
   if(id!=='simulacion' && jugando){jugando=false;pintaPlay()}
+  if(id!=='simulacion'&&contando)contando.cancelar()
   if(vista==='simulacion'&&id!==vista){cerrarGET();pararVuelo();sonido.detener()}
   vista=id
   for(const [i,x] of ['previa','simulacion','comparar'].entries()){
@@ -574,10 +599,7 @@ function sugerencias(){
 }
 function pintaEquipo(){
   const m=MAQUINAS[c.maquina],D=DISENOS[c.sistema][c.diseno],adv=advertencias(c),n=c.n,w=260/n
-  let svg='<svg viewBox="0 0 300 110" aria-label="Cazo equipado, vista frontal"><path d="M14 8h272v58q-136 30-272 0z" fill="#3d4652"/>'
-  for(let i=0;i<n;i++){const x=20+i*w+w/2,yb=78-(Math.abs(i-(n-1)/2)/((n-1)/2||1))**2*8
-    svg+=`<path d="M${x-w*.3} ${yb-8}h${w*.6}l${-w*.18} 28h${-w*.24}z" fill="${adv.length?'#e0a090':'#cfc6b6'}" stroke="#1b2a33" stroke-width=".6"/>`}
-  svg+=Array.from({length:n},(_,i)=>`<g role="button" tabindex="0" data-lip="${i+1}" style="cursor:pointer"><circle cx="${20+i*w+w/2}" cy="48" r="11" fill="#fcfcfc"/><text x="${20+i*w+w/2}" y="52" text-anchor="middle" font-size="12">${i+1}</text></g>`).join('')+'</svg>'
+  const svg=`<div class="cazoVistas">${cazoIso({n,aviso:adv.length>0,cazo:c.cazo,ancho:c.equipo?.ancho,protecciones:c.equipo?.protecciones})}${cazoFrente({n,aviso:adv.length>0})}</div>`
   const dn=n-(variante(c)?.[3]||m.n),nMsg=dn===0?`<div class="okmsg">✓ ${n} dientes: configuración de referencia de la ${m.nombre}</div>`:
     `<div class="alerta"><b>⚠ El cazo de referencia de la ${m.nombre} · ${m.n} dientes</b><br>${dn<0?`Si mantienes el labio de referencia, quedarían ${-dn} posiciones sin proteger`:`Verifica que el labio admite ${n} posiciones`}</div>`
   $('equipo').innerHTML=`${svg}<div><h4>Cazo equipado: ${SISTEMAS[c.sistema].nombre} ${c.diseno} · ${D[0]}</h4>
@@ -589,7 +611,7 @@ function pintaEquipo(){
   $('equipo').querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const [a,k]=b.dataset.sug.split('.');abrirFicha(a,k)})
   $('equipo').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>cambia({n:Math.max(3,Math.min(11,c.n+ +b.dataset.n))}))
 }
-for(const g of ['maquinas','terreno','sistema','pais'])$(g).addEventListener('keydown',e=>{
+for(const g of ['maquinas','terreno','sistema','pais','climaChips','arranqueCards'])$(g).addEventListener('keydown',e=>{
   const list=[...$(g).children].filter(b=>!b.disabled),i=list.findIndex(b=>b.getAttribute('aria-checked')==='true')
   const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return
   e.preventDefault();const b=list[(i+d+list.length)%list.length];b.click();$(g).querySelector(`[data-k="${b.dataset.k}"]`)?.focus()})
@@ -684,11 +706,59 @@ function arrancar(){
 }
 $('corregir').onclick=()=>{$('confirmar').close();irPaso(6)}
 $('aceptar').onclick=()=>{$('confirmar').close();iniciar()}
-function iniciar(demo=false){if(etapa!=='prep')reiniciar();if(!demo)sonido.abrir();ponEtapa('run');anota('ok','Arranque','Amanece en la mina: empieza el trabajo')
+// Cuenta atrás de 5 a 0: ilumina por turnos lo que conviene mirar durante la simulación
+let contando=null
+function cuentaAtras(fin){
+  if(contando)return
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const guia=[
+    [5,()=>$('cv').closest('.lienzo')||$('cv'),'La mina','La excavadora carga el camión palada a palada. Aquí verás los cambios de dientes, el clima y los relevos.'],
+    [4,()=>$('desg'),'Monitor de dientes','El desgaste de cada posición. El panel se vuelve rojo cuando se acerca el cambio.'],
+    [3,()=>$('kDias')?.parentElement,'Marcador','Toneladas movidas, coste y calendario en directo.'],
+    [2,()=>document.querySelector('#simulacion>.registro'),'Registro','Cada arranque, cambio y aviso queda anotado aquí, de izquierda a derecha.'],
+    [1,()=>document.querySelector('#escena .mando'),'Mandos','Pausa, velocidad y vista. La barra espaciadora también pausa.'],
+    [0,()=>null,'¡En marcha!','']]
+  const capa=document.createElement('div');capa.className='cuenta';capa.setAttribute('role','status');capa.setAttribute('aria-live','assertive')
+  capa.innerHTML='<div class="cuentaFoco"></div><div class="cuentaCaja"><b class="cuentaN"></b><div><strong></strong><p></p></div><button type="button" class="cuentaSaltar">Empezar ya ⏭</button></div>'
+  document.body.append(capa)
+  const foco=capa.querySelector('.cuentaFoco'),caja=capa.querySelector('.cuentaCaja')
+  let i=0,timer=0,actual=null
+  const sigue=()=>actual&&actual()
+  addEventListener('scroll',sigue,{passive:true});addEventListener('resize',sigue)
+  const cerrar=(ok=true)=>{clearTimeout(timer);removeEventListener('keydown',tecla,true);removeEventListener('scroll',sigue);removeEventListener('resize',sigue);capa.classList.add('fuera');setTimeout(()=>capa.remove(),350);contando=null;if(ok)fin()}
+  const tecla=e=>{if(e.key==='Escape'||e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();cerrar()}}
+  addEventListener('keydown',tecla,true)
+  capa.querySelector('.cuentaSaltar').onclick=cerrar
+  const paso=()=>{
+    const [n,el,t,d]=guia[i],x=el()
+    caja.querySelector('.cuentaN').textContent=n;caja.querySelector('strong').textContent=t;caja.querySelector('p').textContent=d
+    caja.classList.remove('late');void caja.offsetWidth;caja.classList.add('late')
+    capa.classList.toggle('cero',n===0)
+    if(sonido.ctx&&sonido.on){const t0=sonido.ctx.currentTime;sonido.tono(n?660:990,t0,n?.14:.5,'sine',.09)}
+    const coloca=()=>{
+      if(!x){foco.style.cssText='left:50%;top:50%;width:0;height:0';caja.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%)';return}
+      const r=x.getBoundingClientRect(),m=8,vh=innerHeight
+      foco.style.cssText=`left:${r.left-m}px;top:${r.top-m}px;width:${r.width+m*2}px;height:${r.height+m*2}px`
+      const ancho=Math.min(420,innerWidth-24),izq=Math.max(12,Math.min(innerWidth-ancho-12,r.left+r.width/2-ancho/2))
+      const abajo=r.bottom+m+14,arriba=r.top-m-14
+      caja.style.cssText=`left:${izq}px;width:${ancho}px;`+(abajo+130<vh?`top:${abajo}px`:arriba>140?`top:${arriba}px;transform:translateY(-100%)`:`top:${Math.max(12,Math.min(vh-150,r.top+12))}px`)
+    }
+    actual=coloca
+    if(x){x.scrollIntoView({block:'center',behavior:'instant'});coloca();setTimeout(coloca,120)}else{coloca()}
+    timer=setTimeout(()=>{i++;i<guia.length?paso():cerrar()},n===0?700:1000)
+  }
+  contando={cerrar:()=>cerrar(),cancelar:()=>cerrar(false)};paso()
+}
+function iniciar(demo=false){
+  if(etapa!=='prep')reiniciar();if(!demo)sonido.abrir()
+  if(demo)return arranca(true)
+  navegar('simulacion');cuentaAtras(()=>arranca(false))
+}
+function arranca(demo){ponEtapa('run');anota('ok','Arranque','Amanece en la mina: empieza el trabajo')
   const adv=advertencias(c),m=MAQUINAS[c.maquina];if(adv.length)anota('mal','Diente no adecuado',adv.join(' · '));if(c.n!==m.n)anota('mal','Nº de dientes',`Cazo de referencia · ${m.n}, equipado con ${c.n}`)
   navegar('simulacion');$('play').focus({preventScroll:true})}
 $('arrancar').onclick=arrancar
-$('play').onclick=()=>{if(etapa==='prep')return arrancar();if(etapa==='fin')return;jugando=!jugando;pintaPlay()}
+$('play').onclick=()=>{if(contando)return contando.cerrar();if(etapa==='prep')return arrancar();if(etapa==='fin')return;jugando=!jugando;pintaPlay()}
 $('arrancarTop').onclick=()=>{
   if(vista==='previa')return numPaso<7?irPaso(numPaso+1):arrancar()
   if(vista==='simulacion')navegar('comparar')
@@ -710,9 +780,33 @@ const sonido={ctx:null,on:true,
   celebrar(){this.detener();if(this.ctx&&this.on)this.motor=motores(this.ctx)},
   sirena(seg){const a=this.ctx;if(!a)return;const t=a.currentTime
     for(let i=0;i<seg*2;i++)this.tono(i%2?960:720,t+i*.5,.48,'triangle',.06)},
+  bocina(n=1,grave=false){const a=this.ctx;if(!a||!this.on)return;const t=a.currentTime+.02,[f1,f2]=grave?[311,392]:[415,523]
+    for(let i=0;i<n;i++){const t0=t+i*.36;this.tono(f1,t0,.26,'square',.05);this.tono(f2,t0,.26,'square',.04)}},
+  rugido(){const a=this.ctx;if(!a||!this.on)return;const t=a.currentTime+.02,d=2.2
+    // motor diésel: diente de sierra grave distorsionado + ruido filtrado, con acelerón
+    const o=a.createOscillator(),o2=a.createOscillator(),ws=a.createWaveShaper(),lp=a.createBiquadFilter(),g=a.createGain(),cur=new Float32Array(256)
+    for(let i=0;i<256;i++){const x=i/128-1;cur[i]=Math.tanh(x*4)}
+    ws.curve=cur;lp.type='lowpass';lp.frequency.setValueAtTime(300,t);lp.frequency.linearRampToValueAtTime(1400,t+.5);lp.frequency.exponentialRampToValueAtTime(350,t+d)
+    o.type='sawtooth';o.frequency.setValueAtTime(38,t);o.frequency.exponentialRampToValueAtTime(115,t+.45);o.frequency.exponentialRampToValueAtTime(52,t+d)
+    o2.type='square';o2.frequency.setValueAtTime(19,t);o2.frequency.exponentialRampToValueAtTime(58,t+.45);o2.frequency.exponentialRampToValueAtTime(26,t+d)
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.12);g.gain.setValueAtTime(.2,t+.7);g.gain.exponentialRampToValueAtTime(.001,t+d)
+    const n=a.sampleRate*d,buf=a.createBuffer(1,n,a.sampleRate),dd=buf.getChannelData(0);for(let i=0;i<n;i++)dd[i]=Math.random()*2-1
+    const src=a.createBufferSource(),ng=a.createGain();src.buffer=buf;ng.gain.value=.35
+    o.connect(ws);o2.connect(ws);src.connect(ng).connect(ws);ws.connect(lp).connect(g).connect(a.destination)
+    for(const x of [o,o2,src]){x.start(t);x.stop(t+d+.05)}},
   golpe(){const a=this.ctx;if(!a||!this.on)return;const n=a.sampleRate*.5,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0)
     for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*7)
     const src=a.createBufferSource(),g=a.createGain();g.gain.value=.22;src.buffer=buf;src.connect(g).connect(a.destination);src.start()}}
+// excavadoras en el paso 4: humo y pala o bocina al pasar; al elegir, tres bocinazos, humo negro y rugido
+const sonidoListo=()=>{if(!sonido.on||!(sonido.ctx||navigator.userActivation?.hasBeenActive))return false;sonido.abrir();return !!sonido.ctx}
+let ultimaBocina=0
+$('maquinas').addEventListener('pointerover',e=>{const b=e.target.closest('.maq');if(!b||b.contains(e.relatedTarget)||e.pointerType==='touch')return
+ if(b.classList.contains('bocina')&&performance.now()-ultimaBocina>900&&sonidoListo()){ultimaBocina=performance.now();sonido.bocina(1,MAQUINAS[b.dataset.k]?.peso>200)}})
+function celebraMaquina(k){
+ const b=$('maquinas').querySelector(`[data-k="${k}"]`);if(!b)return
+ b.classList.remove('ruge');void b.offsetWidth;b.classList.add('ruge');setTimeout(()=>b.classList.remove('ruge'),2600)
+ if(sonidoListo()){sonido.rugido();setTimeout(()=>sonido.bocina(3,MAQUINAS[k]?.peso>200),350)}
+}
 $('sonido').onclick=()=>{sonido.on=!sonido.on;if(!sonido.on)sonido.detener();else sonido.abrir();$('sonido').textContent=sonido.on?'🔊':'🔇';$('sonido').setAttribute('aria-pressed',sonido.on)}
 
 const CAMBIO_REAL=8,MIN_CAMBIO_REAL=CAMBIO_REAL
@@ -744,7 +838,7 @@ $('saltar').onclick=()=>{
 
 function avanza(segSim,dtReal){
   if(amb){if(!amb.hold)amb.t+=dtReal;if(amb.t>=amb.dur){amb=null;herido=false;aviso();anota('','Trabajo reanudado','Operario de relevo en la máquina')}return}
-  if(pausaReal>0){pausaReal-=dtReal;if(pausaReal>0)return;pausa=0;aviso()}
+  if(pausaReal>0){pausaReal-=dtReal;if(pausaReal>0)return;pausaReal=0;pausa=0;aviso()}
   while(segSim>0&&etapa==='run'){
     if(esperaVisual>0){const d=Math.min(esperaVisual,segSim);esperaVisual-=d;segSim-=d;if(!segSim)return}
     if(pausa>0){const d=Math.min(pausa,segSim);pausa-=d;segSim-=d;if(pausa<=0)aviso();continue}
@@ -802,7 +896,7 @@ let e3d=null,modo3d=false
 const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv,$('alertaGET'))
 const cv3=document.createElement('canvas');cv3.id='cv3';cv3.tabIndex=0;cv3.setAttribute('aria-label','Escena 3D de la mina: arrastra para girar, rueda o pellizco para acercar, flechas para girar');lienzo.prepend(cv3)
 async function pon3d(on){
-  if(on&&!e3d){try{const m=await import('./scene3d.js?v=63998b152f82');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
+  if(on&&!e3d){try{const m=await import('./scene3d.js?v=fb80cef4aab7');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
   modo3d=on;lienzo.classList.toggle('es3d',on);document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vista==='3d')===on)))
   $('giro3d').hidden=!on;sucio=true}
 let recorrido=null
@@ -1188,6 +1282,12 @@ function pintaPlan(){
   const r=prevision(),dias=r.horas/jornada(c),lim=c.horizonte&&dias>c.horizonte
   const real=Math.max(1,(r.horas*3600-r.cambios*r.min_cambio*60)/c.vel+r.cambios*MIN_CAMBIO_REAL)
   energiaUI(c,r,cambia)
+  {const P=PAISES[c.pais],mn=MINAS[c.mina],f=fotoLugar(mn?c.mina:c.pais),M=MAQUINAS[c.maquina],T=TERRENOS[c.terreno]
+   $('planHero').innerHTML=resumenPlan({foto:f.src,pie:f.pie,lugar:lugar(),bandera:P.bandera,zona:mn?.zona?mn.zona+' · '+P.nombre:P.zona,material:T.nombre,dens:fmt(c.densidad,2),fotoMat:'img/materiales/'+c.terreno+'.webp',
+    clima:c.clima?TIEMPOS[c.clima].icono+' '+TIEMPOS[c.clima].nombre:'clima típico del país',maquina:M.nombre,maqSvg:maqSVG(M),peso:fmt(M.peso),cazo:fmt(c.cazo,2),camion:fmt(c.contenedor),
+    diente:SISTEMAS[c.sistema].nombre+' '+c.diseno,dienteArte:ORIGEN[c.sistema]?perspectiva(c.sistema,c.diseno):dienteArte(c.sistema,c.diseno,{w:'100%',oscuro:true}),n:c.n,objetivo:fmt(c.objetivo),
+    dias:dias<1?horas(r.horas):fmt(dias,dias<10?1:0)+' días',viajes:fmt(r.viajes),cambios:fmt(r.cambios),eur:fmt(r.eur_t,3),real:real<90?fmt(real)+' s':fmt(real/60,1)+' min',mapa:mapaMundi(mn?c.mina:c.pais,lugar())})
+   $('pmArrancar').onclick=arrancar}
   $('planInfo').textContent=lugar()+' · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+etq(c)+' × '+c.n+' · Objetivo de '+fmt(c.objetivo)+' t'+condiciones()
   $('estimacion').innerHTML=`<div><b>${dias<1?horas(r.horas):fmt(dias,2)+' días'}</b><small>hasta el objetivo</small></div>
    <div><b>${fmt(r.cambios)} ${r.cambios===1?'cambio':'cambios'}</b><small>${fmt(r.cambios*c.n)} puntas de recambio</small></div>
@@ -1280,9 +1380,15 @@ function pintaDesgaste(r){
   const rest=Math.max(0,(c.umbral-wm*100)/tasa),cambiando=pausaReal>0&&cambioMin>0
   const est=cambiando?['CAMBIANDO','cambio']:wm>=U*.85?['CAMBIO PRÓXIMO','mal']:wm>.5?['VIGILAR','med']:['CON FILO','ok']
   $('desgEstado').textContent=est[0];$('desgEstado').className='est '+est[1]
+  // El fondo vira de grafito a rojo según se acerca el umbral de cambio
+  const uf=Math.max(0,Math.min(1,wm/U)),tono=uf<.5?0:((uf-.5)/.5)**1.4
+  const mix=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*tono))
+  $('desg').style.setProperty('--fondoDesg',`rgb(${mix([20,23,27],[96,8,32]).join(',')})`)
+  $('desg').style.setProperty('--panelDesg',`rgb(${mix([26,30,35],[120,14,40]).join(',')})`)
+  $('desg').dataset.nivel=est[1]
   // ----- 1. Cazo en vista 3/4 -----
   const W=340,x0=26,x1=314,span=x1-x0,yl=70
-  let g=DEFS+`<rect width="${W}" height="246" fill="url(#gFondo)"/><rect width="${W}" height="246" fill="url(#gRejilla)"/>`
+  let g=DEFS+`<rect width="${W}" height="246" fill="url(#gFondo)"/><rect width="${W}" height="246" fill="#c8102e" opacity="${(tono*.62).toFixed(3)}"/><rect width="${W}" height="246" fill="url(#gRejilla)"/>`
   // carcasa del cazo (perspectiva desde arriba-delante)
   g+=`<path d="M40 14H300L318 ${yl-6}H22Z" fill="url(#gAcero)" stroke="#11141a" stroke-width="1.5"/>`
   g+=`<path d="M60 20H280L292 ${yl-12}H48Z" fill="#1b1f25" opacity=".85"/>`
@@ -1382,10 +1488,10 @@ function grafico(){
   const f=H.reduce((a,b)=>Math.abs(a[0]-tiempo)<Math.abs(b[0]-tiempo)?a:b)
   svg+=`<path d="M${x(f[0])} 35V128" stroke="#233443" stroke-dasharray="2 2"/><circle cx="${x(f[0])}" cy="${y(f[2])}" r="3.5" stroke="white" fill="#a52741"/>`
   for(const l of log)if(l.h>=inicio&&l.h<=fin&&l.t.includes('GET DETECTION'))svg+=`<path d="M${x(l.h)} 35v93" stroke="#ad0031" stroke-width="2"/>`+txt(x(l.h),47,'!','#ad0031')
-  $('bandas').innerHTML='Posiciones · % simulado · esquinas con mayor desgaste supuesto'+reparto(c.n).map((v,i)=>{
-   const w=Math.min(100,f[2]*v/1.25),reg=lectura(c,i+1)
-   return `<div><b>${i+1}</b><i style="--w:${w}%"></i><span>${fmt(w,1)} % ${reg.lote?' · '+esc(reg.lote):''}${reg.medido!=null?' · '+reg.medido+' mm':''}</span></div>`
-  }).join('')
+  $('bandas').innerHTML='<p>Desgaste por posición · % simulado · las esquinas se gastan más</p><div class="bandasFila">'+reparto(c.n).map((v,i)=>{
+   const w=Math.min(100,f[2]*v/1.25),reg=lectura(c,i+1),u=Math.min(1,w/c.umbral)
+   return `<div class="banda" style="--w:${w}%;--col:${heat(u)}" title="Posición ${i+1} · ${fmt(w,1)} %${reg.lote?' · lote '+esc(reg.lote):''}${reg.medido!=null?' · '+reg.medido+' mm':''}"><span class="bv">${fmt(w,0)}%</span><i><em style="bottom:${Math.min(100,c.umbral)}%"></em></i><b>${i+1}</b>${reg.medido!=null?`<small>${reg.medido} mm</small>`:''}</div>`
+  }).join('')+'</div>'
   $('dHist').innerHTML=svg
   $('lectura').textContent=`${fmt(f[0],2)} h · ${fmt(f[1])} t · máx. ${fmt(f[2],1)} % · media ${fmt(f[3]??f[2],1)} %`
   $('cursorHist').setAttribute('aria-valuetext',$('lectura').textContent)
