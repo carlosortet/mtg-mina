@@ -1,27 +1,26 @@
-import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=3d7445ce9262'
-import {funcion,referencia} from './contrato.js?v=3d7445ce9262'
-import {compras,evaluacion,desglose} from './compras.js?v=3d7445ce9262'
-import {jornada,aptitud} from './operacion.js?v=3d7445ce9262'
-import {estadoSensor,origenPAI} from './model.js?v=3d7445ce9262'
-import {iniciaIdiomas,traducir} from './idiomas.js?v=3d7445ce9262'
-import {motores} from './flota.js?v=3d7445ce9262'
-import {perspectiva} from './perfiles.js?v=3d7445ce9262'
-import {fotoLugar,estadistica} from './fotos.js?v=3d7445ce9262'
-import {preguntas} from './faq.js?v=3d7445ce9262'
-import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=3d7445ce9262'
-import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=3d7445ce9262'
-import {RIVALES,criterio} from './competencia.js?v=3d7445ce9262'
-import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=3d7445ce9262'
-import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=3d7445ce9262'
-import {iconoClima,ARRANQUE,iconoArranque,escalaDensidad,fichaDensidad,vistaToneladas,vistaAcople,CRED_MAT,COLOR_MAT} from './visual.js?v=3d7445ce9262'
-import {cazoIso,cazoFrente} from './plano.js?v=3d7445ce9262'
-import {resumenPlan,mapaMundi} from './resumen.js?v=3d7445ce9262'
-import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=3d7445ce9262'
+import {CAT_CONS,CAT_MIN,limites,usgs} from './metodo.js?v=e0aa982ce4a2'
+import {taller,variante,limitar,ajuste,despiece,energiaUI,energiaTexto,lectura,esc} from './taller.js?v=e0aa982ce4a2'
+import {funcion,referencia} from './contrato.js?v=e0aa982ce4a2'
+import {compras,evaluacion,desglose} from './compras.js?v=e0aa982ce4a2'
+import {jornada,aptitud} from './operacion.js?v=e0aa982ce4a2'
+import {estadoSensor,origenPAI,paginaMineria,riesgoDetectado} from './model.js?v=e0aa982ce4a2'
+import {iniciaIdiomas,traducir} from './idiomas.js?v=e0aa982ce4a2'
+import {motores} from './flota.js?v=e0aa982ce4a2'
+import {perspectiva} from './perfiles.js?v=e0aa982ce4a2'
+import {fotoLugar,estadistica} from './fotos.js?v=e0aa982ce4a2'
+import {preguntas} from './faq.js?v=e0aa982ce4a2'
+import {disenosPara,tallaTwinmet,avisoInsights,insightsCompatible,conSensor,ritmo,balanceSensor} from './model.js?v=e0aa982ce4a2'
+import {MINAS,fuenteMina,paisaje,sitio} from './lugares.js?v=e0aa982ce4a2'
+import {RIVALES,criterio} from './competencia.js?v=e0aa982ce4a2'
+import {metaCambio,medida,clave,minutos,FUENTES_WEB,proyectarEstado,proyectar,TERRENOS,DISENOS,FUENTE_DISENOS,SISTEMAS,sistemasPara,MAQUINAS,desdeMaquina,capacidad,advertencias,defecto,diente,estado,paso,ciclo,resumen,comparar,reparto,encaje,PAISES,TIEMPOS,tiempoEn,pAccidente} from './model.js?v=e0aa982ce4a2'
+import {GALERIA,PAGINAS,GENERAL,img} from './galeria.js?v=e0aa982ce4a2'
+import {iconoClima,ARRANQUE,iconoArranque,escalaDensidad,fichaDensidad,vistaToneladas,vistaAcople,CRED_MAT,COLOR_MAT} from './visual.js?v=e0aa982ce4a2'
+import {cazoIso,cazoFrente} from './plano.js?v=e0aa982ce4a2'
+import {resumenPlan,mapaMundi} from './resumen.js?v=e0aa982ce4a2'
+import {infografia,comparativa as comparaSis,todos,metricas,dienteArte,radar,mapaSVG,EJES,COLSIS} from './catalogo.js?v=e0aa982ce4a2'
 const $=id=>document.getElementById(id)
 const nombresPaso=[...document.querySelectorAll('.paso .actions .next')].map(b=>b.textContent)
 // v14 · Render oficial de cada diseño, recortado de los catálogos MTG (PDF públicos de mtgcorp.com)
-const CAT_CONS='https://www.mtgcorp.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NDc5NCwicHVyIjoiYmxvYl9pZCJ9fQ==--dc218368b7fcb977e54cbb559242cda0e0e2561e/Cat%C3%A1logo_MTG_-_Soluciones_para_Construcci%C3%B3n_y_Canteras_2025_ES_web.pdf'
-const CAT_MIN='https://www.mtgcorp.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NTczMiwicHVyIjoiYmxvYl9pZCJ9fQ==--88085cfc04a90b70ec3bff88148ed0811522c181/Cat%C3%A1logo_MTG_-_Soluciones_para_Miner%C3%ADa_2024_ES_web.pdf'
 const ORIGEN={veemet:['Catálogo Construcción y Canteras 2025, p. 19',CAT_CONS+'#page=19'],starmet:['Catálogo Construcción y Canteras 2025, p. 21',CAT_CONS+'#page=21'],
   comet:['Catálogo Construcción y Canteras 2025, p. 25',CAT_CONS+'#page=25'],twinmet:['Catálogo Minería 2024, p. 23',CAT_MIN+'#page=23']}
 // Las miniaturas permanecen por debajo de la resolución de origen, incluso con pantallas HiDPI.
@@ -119,7 +118,7 @@ $('turnos').onchange=e=>cambia({turnos:+e.target.value})
 // Silueta lateral del diente según la familia del diseño (lectura de las fichas del catálogo)
 const silueta=k=>/^(V|W|C)$/.test(k)?'M4 6h30l32 10-32 10H4z':/^(EX|EXX|X)$/.test(k)?'M4 3h40l14 7v12l-14 7H4z':
   /^(PR|I|P)$/.test(k)?'M4 4h38l18 8v8l-18 8H4z':k==='F'?'M4 6h36l20 2v16l-20 2H4z':k==='L'?'M4 7h46l16 9-16 9H4z':'M4 5h38l20 11-20 11H4z'
-const puntos=(v,cls='')=>{let h='';for(let i=1;i<=4;i++)h+=`<i class="${v>=i?'on':v>=i-.5?'half':''} ${cls}"></i>`;return `<span class="dots" role="img" aria-label="${fmt(v,Number.isInteger(v)?0:1)} de 4">${h}</span>`}
+const puntos=(v,cls='',max=4)=>{let h='';for(let i=1;i<=max;i++)h+=`<i class="${v>=i?'on':v>=i-.5?'half':''} ${cls}"></i>`;return `<span class="dots" role="img" aria-label="${fmt(v,Number.isInteger(v)?0:1)} de ${max}">${h}</span>`}
 
 function elegirMaquina(k){Object.assign(c,desdeMaquina(k))
   const v=sistemasPara(c.peso,c);if(!v.includes(c.sistema))c.sistema=v.find(x=>x!=='martillo')||v[0]
@@ -181,7 +180,7 @@ function dienteSVG(k,[,p,a,i]){
    <text x="20" y="98" font-size="10" fill="#333">VISTA LATERAL · cavidad para la nariz del adaptador</text>
    <g transform="translate(14,108)" stroke="#1b2a33" stroke-width="1"><path d="M0 4h${110+p*8}l${14} ${10-a*1.6}v${8+a*3}l-14 ${10-a*1.6}H0z" fill="#d6d2c8" transform="scale(.9,.9)"/></g>
    <text x="159" y="124" font-size="9" fill="#333">PLANTA · ancho de filo ∝ abrasión</text>
-   <g font-size="10" fill="#1b2a33" font-family="system-ui"><text x="200" y="30">P penetración ${p}/4</text><text x="200" y="46">A abrasión ${a}/4</text><text x="200" y="62">I impacto ${i}/4</text><text x="200" y="84" fill="#7a5a10">Código diseño: ${k}</text></g></svg>`
+   <g font-size="10" fill="#1b2a33" font-family="system-ui"><text x="200" y="30">P penetración ${p}</text><text x="200" y="46">A abrasión ${a}</text><text x="200" y="62">I impacto ${i}/4</text><text x="200" y="84" fill="#7a5a10">Código diseño: ${k}</text></g></svg>`
 }
 function nominal(k){
   const base=k===c.maquina?c:{...desdeMaquina(k),...ajustesMina(c.mina,k)}
@@ -217,8 +216,8 @@ function pintaMaquinas(){
    ${m.ficha?`<dt>Fuerza de arranque ISO</dt><dd>${fmt(varM?.[5]||m.fuerza)} kN · <a href="${m.ficha}" target="_blank" rel="noopener">Komatsu PDF ↗</a></dd>`:`<dt>Rango de cazo</dt><dd>${fmt(m.cazoR[0],2)}–${fmt(m.cazoR[1],2)} m³</dd>`}
    ${m.url?`<dt>Datos de fabricante</dt><dd><a href="${m.url}" target="_blank" rel="noopener">Ficha regional ↗</a></dd>`:''}
    <dt>Alcance orientativo</dt><dd>${fmt(varM?.[6]||m.alcance,1)} m</dd><dt>Camión</dt><dd>${m.camion.t===c.contenedor?m.camion.nombre:c.contenedor+" t · personalizado"}</dd><dt>Cazo configurado</dt><dd>${fmt(c.cazo,2)} m³</dd>
-   <dt>Producción nominal</dt><dd>≈ ${fmt(k.t,1)} t/pasada · ${fmt(k.th)} t/h</dd>
-   <dt>Sistemas por peso</dt><dd>${sistemasPara(m.peso).filter(x=>x!=='martillo').map(x=>SISTEMAS[x].nombre).join(', ')}</dd></dl>
+   <dt>Producción nominal</dt><dd>≈ ${fmt(Math.min(k.t,c.contenedor),1)} t/pasada · ${fmt(k.th)} t/h</dd>
+   <dt>Sistemas por peso y aplicación</dt><dd>${sistemasPara(m.peso,c).filter(x=>x!=='martillo').map(x=>SISTEMAS[x].nombre).join(', ')}</dd></dl>
    <div class="pasadas"><b>${k.pasadas} paladas/camión · ${c.contenedor} t</b><div>${cargas}</div><small>${k.pasadas>24?'… · ':''}Última palada · ${fmt(resto,2)} t · ${fmt(100*resto/k.t)} %</small></div>`
 }
 $('ordenMaq').onchange=()=>pintarConfig()
@@ -254,7 +253,7 @@ function pintarLugar(){
  boton.onclick=()=>verImagen(f.src,f.pie,f.credito)
  boton.querySelector('img').onerror=()=>{boton.outerHTML=paisaje(P)}
  $('resSitio').textContent=m?m.nombre+' · '+P.nombre:'Escenario genérico · '+P.nombre
- $('materialInfo').textContent=lugar()+' · Exigencia estimada de 0 a 4 en penetración (P), abrasión (A) e impacto (I).'
+ $('materialInfo').textContent=lugar()+' · Exigencia estimada sobre 3 en penetración y abrasión y sobre 4 en impacto.'
  $('materialTit').textContent=T.nombre+' · P '+T.pen+' / A '+T.abr+' / I '+T.imp
  $('densOut').textContent=fmt(c.densidad,2)+' t/m³'
  $('relevoOut').textContent=c.relevo+' s'
@@ -272,8 +271,8 @@ function galeria(sis,max=99){
   if(!G)return `<div class="gal-vacia">El pasador a martillo es la referencia convencional: no hay fotos de MTG. ${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join(' ')}</div>`
   return `<h4>${SISTEMAS[sis].nombre} en la web de MTG <span>Fotos y dibujos técnicos · mtgcorp.com</span></h4><div class="gal">${G.slice(0,max).map(([f,tipo,pie])=>`<a href="${L[0][1]}" target="_blank" rel="noopener" class="${tipo}"><img src="${img(f)}" alt="${pie}" loading="lazy"><span><em>${tipo==='dibujo'?'Dibujo técnico':'Foto'}</em>${pie}</span></a>`).join('')}</div>
    <p class="links">${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</p>`}
-$('terreno').innerHTML=Object.entries(TERRENOS).map(([k,t])=>`<button class="carta matc" role="radio" data-k="${k}" aria-label="${t.nombre}: penetración ${t.pen}, abrasión ${t.abr}, impacto ${t.imp} de 4"><span class="matTxt"><b>${t.nombre}</b>
-  <span class="req3"><span><em>Penetración</em>${puntos(t.pen,'p')}</span><span><em>Abrasión</em>${puntos(t.abr,'a')}</span><span><em>Impacto</em>${puntos(t.imp,'i')}</span></span><small class="matDens">${fmt(t.dens,2)} t/m³ suelto</small></span>
+$('terreno').innerHTML=Object.entries(TERRENOS).map(([k,t])=>`<button class="carta matc" role="radio" data-k="${k}" aria-label="${t.nombre}: penetración ${t.pen} de 3, abrasión ${t.abr} de 3, impacto ${t.imp} de 4"><span class="matTxt"><b>${t.nombre}</b>
+  <span class="req3"><span><em>Penetración</em>${puntos(t.pen,'p',3)}</span><span><em>Abrasión</em>${puntos(t.abr,'a',3)}</span><span><em>Impacto</em>${puntos(t.imp,'i')}</span></span><small class="matDens">${fmt(t.dens,2)} t/m³ suelto</small></span>
   <span class="matFoto" style="background:${COLOR_MAT[k]||'#999'}"><img src="img/materiales/${k}.webp" alt="" loading="lazy" onerror="this.remove()"></span></button>`).join('')
 $('credMat').innerHTML='Wikimedia Commons · '+Object.entries(CRED_MAT).map(([k,[a,l,u]])=>`<a href="${u}" target="_blank" rel="noopener">${TERRENOS[k]?.nombre||k}</a> (${a}, ${l})`).join(' · ')
 $('arranqueCards').innerHTML=Object.entries(ARRANQUE).map(([k,a])=>`<button class="arrc" role="radio" data-k="${k}" style="--ac:${a.col}">${iconoArranque(k)}<b>${k}</b><small>${a.txt}</small><em>${a.exige}</em></button>`).join('')
@@ -297,7 +296,9 @@ function sensorUI(){
  $('datosSensor').hidden=!activo
  $('basePlan').value=c.riesgoBase
  $('basePlanOut').textContent=$('riesgoBaseOut').textContent=c.riesgoBase+' %'
- $('riesgoSensorOut').textContent=c.riesgoSensor+' %'
+ $('riesgoSensor').disabled=c.riesgoBase===0
+ $('riesgoSensor').value=riesgoDetectado(c)
+ $('riesgoSensorOut').textContent=riesgoDetectado(c)+' %'
  if(!activo)return
  const r=prevision(),{neto,equilibrio,sin,con}=balanceSensor(c,r)
  $('efectoSensor').innerHTML=`<div><small>Sin detección</small><b>${fmt(sin,2)} €</b></div>
@@ -328,8 +329,8 @@ function pintarConfig(){
   if(c.sistema==='twinmet')$('galeriaSis').insertAdjacentHTML('afterbegin','<p class="callout">'+(c.maquina==='pc4000'&&tallaTwinmet(c.peso,c)==='TM3'?'Referencia de catálogo para PC4000 · labio TM3 de 3.760 mm, código 1MT3CL148, cinco posiciones.':c.maquina!=='r9800'?'Talla orientativa · '+tallaTwinmet(c.peso,c)+' · Confirma labio, número de posiciones y adaptador con el fabricante.':'La talla TM7 cubre la clase de 650 a 1.000 t con labios de cinco o seis posiciones. La compatibilidad con la R 9800 requiere confirmación.')+' <a href="'+CAT_MIN+'#page=21" target="_blank" rel="noopener">Catálogo MTG ↗</a></p>')
   // sistemas válidos para el peso de la máquina
   const val=sistemasPara(c.peso,c)
-  $('sistemaNota').textContent=(val.length===1?'Solo hay perfiles de formación. Revisa la aplicación. ':'')+'Para la '+MAQUINAS[c.maquina].nombre+' de '+fmt(c.peso,1)+' t el filtro de peso es orientativo. Verifica labio, adaptador y talla. Los rangos de Zenith, Cat y Nemisys fundido son orientativos. Los minutos son estimados salvo Zenith (fabricante).'
-  $('sistema').innerHTML=Object.entries(SISTEMAS).sort(([a],[b])=>Number(val.includes(b))-Number(val.includes(a))).map(([k,s])=>`<button role="radio" data-k="${k}" aria-checked="${k===c.sistema}" ${val.includes(k)?'':'disabled'} title="${s.rango[0]}–${s.rango[1]} t" style="--c:${COLSIS[k]}"><span class="sbar"></span>${s.nombre}<small>${s.rango[0]}–${s.rango[1]} t${k==='zenith'?' (S)':''}${val.includes(k)?'':' · no apto'}</small><b>${fmt(s.min,1)} min/diente</b><span class="mini">${(val.includes(k)?disenosPara(k,c.peso,c):Object.keys(DISENOS[k])).length} diseños · ${k==='martillo'?'con martillo':'sin martillo'}</span></button>`).join('')
+  $('sistemaNota').textContent=(val.length===1?'Solo hay perfiles de formación. Revisa la aplicación. ':'')+'Para la '+MAQUINAS[c.maquina].nombre+' de '+fmt(c.peso,1)+' t el filtro de peso es orientativo. Verifica labio, adaptador y talla. STARMET, Zenith, Cat y Nemisys fundido usan rangos orientativos. Los minutos son estimaciones, salvo la referencia de Zenith y los ajustes de campo.'
+  $('sistema').innerHTML=Object.entries(SISTEMAS).sort(([a],[b])=>Number(val.includes(b))-Number(val.includes(a))).map(([k,s])=>`<button role="radio" data-k="${k}" aria-checked="${k===c.sistema}" ${val.includes(k)?'':'disabled'} title="${s.rango[0]}–${s.rango[1]} t" style="--c:${COLSIS[k]}"><span class="sbar"></span>${s.nombre}<small>${s.rango[0]}–${s.rango[1]} t${['starmet','zenith','advansys','nemicast'].includes(k)?' (S)':''}${val.includes(k)?'':' · no apto'}</small><b>${fmt(k===c.sistema?minutos(c):s.min,1)} min/diente</b><span class="mini">${(val.includes(k)?disenosPara(k,c.peso,c):Object.keys(DISENOS[k])).length} diseños · ${k==='martillo'?'con martillo':'sin martillo'}</span></button>`).join('')
   $('infog').innerHTML=infografia(c.sistema,c,val)
   const plano=$('infog').querySelector('.mec')
   plano.insertAdjacentHTML('beforeend','<button class="abrirPlano">Ampliar esquema ⤢</button>')
@@ -347,14 +348,14 @@ function pintarConfig(){
   $('catSis').textContent=SISTEMAS[c.sistema].nombre+(c.sistema==='twinmet'?' '+tallaTwinmet(c.peso,c):'')+' · '+deSis.length+' diseños'
   $('disenos').innerHTML=deSis.map((m,i)=>{const {k,nombre:nom,pen:p,abr:a,imp:im,enc:e,adv}=m
     return `<button class="carta diseno${adv.length?' malo':''}" aria-haspopup="dialog" data-k="${k}" aria-pressed="${k===c.diseno}" title="${adv.length?'No adecuado: '+adv[0]:'Adecuado para el terreno'}" style="--c:${COLSIS[c.sistema]}">
-    <span class="top"><b class="cod">${k}</b> ${nom}${i===0?' <em>mejor encaje</em>':''}${adv.length?'<span class="warn" aria-label="No adecuado">!</span>':''}</span>
+    <span class="top"><b class="cod">${k}</b> ${nom}${i===0?' <em>encaje estimado</em>':''}${adv.length?'<span class="warn" aria-label="No adecuado">!</span>':''}</span>
     <span class="arte-w">${ORIGEN[c.sistema]?perspectiva(c.sistema,k):dienteArte(c.sistema,k,{w:'100%'})}</span>
-    <span class="req">P ${puntos(p,'p')} A ${puntos(a,'a')} I ${puntos(im,'i')}</span>
+    <span class="req">P ${puntos(p,'p',3)} A ${puntos(a,'a',3)} I ${puntos(im,'i')}</span>
     <span class="kp"><span><b>${fmt(m.vida)} h</b>vida${m.vida===mejorVida?' ★':''}</span><span><b>${fmt(m.ekt,1)} €</b>/1000 t${m.ekt===mejorEkt?' ★':''}</span></span>
     <span class="enc"><i style="width:${e}%"></i></span><small>encaje con el terreno ${e}/100</small></button>`}).join('')
   pintaHero(TODOS)
   pintaMapa(TODOS)
-  $('fuenteDis').textContent='Puntuaciones: '+origenPAI(c)+(c.sistema==='twinmet'?' · MTG usa tres puntos para penetración y abrasión y cuatro para impacto. El gráfico los presenta en una escala común de 0 a 4 sin normalizarlos.':'')
+  $('fuenteDis').textContent=origenPAI(c)
   const d=diente(c)
   $('perfil').innerHTML=`<div><b>${fmt(vidaJuego(d))} h</b><small>vida del juego al ${c.umbral} %</small></div>
    <div><b>${fmt(d.penF*100)} → ${fmt(d.penF*(1-d.afilado)*100)} %</b><small>penetración nuevo → gastado</small></div>
@@ -386,7 +387,7 @@ function pintaHero(TODOS){
     <div class="hd-acc"><button class="go" id="heroFicha">Ver ficha completa</button><button id="heroMapa">Ver en el mapa ↓</button></div></div>
    <div class="hd-radar">${radar(m.pen,m.abr,m.imp,T,{oscuro:true,col:COLSIS[c.sistema]==='#7d858c'?'#cfd6dc':'#ff3d6b'})}<small><i class="ln"></i> exigencia de ${T.nombre.toLowerCase()}</small><small>${origenPAI(c)}</small></div>`
   $('heroFicha').onclick=()=>abrirFicha(c.sistema,c.diseno,'foto')
-  $('heroMapa').onclick=()=>document.querySelector('.mapa').scrollIntoView({behavior:'smooth',block:'start'})
+  $('heroMapa').onclick=()=>{nivelDetalle(true);document.querySelector('.mapa').scrollIntoView({behavior:'smooth',block:'start'})}
 }
 let mapaX='abr',mapaY='pen'
 const PRESETS=[['abr','pen','Durabilidad vs penetración'],['vida','ekt','Vida vs coste'],['imp','abr','Impacto vs durabilidad'],['ekt','penG','Coste vs penetración gastado'],['enc','th','Encaje vs producción']]
@@ -416,12 +417,22 @@ function pintaMapa(TODOS=todos(c)){
   $('mapaLey').innerHTML=Object.keys(DISENOS).map(s=>`<span><i style="background:${COLSIS[s]}"></i>${SISTEMAS[s].nombre}</span>`).join('')+'<span><i class="hueco"></i>No compatible con la máquina</span><span><i class="obj"></i>Exigencia del terreno</span>'
 }
 let vista='previa',numPaso=1
+function nivelDetalle(experta){
+ document.body.classList.toggle('basica',!experta)
+ for(const b of $('modoDetalle').querySelectorAll('button'))b.setAttribute('aria-pressed',String((b.dataset.vista==='experta')===experta))
+}
+$('modoDetalle').onclick=e=>{if(e.target.dataset.vista)nivelDetalle(e.target.dataset.vista==='experta')}
+nivelDetalle(!new URLSearchParams(location.search).has('basica'))
 const porId=id=>document.querySelector('#'+id+' h2')
 function navegar(id,n=numPaso,focus=true){
   if(id!=='simulacion' && jugando){jugando=false;pintaPlay()}
   if(id!=='simulacion'&&contando)contando.cancelar()
   if(vista==='simulacion'&&id!==vista){cerrarGET();pararVuelo();sonido.detener()}
   vista=id
+  const portada=id==='previa'&&n===1
+  document.querySelector('.disclaimer').hidden=!portada
+  document.querySelector('.avisoBreve').hidden=portada
+  $('modoDetalle').hidden=id!=='previa'||n<5
   for(const [i,x] of ['previa','simulacion','comparar'].entries()){
     $(x).hidden=x!==id
     const a=$('f'+(i+1)).firstElementChild
@@ -524,7 +535,7 @@ function validar(ids=numeros){
   if(!k)return true
   const n=k==='objetivo'?3:k==='limiteCarga'?4:k==='tarifaSensor'?5:7
   if(n===4)$('ajusteEquipo').open=true
-  if(n===7)$('ajustes').open=true
+  if(n===7){nivelDetalle(true);$('ajustes').open=true}
   navegar('previa',n)
   $(k).focus()
   return false
@@ -554,15 +565,15 @@ $('disenos').onkeydown=e=>{
 let fotoVista='foto'
 function abrirFicha(sis,k,vista){
   const D=DISENOS[sis][k],cc={...c,sistema:sis,diseno:k},d=diente(cc),S=SISTEMAS[sis],adv=advertencias(c,sis,k)
-  const foto=sis==='starmet'&&['E','EXX'].includes(k)?['Minería MTG 2024',CAT_MIN+'#page=29']:ORIGEN[sis];fotoVista=foto?vista||'foto':'plano';$('codigoFicha').textContent=S.nombre+' '+k+' · '+D[0]
+  const pag=paginaMineria(c,sis,k),foto=pag?['Catálogo Minería 2024, p. '+pag,CAT_MIN+'#page='+pag]:ORIGEN[sis];fotoVista=foto?vista||'foto':'plano';$('codigoFicha').textContent=S.nombre+' '+k+' · '+D[0]
   const G=GALERIA[sis]||[],L=PAGINAS[sis]||[]
   const vis=fotoVista==='web'&&G.length?`<div class="gal mini">${G.map(([f,tipo,pie])=>`<a href="${L[0][1]}" target="_blank" rel="noopener" class="${tipo}"><img src="${img(f)}" alt="${pie}" loading="lazy"><span><em>${tipo==='dibujo'?'Dibujo':'Foto'}</em>${pie}</span></a>`).join('')}</div>`
    :fotoVista==='foto'&&foto?`<div class="render-w">${perspectiva(sis,k)}<a class="referencia" href="${foto[1]}" target="_blank" rel="noopener">${miniatura(sis,k)} Original MTG ↗</a></div><small>Ilustración orientativa sin escala · <a href="${foto[1]}" target="_blank" rel="noopener">${foto[0]} ↗</a></small>`:`<div class="plano-w">${dienteArte(sis,k,{w:'100%',cotas:true})}${radar(D[1],D[2],D[3],TERRENOS[c.terreno],{col:COLSIS[sis]})}</div><small>${foto?'Perfil ilustrativo. El radar compara la punta con la exigencia del material (trazo discontinuo).':'Esquema orientativo. Las puntuaciones y la geometría son estimaciones.'}</small>`
   $('fichaCuerpo').innerHTML=`<div class="ficha"><div class="vis"><div class="tabs">${foto?`<button data-v="foto" aria-pressed="${fotoVista==='foto'}">Ilustración</button>`:''}<button data-v="plano" aria-pressed="${fotoVista==='plano'||!foto}">Esquema y perfil</button>${G.length?`<button data-v="web" aria-pressed="${fotoVista==='web'}">Galería MTG (${G.length})</button>`:''}</div>${vis}${L.length?`<p class="links">${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</p>`:''}</div>
    <div class="txt"><h4 id="fichaTit">${S.nombre} · ${k} <span style="color:var(--dim);font-weight:400">${D[0]}</span></h4>
-   <span class="req">P ${puntos(D[1],'p')} A ${puntos(D[2],'a')} I ${puntos(D[3],'i')}</span>
+   <span class="req">P ${puntos(D[1],'p',3)} A ${puntos(D[2],'a',3)} I ${puntos(D[3],'i')}</span>
    <p class="nota">${criterio(k)} ${S.url?`<a href="${S.url}" target="_blank" rel="noopener">Ficha del fabricante ↗</a> · P/A/I estimados.`:''}</p>
-   <dl class="ft"><dt>Sistema</dt><dd>${S.nombre}${sis==='martillo'?'':' (sin martillo)'}</dd><dt>Máquinas</dt><dd>${S.rango[0]}–${S.rango[1]} t${sis==="zenith"?" (S)":""}</dd>
+   <dl class="ft"><dt>Sistema</dt><dd>${S.nombre}${sis==='martillo'?'':' (sin martillo)'}</dd><dt>Máquinas</dt><dd>${S.rango[0]}–${S.rango[1]} t${['starmet','zenith','advansys','nemicast'].includes(sis)?' (S)':""}</dd>
    <dt>Vida del juego en ${TERRENOS[c.terreno].nombre.toLowerCase()}</dt><dd>${fmt(vidaJuego(d))} h</dd>
    <dt>Penetración nuevo → gastado</dt><dd>${fmt(d.penF*100)} → ${fmt(d.penF*(1-d.afilado)*100)} %</dd>
    <dt>Cambio de ${c.n} dientes</dt><dd>${fmt(minutos(cc)*c.n+6)} min</dd><dt>Precio por diente</dt><dd>${fmt(d.coste)} €</dd>
@@ -663,7 +674,7 @@ function mostrarGET(evento,sonar=true){
  temporizadorGET=setTimeout(cerrarGET,10000)
 }
 function alarmaPerdida(e){
- const resultado=e.tri?'La pieza ha llegado a la trituradora':'Pieza recuperada antes de la trituradora'
+ const resultado=c.riesgoBase===0?'Frente sin exposición a trituradora':e.tri?'La pieza ha llegado a la trituradora':'Pieza recuperada antes de la trituradora'
  ultimoGET={hora:reloj(s.t).txt,resultado}
  $('estadoGET').textContent='Avisos de pérdida · '+(++avisosGET)+' · '+ultimoGET.hora
  $('ultimoGET').hidden=false
@@ -896,7 +907,7 @@ let e3d=null,modo3d=false
 const lienzo=document.createElement('div');lienzo.className='lienzo';cv.before(lienzo);lienzo.append(cv,$('alertaGET'))
 const cv3=document.createElement('canvas');cv3.id='cv3';cv3.tabIndex=0;cv3.setAttribute('aria-label','Escena 3D de la mina: arrastra para girar, rueda o pellizco para acercar, flechas para girar');lienzo.prepend(cv3)
 async function pon3d(on){
-  if(on&&!e3d){try{const m=await import('./scene3d.js?v=3d7445ce9262');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
+  if(on&&!e3d){try{const m=await import('./scene3d.js?v=e0aa982ce4a2');e3d=m.crea(cv3);if(recorrido)volar()}catch(err){console.warn('3D no disponible',err);on=false}}
   modo3d=on;lienzo.classList.toggle('es3d',on);document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vista==='3d')===on)))
   $('giro3d').hidden=!on;sucio=true}
 let recorrido=null
@@ -1295,10 +1306,14 @@ function pintaPlan(){
    <div><b>${riesgo(r.lesiones)}</b><small>lesiones esperadas</small></div>
    <div><b>≈ ${real<90?fmt(real)+' s':fmt(real/60,1)+' min'}</b><small>de simulación hasta el objetivo</small></div>`
   const q=ciclo(c,estado(c)),m=medida(c)
-  $('logistica').innerHTML=`<div><b>${fmt(q.ton,2)} t</b><small>capacidad por palada nueva · ${fmt(q.seg,1)} s</small></div>
+  $('logistica').innerHTML=`<div><b>${fmt(Math.min(q.ton,c.contenedor,c.objetivo),2)} t</b><small>capacidad por palada nueva · ${fmt(q.seg,1)} s</small></div>
    <div><b>${fmt(r.viajes)} viajes</b><small>caja de ${c.contenedor} t · ${fmt(r.espera,1)} h en relevos</small></div>
-   <div><b>${fmt(r.coste,0)} €</b><small>repuestos prorrateados por desgaste y ${fmt(r.coste_danos)} € de daños esperados</small></div></div>`
-  $('planSensor').textContent=(r.deteccion?'GET DETECTION · '+fmt(r.coste_sensor,2)+' € · '+c.riesgoSensor+' %':'Sin detección · '+c.riesgoBase+' %')+' · Llegada a trituradora por pérdida'
+   <div><b>${fmt(r.coste,2)} €</b><small>Coste total estimado al objetivo</small></div>`
+  $('costePlan').innerHTML='<p>'+origenPAI(c)+' · '+fmt(r.eur_t,4)+' €/t</p><dl>'+[
+    ['Máquina y operador',r.coste_maquina],['Repuestos por desgaste e incidencias',r.coste_dientes],['Daños esperados',r.coste_danos],
+    ['Energía adicional',r.coste_energia],['Coste de detección',r.coste_sensor]
+  ].map(([k,v])=>`<div><dt>${k}</dt><dd>${fmt(v,2)} €</dd></div>`).join('')+'</dl>'
+  $('planSensor').textContent=(r.deteccion?'GET DETECTION · '+fmt(r.coste_sensor,2)+' € · '+riesgoDetectado(c)+' %':'Sin detección · '+c.riesgoBase+' %')+' · Llegada a trituradora por pérdida'
   if(r.deteccion){
     const {neto}=balanceSensor(c,r)
     $('planSensor').textContent+=' · Saldo al objetivo · '+(neto>0?'+':'')+fmt(neto,2)+' €'
@@ -1324,7 +1339,7 @@ $('buscar').onclick=()=>{
  if(!best){div.textContent='Ninguna combinación pasa todos los criterios. Revisa las advertencias de penetración, abrasión e impacto.';return}
  const actual=prevision(),delta=actual.coste-best.coste
  const txt=delta>0?'Ahorro previsto de '+fmt(delta)+' € frente al actual.':delta<0?'El actual cuesta '+fmt(-delta)+' € menos, pero presenta avisos.':'Mismo coste previsto que el equipo actual.'
- div.innerHTML=`<b>${etq(best)} · ${fmt(best.eur_t,3)} €/t</b> · ${validas.length} opciones sin avisos para todo el objetivo. ${txt} ${codigo(best)!==codigo(c)?'<button id="verMejor">Comparar con el actual</button>':''}<br><small>Estimación con los precios introducidos y riesgos supuestos. Verifica talla y adaptación del labio antes de decidir.</small>`
+ div.innerHTML=`<b>${etq(best)} · ${fmt(best.eur_t,3)} €/t</b> · ${origenPAI(c,best.sistema,best.diseno)} · ${validas.length} opciones sin avisos para todo el objetivo. ${txt} ${codigo(best)!==codigo(c)?'<button id="verMejor">Comparar con el actual</button>':''}<br><small>Resultado del modelo. Verifica el montaje y realiza ensayos comparables antes de elegir proveedor.</small>`
  if($('verMejor'))$('verMejor').onclick=()=>{fija=codigo(c);alternativa=codigo(best);guardar();navegar('comparar')}
 }
 function calibrar(valores){
@@ -1577,11 +1592,11 @@ function compararPar(){
     <div><small>Producción de B</small><b>${delta(b.th-a.th,1,' t/h')}</b></div>
     <div><small>Paradas de B</small><b>${delta(b.parado-a.parado,3,' h')}</b></div>`
   const datos=[a,b].map(r=>({...r,dias:r.horas/jornada(c),vida:vidaJuego(r.d)}))
-  const sensor=datos.map(x=>`<td>${x.deteccion?'GET DETECTION · '+c.riesgoSensor+' %':'Sin detección · '+c.riesgoBase+' %'}</td>`).join('')
-  const tabla=`<table class="ab" ><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody><tr><th>Llegada a trituradora por pérdida</th>${sensor}</tr><tr><th>Energía</th>${datos.map(x=>'<td>'+energiaTexto(x)+'</td>').join('')}</tr>${cifras.map(([label,k,dec,unit,dir])=>{
+  const sensor=datos.map(x=>`<td>${x.deteccion?'GET DETECTION · '+riesgoDetectado(c)+' %':'Sin detección · '+c.riesgoBase+' %'}</td>`).join('')
+  const tabla=`<table class="ab" ><thead><tr><th>Indicador</th><th>A · ${etq(a)}</th><th>B · ${etq(b)}</th></tr></thead><tbody><tr><th>Origen de P/A/I</th>${datos.map(x=>'<td>'+origenPAI(c,x.sistema,x.diseno)+'</td>').join('')}</tr><tr><th>Llegada a trituradora por pérdida</th>${sensor}</tr><tr><th>Energía</th>${datos.map(x=>'<td>'+energiaTexto(x)+'</td>').join('')}</tr>${cifras.map(([label,k,dec,unit,dir])=>{
     const real=datos.map(x=>x[k])
     const val=real.map(v=>k==='lesiones'?riesgo(v):fmt(v,k==='dias'&&v<.01?3:dec))
-    return `<tr><th scope="row">${label}</th>${val.map((v,i)=>`<td class="${val[0]!==val[1]&&(real[i]-real[1-i])*dir>0?'mejor':''}">${v}${unit}</td>`).join('')}</tr>`
+    return `<tr><th scope="row">${label}</th>${val.map((v,i)=>`<td >${v}${unit}</td>`).join('')}</tr>`
   }).join('')}</tbody></table>`
   const alertas=[a,b].map((r,i)=>{
     const adv=advertencias(c,r.sistema,r.diseno)
@@ -1589,6 +1604,7 @@ function compararPar(){
   }).join('')+(c.n===(variante(c)?.[3]||MAQUINAS[c.maquina].n)?'':`<div class="alerta">El cazo de referencia tiene ${variante(c)?.[3]||MAQUINAS[c.maquina].n} dientes. Ambos escenarios usan ${c.n}.</div>`)
   return {a,b,balance,tabla,alertas,q}
 }
+$('limitesAB').innerHTML=limites
 const metodo='Previsión a igual objetivo, sin límite de días. Se ajusta la última palada. Repuestos prorrateados: cuenta lo gastado de cada juego, también del que queda montado. El relevo cuenta como tiempo de máquina. La conversión se imputa según la oferta. Se excluye el acarreo. P/A/I de competidores por analogía. Ahorro de B = coste de A menos coste de B, incluidos máquina, operador, repuestos y daños esperados en trituradora. Las lesiones son valores esperados del modelo, no accidentes registrados.'
 function trabajo(){
   return lugar()+' · '+fmt(c.densidad,2)+' t/m³ · '+MAQUINAS[c.maquina].nombre+' · '+TERRENOS[c.terreno].nombre+' · '+fmt(c.objetivo)+' t · '+c.n+' dientes · Cambio al '+c.umbral+' %'+condiciones()
@@ -1620,10 +1636,9 @@ function comparativa(){
   $('resultados').innerHTML=tabla
   $('avisosAB').innerHTML=alertas
   $('metodo').textContent=metodo+' '+[a,b].filter(r=>Object.keys(medida({...c,sistema:r.sistema,diseno:r.diseno})).length).map(r=>'Ajustes de campo en '+etq(r)+'.').join(' ')
-  const best=rows.find(r=>!advertencias(c,r.sistema,r.diseno).length)||rows[0]
-  $('optimo').textContent=(advertencias(c,best.sistema,best.diseno).length?'Sin opciones libres de avisos. Menor coste · ':'Menor coste sin avisos de terreno · ')+etq(best)+' · '+fmt(best.eur_t,3)+' €/t. Selecciona una opción para verla como B.'
+  $('optimo').textContent='Orden por avisos y coste simulado. La posición depende de los supuestos. Para elegir proveedor se necesitan ensayos comparables.'
   $('tabla').innerHTML='<table><thead><tr><th>Opción</th><th>t/h</th><th>Días</th><th>Cambios</th><th>Parada (h)</th><th>Lesiones esp.</th><th>€/t</th></tr></thead><tbody>'+rows.map(r=>
-    `<tr class="${codigo(r)===codigo(b)?'sel':''}"><th><button data-id="${codigo(r)}" ${codigo(r)===codigo(a)?'disabled':''}>${codigo(r)===codigo(a)?'A · ':codigo(r)===codigo(b)?'B · ':''}${etq(r)}${advertencias(c,r.sistema,r.diseno).length?' ⚠':''}<small>${r.d.nombre} · P${r.d.pen} A${r.d.abr} I${r.d.imp}</small></button></th><td>${fmt(r.th,1)}</td><td>${fmt(r.horas/jornada(c),2)}</td><td>${r.cambios}</td><td>${fmt(r.parado,3)}</td><td>${riesgo(r.lesiones)}</td><td>${fmt(r.eur_t,3)}</td></tr>`).join('')+'</tbody></table>'
+    `<tr class="${codigo(r)===codigo(b)?'sel':''}"><th><button data-id="${codigo(r)}" ${codigo(r)===codigo(a)?'disabled':''}>${codigo(r)===codigo(a)?'A · ':codigo(r)===codigo(b)?'B · ':''}${etq(r)}${advertencias(c,r.sistema,r.diseno).length?' ⚠':''}<small>${r.d.nombre} · P${r.d.pen} A${r.d.abr} I${r.d.imp}</small><small>${origenPAI(c,r.sistema,r.diseno)}</small></button></th><td>${fmt(r.th,1)}</td><td>${fmt(r.horas/jornada(c),2)}</td><td>${r.cambios}</td><td>${fmt(r.parado,3)}</td><td>${riesgo(r.lesiones)}</td><td>${fmt(r.eur_t,3)}</td></tr>`).join('')+'</tbody></table>'
 }
 $('tabla').onclick=e=>{
   const b=e.target.closest('button')
@@ -1642,7 +1657,7 @@ function informe(){
    Máquina y operador ${fmt(c.coste_hora,2)} €/h · Diente base ${fmt(c.coste_diente,2)} € · Daño por incidente en trituradora ${fmt(c.coste_trituradora)} €</p>
    <p>${[a,b].map((r,i)=>(i?'B':'A')+' · '+etq(r)+' · '+fmt(r.d.coste,2)+' €/punta · '+fmt((r.min_cambio-6)/c.n,1)+' min/punta'+(Object.keys(medida({...c,sistema:r.sistema,diseno:r.diseno})).length?' · ajustes de campo':'')).join('<br>')}</p>
    ${resultado}<h3>Previsión A/B para ${fmt(c.objetivo)} t</h3><div class="balance">${balance}</div>${q.resumen.replaceAll('<details','<details open')}${tabla}${alertas}${desglose(q)}
-   <footer><b>Ejercicio piloto de 498advance. No es una aplicación oficial de MTG.</b> ${metodo} Estimaciones orientativas. Comprueba los valores de operación, costes y riesgo. Validar con datos de campo.</footer>`
+   <footer><b>Ejercicio piloto de 498advance. No es una aplicación oficial de MTG.</b> ${metodo} ${limites}<a href="estudio.html" target="_blank" rel="noopener">Método y fuentes</a> · <a href="${usgs}" translate="no">USGS Mineral Commodity Summaries 2025</a> <span>(producción nacional)</span></footer>`
 }
 window.addEventListener('beforeprint',informe)
 pintarConfig();reiniciar();navegar('previa',1,false)
@@ -1697,7 +1712,7 @@ function pintaFuentes(){const el=$('fuentesWeb');if(!el||el.dataset.ok)return;el
    <div class="fw">${Object.entries(g).map(([t,L])=>`<div><h5>${t}</h5><ul>${L.map(([x,u])=>`<li>${restringida(u)?x+' · '+new URL(u).hostname+' (acceso limitado)':`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`}</li>`).join('')}</ul></div>`).join('')}</div>
    <p class="nota">Casi todas las cifras proceden de fabricantes o vendedores, no de estudios independientes. MTG no publica tiempos de cambio. No hay estadística pública de lesiones por diente cambiado: el riesgo sigue siendo un supuesto, apoyado en incidentes documentados.</p>`}
 // Enlaces: ?paso=5 (fijación) · ?paso=6 (dientes) · &fuentes abre las fuentes
-{const q=new URLSearchParams(location.search),n=+q.get('paso');if(n>=1&&Number.isInteger(n)&&n<=7&&!q.get('ficha')&&!q.get('demo')){irPaso(n);if(q.has('fuentes')){const d=$('fuentesWeb');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),300)}}}}
+{const q=new URLSearchParams(location.search),n=+q.get('paso');if(n>=1&&Number.isInteger(n)&&n<=7&&!q.get('ficha')&&!q.get('demo')){irPaso(n);if(q.has('fuentes')){nivelDetalle(true);const d=$('fuentesWeb');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),300)}}}}
 
 if(_q.has('faq'))$('abrirFAQ').click()
 if(_q.get('vista')==='ofertas')navegar('comparar')

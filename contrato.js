@@ -1,5 +1,5 @@
-import {diente,minutos,clave,proyectar,reparto,tallaTwinmet,aplicacion,advertencias,estadoSensor} from './model.js?v=3d7445ce9262'
-import {aptitud} from './operacion.js?v=3d7445ce9262'
+import {placaIncompatible,disenosPara,sistemasPara,diente,minutos,clave,proyectar,reparto,tallaTwinmet,aplicacion,advertencias,estadoSensor} from './model.js?v=e0aa982ce4a2'
+import {aptitud} from './operacion.js?v=e0aa982ce4a2'
 export function referencia(c){
  const t=c.tallas?.[c.sistema],k=c.diseno
  if(c.sistema==='twinmet'){
@@ -26,6 +26,8 @@ export function montaje(c,a,b,A,B){
  const conversion=B.ruta==='conversion'
  const valido=(o,x)=>{
   const t=o.talla||c.tallas[x.sistema]
+  if(!sistemasPara(c.peso,c).includes(x.sistema)||!disenosPara(x.sistema,c.peso,c).includes(x.diseno))return false
+  if((o===A||!conversion)&&placaIncompatible(c,x.sistema))return false
   if(c.tallas[x.sistema]&&c.tallas[x.sistema]!==t)return false
   if(c.insights&&x.sistema==='veemet'&&!(+t>=190))return false
   if(x.sistema==='twinmet'&&(t!==tallaTwinmet(c.peso,c)||!c.tallas.twinmet))return false
@@ -53,7 +55,7 @@ export function costeContrato(c,o,extremo='',tarifa=c.energia?.precio){
  const precio=(o['precio'+extremo]??o.precio??central.coste/fx)*fx
  const min=o['min'+extremo]??o.min??minutos(c)
  const vida=o['vida'+(extremo==='Alta'?'Baja':extremo==='Baja'?'Alta':'')]??o.vida
- const calc={...c,energia:{...c.energia,precio:tarifa},medidas:{[clave(c)]:{precio,min,vida:vida?vida*Math.max(...reparto(c.n))*100/c.umbral:central.vida}}}
+ const calc={...c,tasaPerdida:o.perdidas100k==null?undefined:o.perdidas100k/1e5,energia:{...c.energia,precio:tarifa},medidas:{[clave(c)]:{precio,min,vida:vida?vida*Math.max(...reparto(c.n))*100/c.umbral:central.vida}}}
  const r=proyectar(calc)
  const porJuego=r.unidadesConsumidas/c.n
  let kit=0,inicial=0
@@ -76,7 +78,7 @@ export function costeContrato(c,o,extremo='',tarifa=c.energia?.precio){
  return {...r,d:diente(calc),sistema:c.sistema,diseno:c.diseno,desembolso,residual,desgaste,fijo,stock,parado:r.parado+(o.paro||0),horas:r.horas+(o.paro||0),th:r.ton/(r.horas+(o.paro||0)),coste:total,eur_t:total/r.ton}
 }
 export function sensibilidad(c,a,b,A,B){
- const p=c.energia?.precio||0,vals=[c.energia?.baja??p,c.energia?.alta??p]
+ const p=c.energia?.precio||0,vals=[c.energia?.baja??p,p,c.energia?.alta??p]
  const escenarios=['Baja','','Alta'].map(ext=>[costeContrato({...c,...a},A,ext),costeContrato({...c,...b},B,ext)])
  const deltas=[]
  for(const [x] of escenarios)for(const [,y] of escenarios)for(const t of vals){
@@ -84,5 +86,28 @@ export function sensibilidad(c,a,b,A,B){
    deltas.push(x.coste-y.coste+variacion)
  }
  const [x,y]=escenarios[1],dif=x.coste-y.coste,du=x.energia.total-y.energia.total
- return {x,y,escenarios,min:Math.min(...deltas),max:Math.max(...deltas),tope:y.d.coste+dif/y.unidadesConsumidas,umbral:!c.energia?.incluida&&Math.abs(du)>1e-8?p-dif/du:null}
+ // Límites de escenarios, sin asignar probabilidades ni inventar cotizaciones.
+ const costes=(r,t)=>r.coste+(c.energia?.incluida?0:r.energia.total*(t-p))
+ const rangos=[0,1].map(i=>{
+   const opciones=escenarios.flatMap(par=>vals.flatMap(t=>{
+     const r=par[i],total=costes(r,t)
+     return [total/r.ton,(total-r.coste_danos)/r.ton]
+   }))
+   return [Math.min(...opciones),Math.max(...opciones)]
+ })
+ // Cada prueba varía una sola hipótesis respecto a la oferta central.
+ const impacto=[['Sin daños en trituradora',y.coste_danos-x.coste_danos]]
+ const sinPerdidas=[a,b].map((perfil,i)=>costeContrato({...c,...perfil},{...(i?B:A),perdidas100k:0}))
+ impacto.push(['Sin pérdidas completas',sinPerdidas[0].coste-sinPerdidas[1].coste-dif])
+ const extremo=xs=>xs.reduce((u,v)=>Math.abs(u)>Math.abs(v)?u:v,0)
+ if(!c.energia?.incluida&&vals.some(t=>t!==p))impacto.push(['Tarifa energética',extremo(vals.map(t=>du*(t-p)))])
+ for(const [k,n] of [['precio','Precio de las puntas'],['vida','Vida del juego'],['min','Minutos de cambio'],['migracion','Conversión']]){
+   const cambios=[a,b].map((perfil,i)=>{
+     const o=i?B:A,centro=i?y:x
+     return [0,...['Baja','Alta'].filter(e=>o[k+e]!=null).map(e=>costeContrato({...c,...perfil},{...o,[k]:o[k+e]}).coste-centro.coste)]
+   })
+   if(cambios.some(v=>v.length>1))impacto.push([n,extremo(cambios[0].flatMap(u=>cambios[1].map(v=>u-v)))])
+ }
+ impacto.sort((u,v)=>Math.abs(v[1])-Math.abs(u[1]))
+ return {x,y,escenarios,rangos,impacto,min:Math.min(...deltas),max:Math.max(...deltas),tope:y.d.coste+dif/y.unidadesConsumidas,umbral:!c.energia?.incluida&&Math.abs(du)>1e-8?p-dif/du:null}
 }

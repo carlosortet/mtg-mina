@@ -4,9 +4,9 @@ Simulador de selección y desgaste de dientes de excavadora para minería y cons
 
 Selecciona uno de los 13 países o parte de un escenario de mina. Elige el material, las toneladas objetivo, la excavadora, la fijación y el diente. Revisa el plan y compara las alternativas para el mismo trabajo.
 
-Las cifras de vida útil, tiempos, riesgos y costes son estimaciones editables. Confirma la compatibilidad del labio y los componentes con el fabricante antes de comprar. Consulta el [estudio técnico](estudio.md) para conocer los supuestos.
+Las cifras de vida útil, tiempos, riesgos y costes son estimaciones editables. Confirma la compatibilidad del labio y los componentes con el fabricante antes de comprar. Consulta el [apartado de método y fuentes](https://mtg-mina.carlos-ortet.workers.dev/estudio.html) para conocer los supuestos.
 
-[Abrir simulador](https://carlosortet.github.io/mtg-mina/) · [Probar el aviso de desprendimiento](https://carlosortet.github.io/mtg-mina/?demo=sensor)
+[Abrir simulador](https://mtg-mina.carlos-ortet.workers.dev/) · [Probar el aviso de desprendimiento](https://mtg-mina.carlos-ortet.workers.dev/?demo=sensor)
 
 En **Fijación** puedes simular GET DETECTION con TWINMET o VEEMET desde la talla 190. La tarifa y las probabilidades de llegada a trituradora son hipótesis editables. La alerta de prueba no añade incidentes ni costes. Durante la simulación, los desprendimientos completos se reflejan en la escena y en el registro.
 

@@ -1,6 +1,6 @@
-import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=3d7445ce9262'
-import {PAGINAS,GENERAL} from './galeria.js?v=3d7445ce9262'
-import {MINAS,fuenteMina} from './lugares.js?v=3d7445ce9262'
+import {MAQUINAS,TERRENOS,SISTEMAS,PAISES} from './model.js?v=e0aa982ce4a2'
+import {PAGINAS,GENERAL} from './galeria.js?v=e0aa982ce4a2'
+import {MINAS,fuenteMina} from './lugares.js?v=e0aa982ce4a2'
 export function preguntas(c,origen,fase=1,todas=false){
  const enlace=(url,t)=>`<a href="${url}" target="_blank" rel="noopener">${t} ↗</a>`
  const mtg=k=>enlace(origen[k][1],origen[k][0])
@@ -12,12 +12,12 @@ export function preguntas(c,origen,fase=1,todas=false){
  ['¿Por qué TM1 y TM3/2 requieren listas de repuestos diferentes?', 'Para labio laminado, TM1 utiliza dos piezas y un espesor de 140 mm. TM3/2 combina una nariz de talla 3 con un intermedio y una punta de talla 2 para labios de 140 o 160 mm. En labios fundidos, la punta maciza MT5U tampoco necesita intermedio. Pide la referencia completa, incluido el anclaje.',mtg('twinmet')],
  ['¿Qué cambia al pasar de dos piezas a TWINMET?', 'La nariz, el portadiente intermedio y la punta forman tres piezas. El intermedio permite renovar la interfaz de la punta sin sustituir el labio completo. Al cotizar, incluye sus dos uniones, las holguras admisibles y el consumo de intermedios por juego. MTG indica que tanto el intermedio como el diente son reversibles.',producto('twinmet')],
  ['¿Se puede pedir cualquier perfil TWINMET para una pala minera?', 'La oferta depende de la talla. Por ejemplo, la tabla TM1 incluye PR y V. Para TM5 y TM7 se ofrecen perfiles más anchos, entre ellos U y W. Confirma la referencia exacta del labio y la disponibilidad de I o P antes de homologar el suministro.',mtg('twinmet')],
- ['¿Qué aporta COMET en una flota de obra con muchas máquinas pequeñas?', 'MTG indica un área de contacto en la punta un 30 % mayor que en KINGMET. La finalidad es reducir deformaciones locales. El retenedor elastomérico se acciona con destornillador. En la prueba de flota registra cambios por turno, limpieza del alojamiento y reutilización permitida del retenedor.',producto('comet')]
+ ['¿Qué aporta COMET en una flota de obra con muchas máquinas pequeñas?', 'MTG indica un área de contacto media de las orejetas del adaptador un 30 % mayor que en KINGMET. La finalidad es reducir deformaciones locales. El retenedor elastomérico se acciona con destornillador. En la prueba de flota registra cambios por turno, limpieza del alojamiento y reutilización permitida del retenedor.',producto('comet')]
  ]],
  ['Penetración y desgaste',[
  ['¿Cómo compruebo si el autoafilado mantiene la productividad hasta el descarte?', 'En el mismo frente compara tiempo de llenado, factor de llenado y litros por tonelada al inicio, a media vida y al límite de retirada. Fotografía el filo con escala y registra la posición. El vaciado inferior de VEEMET favorece que se conserve el perfil de corte. El porcentaje de penetración de la simulación es una hipótesis.',producto('veemet')],
  ['¿Cuándo puede costar más por tonelada una punta con más acero de desgaste?', 'Un filo más ancho puede elevar el esfuerzo de entrada y alargar el ciclo en material mal fragmentado. Compara EX con una geometría de penetración en bancos equivalentes. Registra el número de paladas reales por camión. Una pasada adicional por caja puede anular el ahorro de recambios.',mtg('veemet')],
- ['¿Qué implica el aumento del área de contacto de VEEMET para la vida de la nariz?', 'MTG indica un aumento del 80 % en el área de contacto del encaje y un pasador con un 52 % más de resistencia a la flexión. Son magnitudes de diseño. Mide la holgura de la nariz, el desgaste del adaptador y los pasadores deformados por cada mil horas antes de atribuir una mejora de vida útil.',producto('veemet')],
+ ['¿Qué implica el aumento del área de contacto de VEEMET para la vida de la nariz?', 'MTG indica un aumento del 80 % en el área de contacto del encaje y un anclaje un 52 % más resistente al doblado del pasador. Son magnitudes de diseño. Mide la holgura de la nariz, el desgaste del adaptador y los pasadores deformados por cada mil horas antes de atribuir una mejora de vida útil.',producto('veemet')],
  ['¿Conviene invertir las puntas o rotar posiciones cuando se agotan las esquinas?', 'Registra desgaste residual por posición y el límite de protección del adaptador. La reversibilidad de COMET y TWINMET permite estudiar un giro cuando el manual lo admite. Verifica la compatibilidad de las esquinas y compara el coste de intervenir con el acero adicional aprovechable.',producto('twinmet')]
  ]],
  ['Paradas, seguridad y coste',[

@@ -2380,5 +2380,299 @@
   "Größen- und Adapterbestätigung ausstehend.",
   "Confirmation de taille et d'adaptateur en attente.",
   "Ожидается подтверждение размера и адаптера."
+ ],
+ "MTG puntúa penetración y abrasión sobre # e impacto sobre #. El radar conserva los puntos originales. La exigencia del terreno y el encaje son estimaciones del simulador.": [
+  "MTG rates penetration and abrasion out of # and impact out of #. The radar preserves these scores. Ground requirements and suitability are model estimates.",
+  "MTG bewertet Eindringvermögen und Abrieb mit bis zu # Punkten und Schlagfestigkeit mit bis zu # Punkten. Das Netzdiagramm zeigt die Originalwerte. Bodenanforderungen und Eignung sind Schätzungen des Modells.",
+  "MTG note la pénétration et l’abrasion sur # et les chocs sur #. Le radar conserve les notes originales. Le simulateur estime les exigences du terrain et l’adéquation du profil.",
+  "MTG оценивает проникновение и истирание по шкале до # баллов, ударную стойкость до # баллов. Диаграмма сохраняет исходные оценки. Требования грунта и пригодность профиля рассчитаны моделью."
+ ],
+ "MTG según catálogo de cada aplicación. ESCO, Bradken y Cat por analogía. Los índices no proceden de ensayos cruzados. Los círculos numerados agrupan perfiles coincidentes.": [
+  "MTG scores come from the relevant application catalogue. ESCO, Bradken and Cat scores are estimates by analogy. No comparative trials underpin the indices. Numbered circles group overlapping profiles.",
+  "MTG-Werte stammen aus dem jeweiligen Anwendungskatalog. ESCO, Bradken und Cat wurden analog geschätzt. Vergleichsversuche liegen nicht zugrunde. Nummerierte Kreise gruppieren überlappende Profile.",
+  "Les notes MTG proviennent du catalogue par application. Celles d’ESCO, Bradken et Cat sont estimées par analogie. Les indices ne résultent pas d’essais comparatifs. Les cercles numérotés regroupent les profils superposés.",
+  "Оценки MTG взяты из каталога по области применения. Оценки ESCO, Bradken и Cat получены по аналогии. Сравнительные испытания не проводились в рамках модели. Круги с номерами объединяют совпадающие профили."
+ ],
+ "MTG contempla TWINMET preparado para MFS y VEEMET desde la talla #. Comprueba el montaje instalado.": [
+  "MTG lists MFS-ready TWINMET and VEEMET from size #. Check the installed assembly.",
+  "MTG nennt MFS-fähige TWINMET und VEEMET ab Größe #. Prüfen Sie die verbaute Konfiguration.",
+  "MTG indique TWINMET préparé pour MFS et VEEMET à partir de la taille #. Vérifiez le montage installé.",
+  "MTG указывает совместимость TWINMET с подготовкой под MFS и VEEMET от размера #. Проверьте установленный узел."
+ ],
+ "Las probabilidades son supuestos del ejercicio. La detección no modifica el desgaste, las roturas ni la frecuencia de pérdidas. Con un riesgo base del # %, ambas probabilidades quedan en cero.": [
+  "Probabilities are model assumptions. Detection does not affect wear, breakage or loss frequency. At # % base risk both probabilities are zero.",
+  "Die Wahrscheinlichkeiten sind Modellannahmen. Die Erkennung ändert weder Verschleiß noch Bruch- oder Verlusthäufigkeit. Bei # % Grundrisiko sind beide Wahrscheinlichkeiten null.",
+  "Les probabilités sont des hypothèses. La détection ne modifie ni l’usure ni la fréquence des ruptures ou pertes. Pour un risque de base de # %, les deux probabilités sont nulles.",
+  "Вероятности заданы в модели. Обнаружение не меняет износ, частоту поломок и потерь. При базовом риске # % обе вероятности равны нулю."
+ ],
+ "Precio pendiente de cotización": [
+  "Quote pending",
+  "Angebot ausstehend",
+  "Devis en attente",
+  "Цена уточняется"
+ ],
+ "Obra y minería": [
+  "Construction and mining",
+  "Bau und Bergbau",
+  "Construction et mines",
+  "Строительство и добыча"
+ ],
+ "rango orientativo": [
+  "indicative range",
+  "Richtbereich",
+  "plage indicative",
+  "ориентировочный диапазон"
+ ],
+ "Sistemas por peso y aplicación": [
+  "Systems by weight and application",
+  "Systeme nach Gewicht und Anwendung",
+  "Systèmes par poids et application",
+  "Системы по массе и применению"
+ ],
+ "dato de campo": [
+  "field input",
+  "Felddaten",
+  "donnée terrain",
+  "полевые данные"
+ ],
+ "estimación": [
+  "estimate",
+  "Schätzung",
+  "estimation",
+  "оценка"
+ ],
+ "penetración retenida (S)": [
+  "retained penetration (S)",
+  "verbleibendes Eindringvermögen (S)",
+  "pénétration conservée (S)",
+  "сохранение проникновения (S)"
+ ],
+ "Prima de referencia (S)": [
+  "Reference premium (S)",
+  "Modellaufschlag (S)",
+  "Surcoût de référence (S)",
+  "Расчётная наценка (S)"
+ ],
+ "Frente sin exposición a trituradora": [
+  "No exposure to crusher risk",
+  "Kein Brecherrisiko",
+  "Aucun risque pour le concasseur",
+  "Риск для дробилки отсутствует"
+ ],
+ "Método y fuentes": [
+  "Method and sources",
+  "Methode und Quellen",
+  "Méthode et sources",
+  "Методика и источники"
+ ],
+ "Método y límites": [
+  "Method and limits",
+  "Methode und Grenzen",
+  "Méthode et limites",
+  "Методика и ограничения"
+ ],
+ "Esta guía explica cómo interpretar la simulación. Puedes consultarla cuando quieras. Para comparar ofertas, comprueba los supuestos con mediciones de tu explotación.": [
+  "This guide explains how to interpret the simulation. Refer to it at any time. Check assumptions against site measurements when comparing bids.",
+  "Dieser Leitfaden hilft bei der Auswertung der Simulation. Prüfen Sie beim Angebotsvergleich die Annahmen anhand von Messungen vor Ort.",
+  "Ce guide vous aide à interpréter la simulation. Avant de comparer les offres, vérifiez les hypothèses avec les mesures de votre exploitation.",
+  "Здесь объясняется, как интерпретировать результаты моделирования. При сравнении предложений проверяйте допущения по данным своего предприятия."
+ ],
+ "Los siguientes parámetros todavía requieren datos industriales reales": [
+  "The following parameters still require actual operating data",
+  "Für folgende Parameter fehlen noch reale Betriebsdaten",
+  "Les paramètres suivants nécessitent encore des données réelles d’exploitation",
+  "Для следующих параметров ещё нужны реальные производственные данные"
+ ],
+ "Duración de cada diente por material.": [
+  "Service life of each tooth by material.",
+  "Standzeit jedes Zahns je Material.",
+  "Durée de vie de chaque dent par matériau.",
+  "Срок службы каждого зуба по типу материала."
+ ],
+ "Probabilidad de rotura, pérdida y accidente.": [
+  "Probability of breakage, loss and accidents.",
+  "Wahrscheinlichkeit von Bruch, Verlust und Unfällen.",
+  "Probabilités de rupture, de perte et d’accident.",
+  "Вероятность поломки, потери и несчастного случая."
+ ],
+ "Consumo energético atribuible a cada geometría.": [
+  "Energy consumption attributable to each tooth geometry.",
+  "Energieverbrauch je Zahngeometrie.",
+  "Consommation énergétique attribuable à chaque géométrie.",
+  "Энергопотребление, обусловленное каждой геометрией зуба."
+ ],
+ "Precios y tiempos efectivos de sustitución.": [
+  "Actual prices and replacement times.",
+  "Tatsächliche Preise und Wechselzeiten.",
+  "Prix et durées de remplacement réels.",
+  "Фактические цены и время замены."
+ ],
+ "Equivalencia de prestaciones entre fabricantes.": [
+  "Performance equivalence across manufacturers.",
+  "Leistungsgleichwertigkeit verschiedener Hersteller.",
+  "Équivalence des performances entre fabricants.",
+  "Сопоставимость характеристик разных производителей."
+ ],
+ "Qué respalda cada fuente": [
+  "What each source supports",
+  "Was die Quellen belegen",
+  "Ce que documente chaque source",
+  "Что подтверждают источники"
+ ],
+ "Producción por país": [
+  "Production by country",
+  "Produktion nach Land",
+  "Production par pays",
+  "Добыча по странам"
+ ],
+ "La cuota mundial de cada mineral se calcula con las estimaciones de #. Se divide la producción del país entre el total mundial y se multiplica por #. Esta cuota solo aporta contexto y no interviene en el cálculo de desgaste ni de coste por tonelada.": [
+  "Each mineral’s global share uses # estimates. Divide national output by world output and multiply by #. This share provides context only and does not affect wear or cost per tonne.",
+  "Die Anteile basieren auf den Schätzungen für #. Die Landesproduktion wird durch die Weltproduktion geteilt und mit # multipliziert. Der Wert dient der Einordnung und hat keinen Einfluss auf Verschleiß oder Kosten je Tonne.",
+  "Pour chaque minerai, la part mondiale repose sur les estimations de #. On divise la production du pays par le total mondial et on multiplie par #. Cette part est indicative et ne modifie ni l’usure ni le coût par tonne.",
+  "Для каждого минерала по оценкам за # год добычу страны делят на мировую и умножают на #. Эта доля служит справкой и не влияет на износ или затраты на тонну."
+ ],
+ "Tablas del USGS por mineral (PDF, página #)": [
+  "USGS tables by mineral (PDF, page #)",
+  "USGS-Tabellen nach Rohstoff (PDF, Seite #)",
+  "Tableaux USGS par minerai (PDF, page #)",
+  "Таблицы USGS по минералам (PDF, стр. #)"
+ ],
+ "Diseño de los dientes": [
+  "Tooth design",
+  "Zahndesign",
+  "Conception des dents",
+  "Конструкция зубьев"
+ ],
+ "MTG Construcción y Canteras # ↗": [
+  "MTG Construction and Quarries # ↗",
+  "MTG Bau und Steinbrüche # ↗",
+  "MTG Construction et carrières # ↗",
+  "MTG Строительство и карьеры # ↗"
+ ],
+ "MTG Minería # ↗": [
+  "MTG Mining # ↗",
+  "MTG Bergbau # ↗",
+  "MTG Mines # ↗",
+  "MTG Горное дело # ↗"
+ ],
+ "pp. #, # y #": [
+  "pp. #, # and #",
+  "S. #, # und #",
+  "p. #, # et #",
+  "стр. #, # и #"
+ ],
+ "MTG puntúa penetración y abrasión sobre # e impacto sobre #. El simulador estima las puntuaciones de ESCO, Bradken y Cat por similitud de perfiles. No hay ensayos comparativos que validen esas equivalencias en el modelo.": [
+  "MTG rates penetration and abrasion out of # and impact out of #. The model estimates ESCO, Bradken and Cat scores by profile similarity. These equivalences lack comparative trials.",
+  "MTG bewertet Eindringvermögen und Abrieb mit bis zu # Punkten und Schlagfestigkeit mit bis zu #. Die Werte für ESCO, Bradken und Cat beruhen auf Profilähnlichkeit. Vergleichsversuche fehlen.",
+  "MTG note la pénétration et l’abrasion sur # et les chocs sur #. Les notes ESCO, Bradken et Cat sont estimées par analogie de profil. Ces équivalences restent à valider par des essais comparatifs.",
+  "MTG оценивает проникновение и истирание по шкале до # баллов, ударную стойкость до # баллов. Оценки ESCO, Bradken и Cat основаны на сходстве профилей. Для проверки нужны сравнительные испытания."
+ ],
+ "Detección de pérdidas": [
+  "Loss detection",
+  "Verlusterkennung",
+  "Détection des pertes",
+  "Обнаружение потери"
+ ],
+ "MTG documenta la compatibilidad de TWINMET preparado para MFS y de VEEMET desde la talla #. Las probabilidades de recuperación y los daños evitados son estimaciones. Los fragmentos conservan el riesgo base.": [
+  "MTG lists MFS-ready TWINMET and VEEMET from size #. Recovery probabilities and avoided damage are estimates. Fragments retain the baseline risk.",
+  "MTG nennt MFS-fähige TWINMET und VEEMET ab Größe #. Bergungswahrscheinlichkeiten und vermiedene Schäden sind Schätzungen. Bei Bruchstücken bleibt das Grundrisiko bestehen.",
+  "MTG indique TWINMET préparé pour MFS et VEEMET à partir de la taille #. Les probabilités de récupération et les dommages évités sont estimés. Les fragments conservent le risque de base.",
+  "MTG указывает совместимость TWINMET с подготовкой под MFS и VEEMET от размера #. Возврат и предотвращённый ущерб оцениваются моделью. Для фрагментов сохраняется базовый риск."
+ ],
+ "Resultados de campaña": [
+  "Campaign results",
+  "Einsatzergebnisse",
+  "Résultats de campagne",
+  "Результаты работ"
+ ],
+ "El simulador suma la carga de cada pasada, las horas de trabajo, las esperas y las paradas. Divide el coste total estimado entre las toneladas movidas. Las fichas de las minas aportan contexto histórico y los escenarios representan una sola excavadora.": [
+  "The model adds the loads, operating hours, waiting time and downtime. It divides total estimated cost by tonnes moved. Mine records provide historical context. Each scenario represents one excavator.",
+  "Das Modell summiert Lademengen, Einsatz-, Warte- und Stillstandszeiten. Die geschätzten Gesamtkosten werden durch die bewegten Tonnen geteilt. Die Minenprofile liefern historischen Kontext. Jedes Szenario beschreibt einen Bagger.",
+  "Le modèle cumule les charges, les heures de travail, les attentes et les arrêts. Le coût total estimé est divisé par les tonnes déplacées. Les fiches des mines donnent le contexte historique. Chaque scénario représente une seule pelle.",
+  "Модель суммирует загрузку, время работы, ожидания и простоя. Расчётные затраты делятся на перемещённые тонны. Данные рудников дают историческую справку. Сценарий описывает один экскаватор."
+ ],
+ "Consulta de las fuentes de USGS y MTG": [
+  "USGS and MTG sources accessed",
+  "USGS- und MTG-Quellen abgerufen",
+  "Sources USGS et MTG consultées",
+  "Дата обращения к источникам USGS и MTG"
+ ],
+ "Simulación no oficial": [
+  "Unofficial simulation",
+  "Inoffizielle Simulation",
+  "Simulation non officielle",
+  "Неофициальная симуляция"
+ ],
+ "Básica": [
+  "Basic",
+  "Einfach",
+  "Simple",
+  "Базовый"
+ ],
+ "Experta": [
+  "Expert",
+  "Experte",
+  "Expert",
+  "Экспертный"
+ ],
+ "Vista": [
+  "View",
+  "Ansicht",
+  "Vue",
+  "Режим"
+ ],
+ "Coste total estimado al objetivo": [
+  "Estimated total cost to target",
+  "Gesamtkosten bis zum Ziel",
+  "Coût total estimé à l’objectif",
+  "Оценка полных затрат до цели"
+ ],
+ "Repuestos por desgaste e incidencias": [
+  "Wear and incident replacements",
+  "Ersatzteile für Verschleiß und Schäden",
+  "Pièces pour usure et incidents",
+  "Запчасти при износе и происшествиях"
+ ],
+ "Rango simulado": [
+  "Modelled range",
+  "Modellbereich",
+  "Plage simulée",
+  "Расчётный диапазон"
+ ],
+ "Origen de P/A/I": [
+  "Source of P/A/I",
+  "Quelle für P/A/I",
+  "Source P/A/I",
+  "Источник P/A/I"
+ ],
+ "Sin daños en trituradora": [
+  "No crusher damage",
+  "Ohne Brecherschäden",
+  "Sans dommages au concasseur",
+  "Без повреждений дробилки"
+ ],
+ "Sin pérdidas completas": [
+  "No complete losses",
+  "Ohne vollständige Zahnverluste",
+  "Sans pertes complètes",
+  "Без полных потерь"
+ ],
+ "Qué supuestos cambian más el saldo A − B": [
+  "Assumptions with most impact on A − B",
+  "Größte Einflussfaktoren auf A − B",
+  "Hypothèses les plus influentes sur A − B",
+  "Что сильнее всего влияет на разницу A − B"
+ ],
+ "Exigencia estimada sobre # en penetración y abrasión y sobre # en impacto.": [
+  "Estimated requirement out of # for penetration and abrasion and # for impact.",
+  "Anforderungen bis # für Eindringvermögen und Abrieb und bis # für Schlagfestigkeit.",
+  "Exigence estimée sur # pour la pénétration et l’abrasion et sur # pour les chocs.",
+  "Требования до # баллов для проникновения и истирания, до # для ударной стойкости."
+ ],
+ "Estudio técnico del diente de excavadora": [
+  "Technical study of excavator teeth",
+  "Technische Studie zu Baggerzähnen",
+  "Étude technique des dents de pelle",
+  "Техническое исследование зубьев экскаватора"
  ]
 }

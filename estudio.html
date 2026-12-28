@@ -1,13 +1,86 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MTG Mina · Estudio del diente de excavadora</title><link rel="stylesheet" href="style.css?v=3d7445ce9262">
-<style>body{max-width:980px;margin:0 auto;padding:20px}article{overflow-wrap:anywhere}article h1{font-size:24px}article h2{font-size:13px;margin-top:28px}
-article table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}article td,article th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-article th{color:var(--y)}article li{margin:4px 0}article a{color:var(--c)}article p,article li{line-height:1.55}</style></head>
-<body><p><a href="./" style="color:var(--c)">← Volver al simulador</a><select id="idioma" style="float:right" aria-label="Idioma" translate="no"><option value="de">Deutsch</option><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="ru">Русский</option></select></p><article id="a">Cargando…</article>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://mtg-mina.carlos-ortet.workers.dev/estudio.html">
+<title>MTG Mina · Método y fuentes</title><link rel="stylesheet" href="style.css?v=e0aa982ce4a2">
+<style>
+body{max-width:1020px;margin:auto;padding:0 24px 70px;line-height:1.55}
+nav #idioma{width:112px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+a{color:var(--c);text-underline-offset:3px}
+nav a,.evidencia a{font-weight:600}
+main{background:white;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4vw,36px);overflow-wrap:anywhere}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-.03em}
+h2{font-size:21px;margin:26px 0 12px}
+h3{font-size:15px;line-height:1.45}
+p{margin:8px 0}
+.intro{max-width:80ch;color:var(--dim);font-size:15px}
+.limitesModelo{background:#fff5f7;border-left:4px solid var(--r);padding:15px 20px;margin-top:20px;border-radius:4px}
+.limitesModelo ul{margin-bottom:0}
+.evidencia{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:26% auto;gap:16px}
+.evidencia p:first-child{margin-top:0}
+.evidencia p:last-child{margin-bottom:0}
+.evidencia summary{color:var(--c);padding:4px 0}
+#capitulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:8px 0}
+#capitulos a{font-size:13px}
+#fecha{font-size:13px;color:var(--dim);margin-top:22px}
+article{border-top:2px solid var(--txt);margin-top:22px;padding-top:25px}
+article h2{margin-top:28px;font-size:18px}
+article h2:first-child{font-size:24px;margin-top:0}
+article table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+article td,article th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+article th{color:var(--y)}
+article li{margin:4px 0}
+article ol{list-style:decimal;padding-left:22px}
+@media(max-width:640px){body{padding:0 10px 32px}.evidencia{grid-template-columns:1fr;gap:6px}.limitesModelo{padding:12px}.evidencia summary{padding:8px 0}article ul{padding-left:20px}}
+</style></head>
+<body>
+<nav><a href="./">← Volver al simulador</a><select id="idioma" aria-label="Idioma" translate="no"><option value="de">Deutsch</option><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="ru">Русский</option></select></nav>
+<main>
+<h1>Método y fuentes</h1>
+<p class="intro">Esta guía explica cómo interpretar la simulación. Puedes consultarla cuando quieras. Para comparar ofertas, comprueba los supuestos con mediciones de tu explotación.</p>
+<div id="limites"></div>
+<h2>Qué respalda cada fuente</h2>
+<section class="evidencia">
+  <h3>Producción por país</h3>
+  <div>
+    <p><a id="usgs" target="_blank" rel="noopener" translate="no">USGS Mineral Commodity Summaries 2025 ↗</a></p>
+    <p>La cuota mundial de cada mineral se calcula con las estimaciones de 2024. Se divide la producción del país entre el total mundial y se multiplica por 100. Esta cuota solo aporta contexto y no interviene en el cálculo de desgaste ni de coste por tonelada.</p>
+    <details><summary>Tablas del USGS por mineral (PDF, página 2)</summary><div id="capitulos"></div></details>
+  </div>
+</section>
+<section class="evidencia">
+  <h3>Diseño de los dientes</h3>
+  <div>
+    <p><a id="obra" target="_blank" rel="noopener">MTG Construcción y Canteras 2025 ↗</a> · <span>pp. 19, 21 y 25</span><br>
+    <a id="mineria" target="_blank" rel="noopener">MTG Minería 2024 ↗</a> · <span>pp. 23, 27 y 29</span></p>
+    <p>MTG puntúa penetración y abrasión sobre 3 e impacto sobre 4. El simulador estima las puntuaciones de ESCO, Bradken y Cat por similitud de perfiles. No hay ensayos comparativos que validen esas equivalencias en el modelo.</p>
+  </div>
+</section>
+<section class="evidencia">
+  <h3>Detección de pérdidas</h3>
+  <div><p><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></p>
+    <p>MTG documenta la compatibilidad de TWINMET preparado para MFS y de VEEMET desde la talla 190. Las probabilidades de recuperación y los daños evitados son estimaciones. Los fragmentos conservan el riesgo base.</p>
+  </div>
+</section>
+<section class="evidencia">
+  <h3>Resultados de campaña</h3>
+  <div><p>El simulador suma la carga de cada pasada, las horas de trabajo, las esperas y las paradas. Divide el coste total estimado entre las toneladas movidas. Las fichas de las minas aportan contexto histórico y los escenarios representan una sola excavadora.</p>
+    <a href="#referencias">Fuentes de los escenarios y perfiles</a></div>
+</section>
+<p id="fecha">Consulta de las fuentes de USGS y MTG · <time datetime="2026-12-28" translate="no">2026-12-28</time></p>
+<article id="a">Cargando…</article>
+</main>
 <script type="module">
-import {MINAS,fuenteMina} from './lugares.js?v=3d7445ce9262'
-import {RIVALES} from './competencia.js?v=3d7445ce9262'
-const md=await (await fetch('estudio.md?v=3d7445ce9262')).text()
+import {MINAS,fuenteMina} from './lugares.js?v=e0aa982ce4a2'
+import {RIVALES} from './competencia.js?v=e0aa982ce4a2'
+import {capitulosUSGS} from './fotos.js?v=e0aa982ce4a2'
+import {CAT_CONS,CAT_MIN,limites,usgs} from './metodo.js?v=e0aa982ce4a2'
+document.getElementById('limites').innerHTML=limites
+document.getElementById('usgs').href=usgs
+document.getElementById('obra').href=CAT_CONS+'#page=19'
+document.getElementById('mineria').href=CAT_MIN+'#page=23'
+document.getElementById('capitulos').innerHTML=capitulosUSGS().map(([url,nombre])=>`<a href="${url}" target="_blank" rel="noopener"><span>${nombre}</span> ↗</a>`).join('')
+const md=await (await fetch('estudio.md?v=e0aa982ce4a2')).text()
 const inl=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>')
 const enlazar=t=>t.replace(/\[([^\]]+)\]\((https:\/\/[\w./-]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>')
 let h='',L=md.split('\n'),i=0
@@ -15,9 +88,9 @@ while(i<L.length){const l=L[i]
   if(l.startsWith('|')){const rows=[];while(i<L.length&&L[i].startsWith('|'))rows.push(L[i++]);const cells=r=>r.slice(1,-1).split('|').map(x=>inl(x.trim()))
     h+='<table><tr>'+cells(rows[0]).map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.slice(2).map(r=>'<tr>'+cells(r).map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</table>';continue}
   if(/^(- |\d+\. )/.test(l)){const ol=/^\d/.test(l),it=[];while(i<L.length&&/^(- |\d+\. )/.test(L[i]))it.push(L[i++].replace(/^(- |\d+\. )/,''));h+=`<${ol?'ol':'ul'}>${it.map(x=>`<li>${inl(x)}</li>`).join('')}</${ol?'ol':'ul'}>`;continue}
-  if(l.startsWith('# '))h+=`<h1>${inl(l.slice(2))}</h1>`;else if(l.startsWith('## '))h+=`<h2>${inl(l.slice(3))}</h2>`;else if(l.trim())h+=`<p>${inl(l)}</p>`
+  if(l.startsWith('# '))h+=`<h2>${inl(l.slice(2))}</h2>`;else if(l.startsWith('## '))h+=`<h2>${inl(l.slice(3))}</h2>`;else if(l.trim())h+=`<p>${inl(l)}</p>`
   i++}
-document.getElementById('a').innerHTML=enlazar(h)+'<p><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></p><h2>Fuentes de los escenarios y perfiles</h2>'+Object.entries(MINAS).map(([id,m])=>`<p><b>${m.nombre}</b> · ${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">${new URL(fuenteMina(m)).hostname.replace("www.","")} ↗</a> · <a href="./?mina=${id}">Abrir escenario</a></p>`).join('')+Object.values(RIVALES).map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener">${s.nombre} · ficha del fabricante (PDF) ↗</a></p>`).join('')
-import {iniciaIdiomas} from './idiomas.js?v=3d7445ce9262'
+document.getElementById('a').innerHTML=enlazar(h)+'<h2 id="referencias">Fuentes de los escenarios y perfiles</h2>'+Object.entries(MINAS).map(([id,m])=>`<p><b>${m.nombre}</b> · ${m.dato} <a href="${fuenteMina(m)}" target="_blank" rel="noopener">${new URL(fuenteMina(m)).hostname.replace("www.","")} ↗</a> · <a href="./?mina=${id}">Abrir escenario</a></p>`).join('')+Object.values(RIVALES).map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener">${s.nombre} · ficha del fabricante (PDF) ↗</a></p>`).join('')
+import {iniciaIdiomas} from './idiomas.js?v=e0aa982ce4a2'
 iniciaIdiomas()
 </script></body></html>

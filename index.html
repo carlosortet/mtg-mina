@@ -11,26 +11,28 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Simulador de dientes de excavadora · MTG Mina">
 <meta property="og:description" content="Elige máquina, fijación y diente, mira cómo se desgasta en la mina y compara el coste por tonelada.">
-<meta property="og:url" content="https://carlosortet.github.io/mtg-mina/">
-<meta property="og:image" content="https://carlosortet.github.io/mtg-mina/img/og.jpg?v=2">
+<link rel="canonical" href="https://mtg-mina.carlos-ortet.workers.dev/">
+<meta property="og:url" content="https://mtg-mina.carlos-ortet.workers.dev/">
+<meta property="og:image" content="https://mtg-mina.carlos-ortet.workers.dev/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Simulador de dientes de excavadora: diente rojo, excavadora atacando un banco y medidor de desgaste sobre una mina a cielo abierto">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Simulador de dientes de excavadora · MTG Mina">
 <meta name="twitter:description" content="Elige máquina, fijación y diente, mira cómo se desgasta y compara el coste por tonelada.">
-<meta name="twitter:image" content="https://carlosortet.github.io/mtg-mina/img/og.jpg?v=2">
+<meta name="twitter:image" content="https://mtg-mina.carlos-ortet.workers.dev/img/og.jpg?v=2">
 <link rel="icon" href="img/mtg-logo-mob.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3d7445ce9262">
+<link rel="stylesheet" href="style.css?v=e0aa982ce4a2">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marca" href="https://mtgcorp.com/es/" target="_blank" rel="noopener" title="Web de MTG · mtgcorp.com"><img src="img/mtg-logo-blanco.svg" alt="MTG" width="92" height="45"></a>
   <h1>Simulador de dientes <span>Ejercicio piloto de <a href="https://498advance.com" target="_blank" rel="noopener">498advance</a> · no oficial</span></h1>
   <div id="resumenTop" aria-live="polite"></div>
-  <a class="sources" href="estudio.html" title="Estudio del diente y fuentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Estudio</a>
+  <a class="sources" href="estudio.html" target="_blank" rel="noopener" title="Método y fuentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Método</a>
 <select id="idioma" aria-label="Idioma" translate="no"><option value="de">Deutsch</option><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="ru">Русский</option></select>
 </div></header>
+<div class="avisoBreve" hidden>Simulación no oficial · <a href="estudio.html" target="_blank" rel="noopener">Método y límites</a></div>
 <div class="disclaimer" role="note"><div class="wrap"><b>Aviso</b><div><p>Aplicación no oficial de MTG (Metalogenia). Ejercicio piloto de <a href="https://498advance.com" target="_blank" rel="noopener">498advance</a> · Catálogos de MTG, ESCO, Bradken y Cat.</p>
 <p>Las prestaciones, costes y riesgos son estimaciones. Confirma la talla y el adaptador con el fabricante.</p></div></div></div>
 <nav class="menu" aria-label="Proceso"><div class="wrap">
@@ -45,6 +47,7 @@
   <ol class="sub" id="subpasos" aria-label="Pasos de configuración">
 <li><a href="#p1">País</a></li><li><a href="#p2">Material</a></li><li><a href="#p3">Objetivo</a></li><li><a href="#p4">Máquina</a></li><li><a href="#p5">Fijación</a></li><li><a href="#p6">Diente</a></li><li><a href="#p7">Plan</a></li>
   </ol>
+  <div id="modoDetalle" hidden><span>Vista</span><button type="button" aria-pressed="false" data-vista="basica">Básica</button><button type="button" aria-pressed="true" data-vista="experta">Experta</button></div>
   <div class="paso" id="p1">
    <h2 tabindex="-1">¿Dónde vas a excavar?</h2>
    <p class="lead">Elige un país para definir el clima o una mina para cargar un frente completo. Podrás ajustar todos los parámetros.</p>
@@ -109,13 +112,13 @@
     <div id="tallas" class="tec"></div><section class="sensor" aria-labelledby="titSensor">
       <div class="sensorBar"><h3 id="titSensor">Detección de desprendimientos</h3><a href="https://mtgcorp.com/es/digital-solutions" target="_blank" rel="noopener">MTG GET DETECTION ↗</a></div>
       <div class="puntosSensor" id="compatSensor">
-        <div><b>Compatibilidad</b><p>Según MTG, TWINMET admite sensores en las narices y VEEMET los admite desde la talla 190.</p></div>
+        <div><b>Compatibilidad</b><p>MTG contempla TWINMET preparado para MFS y VEEMET desde la talla 190. Comprueba el montaje instalado.</p></div>
         <div><b>Coste de campaña</b><p>Compara el mismo diente con y sin detección. Puedes editar la tarifa y la probabilidad de que la pieza llegue a la trituradora.</p></div>
         <div><b>Roturas parciales</b><p>Las roturas parciales conservan el riesgo de base. La alerta de desprendimiento en menos de 3 s no garantiza que se detecte cada fragmento.</p></div>
       </div>
       <label class="conmutar"><input id="insights" type="checkbox"> Simular sensores en las narices</label> <small id="notaSensor"></small>
       <div id="datosSensor" hidden>
-        <p>Las probabilidades son supuestos del ejercicio. La detección no modifica el desgaste, las roturas ni la frecuencia de pérdidas.</p>
+        <p>Las probabilidades son supuestos del ejercicio. La detección no modifica el desgaste, las roturas ni la frecuencia de pérdidas. Con un riesgo base del 0 %, ambas probabilidades quedan en cero.</p>
         <div class="camposEquipo">
           <label>Llegada sin detección <output id="riesgoBaseOut"></output><input type="range" id="riesgoBase" min="0" max="100"></label>
           <label>Llegada con detección <output id="riesgoSensorOut"></output><input type="range" id="riesgoSensor" min="0" max="100"></label>
@@ -124,12 +127,12 @@
         <div id="efectoSensor" aria-live="polite"></div><small>La tarifa de equilibrio es la máxima que compensa el daño esperado que se evita.</small>
       </div>
     </section>
-    <div id="infog"></div>
+    <div class="avanzado"><div id="infog"></div>
     <h3 class="sub3">Comparativa técnica de sistemas · valores de referencia</h3>
     <p class="nota">Barras relativas; ★ = mejor valor. (D) dato de catálogos MTG · (W) contrastado en fuentes web · (S) supuesto del modelo. Salvo indicación expresa, los tiempos, los precios, la retención de filo y los riesgos son supuestos.</p>
     <div id="comparativa"></div>
     <details id="fuentesWeb" class="fuentes-web"></details>
-    <div id="galeriaSis" class="galeria"></div>
+    <div id="galeriaSis" class="galeria"></div></div>
     <div class="actions"><button class="back" data-step="4">Máquina</button><button class="go next" data-step="6">Elegir diente</button></div>
   </div>
   <div class="paso" id="p6" hidden>
@@ -138,12 +141,12 @@
     <h3 class="sub3">Catálogo <span id="catSis"></span></h3>
     <p class="lead">Abre una ficha para comparar el perfil, el desgaste y la producción. Los diseños se ordenan por encaje. Las ilustraciones son orientativas. Consulta la miniatura original y el catálogo del fabricante en cada ficha.</p>
     <div id="disenos" class="cartas dis" role="group" aria-label="Fichas de dientes"></div>
-    <p class="nota" id="fuenteDis"></p>
+    <p class="nota"><span id="fuenteDis"></span> · <span>MTG puntúa penetración y abrasión sobre 3 e impacto sobre 4. El radar conserva los puntos originales. La exigencia del terreno y el encaje son estimaciones del simulador.</span></p>
     <section class="mapa" aria-labelledby="mapaTit">
       <div class="mapa-h"><div><h3 id="mapaTit" class="sub3">Mapa de posicionamiento</h3><p class="nota">Todos los dientes de todos los sistemas. Pulsa un punto para abrir su ficha. El relleno indica que pasa los filtros de peso y talla. Hay que verificar el montaje.</p></div>
         <div class="mapa-ctl"><label>Eje X <select id="ejeX"></select></label><label>Eje Y <select id="ejeY"></select></label><label class="chk"><input type="checkbox" id="soloOk" checked> En rango · desmarca para ver solo excluidos</label><label>Función <select id="funcionMapa"><option value="">Todas</option><option value="General">General</option><option value="Penetración">Penetración</option><option value="Abrasión">Abrasión</option><option value="Impacto">Impacto</option><option value="Doble punta">Doble punta</option><option value="Fondo plano">Fondo plano</option></select></label><label class="chk"><input type="checkbox" id="montajeMapa"> Misma familia</label></div></div>
       <div class="mapa-pre" id="mapaPre"></div>
-      <div id="mapa"></div><div id="grupoMapa" class="barraTec"></div><p class="nota">P/A/I · MTG según catálogo o perfil homónimo. ESCO, Bradken y Cat por analogía. Los índices no proceden de ensayos cruzados. Los círculos numerados agrupan perfiles coincidentes.</p>
+      <div id="mapa"></div><div id="grupoMapa" class="barraTec"></div><p class="nota">P/A/I · MTG según catálogo de cada aplicación. ESCO, Bradken y Cat por analogía. Los índices no proceden de ensayos cruzados. Los círculos numerados agrupan perfiles coincidentes.</p>
       <div class="mapa-ley" id="mapaLey"></div>
     </section>
     <div id="despiece" class="tec"></div><div id="equipo" class="equipo" tabindex="-1"></div>
@@ -159,10 +162,10 @@
       <label>Velocidad de simulación <select id="vel0"></select></label>
     </div>
     <div id="estimacion"></div>
-    <div id="logistica"></div><div class="resSensor"><span id="planSensor"></span><button data-step="5" id="editarSensor">Configurar detección</button></div><div id="planAvisos"></div>
+    <div id="logistica"></div><section id="costePlan"></section><div class="resSensor"><span id="planSensor"></span><button data-step="5" id="editarSensor">Configurar detección</button></div><div id="planAvisos"></div>
     <div class="alternativas">
       <div id="extender" hidden></div>
-      <button id="buscar">Buscar el menor coste sin avisos de terreno</button>
+      <button id="buscar">Explorar costes simulados sin avisos de terreno</button>
       <div id="candidato" role="status"></div>
     </div>
     <details id="calibrar"><summary>Calibrar el diente con mediciones de campo</summary>
@@ -185,7 +188,7 @@
         <label>Frecuencia de accidentes en el cambio <output id="f_accOut"></output><input id="acc" type="range" min="0" max="10" step="0.5"><small id="f_accTxt" class="nota"></small></label>
       </div>
     </details>
-    <p class="nota">La previsión utiliza los turnos configurados. La parada se suma al cerrar la palada que alcanza el umbral. El plazo se comprueba después de cada ciclo. Vida útil, tiempos de cambio, costes y riesgos son supuestos del modelo. <a href="estudio.html">Ver fuentes</a></p>
+    <p class="nota">La previsión utiliza los turnos configurados. La parada se suma al cerrar la palada que alcanza el umbral. El plazo se comprueba después de cada ciclo. Vida útil, tiempos de cambio, costes y riesgos son supuestos del modelo. <a href="estudio.html" target="_blank" rel="noopener">Método y fuentes</a></p>
     <div class="actions"><button class="back" data-step="6">Diente</button><button class="pin">Fijar actual como A</button><button id="arrancar" class="go">Iniciar simulación</button></div>
   </div>
   <div id="pinStatus" role="status"></div>
@@ -246,10 +249,15 @@
     <label for="opcionB"><strong>B</strong><select id="opcionB"></select></label>
   </div>
   <div class="tools"><span id="equipoActual"></span><button class="pin">Fijar actual como A</button><button id="usarB">Equipar B</button></div>
-  <div class="tec" id="estadoAB"></div><div id="balance" aria-live="polite"></div><div class="tec" id="compras"></div><details class="tec"><summary>Posiciones y lista de materiales</summary><div id="detalleContrato"></div></details><div id="balance" aria-live="polite"></div>
+  <div class="tec" id="estadoAB"></div><div id="balance" aria-live="polite"></div><div class="tec" id="compras"></div><details class="tec"><summary>Posiciones y lista de materiales</summary><div id="detalleContrato"></div></details>
   <div id="limitePrecio" class="callout"></div><div id="resultados"></div>
   <div id="avisosAB"></div>
-  <p class="nota" id="metodo"></p>
+  <div class="fuentes-web metodoAB">
+    <strong>Método y límites</strong>
+    <p class="nota" id="metodo"></p>
+    <div id="limitesAB"></div>
+    <a href="estudio.html" target="_blank" rel="noopener">Método y fuentes</a> ↗
+  </div>
   <div class="actions"><button class="back" data-step="6">Cambiar diente</button><button id="volverSim">Ver simulación</button><button class="go print">Imprimir informe / PDF</button></div>
   <details id="ranking"><summary>Explorar perfiles · modelo base sin ofertas ni conversión</summary>
     <div id="optimo"></div>
@@ -269,6 +277,6 @@
   <h2 id="confirmTit">Revisa los avisos</h2><div id="avisos"></div>
   <div class="actions"><button id="corregir" autofocus>Revisar diente</button><button id="aceptar" class="go">Simular igualmente</button></div>
 </dialog>
-<script type="module" src="app.js?v=3d7445ce9262"></script>
+<script type="module" src="app.js?v=e0aa982ce4a2"></script>
 </body>
 </html>

@@ -84,7 +84,7 @@ export async function elegirIdioma(lang){
  const selector=document.getElementById('idioma')
  if(lang!=='es'&&!codigos.includes(lang))lang='es'
  if(lang!=='es'){
-  lectura??=Promise.all(['ui','adicional','tecnica','operacion'].map(async k=>(await fetch('./locales/'+k+'.json?v=3d7445ce9262')).json()))
+  lectura??=Promise.all(['ui','adicional','tecnica','operacion'].map(async k=>(await fetch('./locales/'+k+'.json?v=e0aa982ce4a2')).json()))
   const datos=await lectura
   if(selector.value!==lang)return
   dic=Object.assign({},...datos,breves)

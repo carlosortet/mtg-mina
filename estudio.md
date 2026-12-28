@@ -1,10 +1,11 @@
-# Estudio: el diente de excavadora (GET) y cómo decide el trabajo
+# Estudio técnico del diente de excavadora
 
-Fuentes: web mtgcorp.com/es (páginas raspadas en `fuentes/web/`), catálogos MTG Construcción y Canteras 2025 y Minería 2024, flyers VEEMET 2022, VEEMET RS 2025, COMET 2022, TWINMET, PROMET, instrucciones de seguridad GEN.2.2.1, soldadura GEN.3.3.1, folleto Digging Insights 2026 (`fuentes/*.txt`), configurador configurator.mtgcorp.com (JS público) y Wikipedia (Bucket, Excavator, Abrasion, Hardfacing).
+Referencias complementarias de MTG consultadas para el estudio del diente y el montaje. Folletos de VEEMET 2022, VEEMET RS 2025, COMET 2022, TWINMET, PROMET y Digging Insights 2026. Instrucciones de seguridad GEN.2.2.1 y soldadura GEN.3.3.1. El apartado sobre el configurador se basa en su interfaz pública. Para los conceptos generales se consultaron los artículos de Wikipedia sobre cazo, excavadora, abrasión y recargue duro.
+
 **D** = dato publicado · **S** = supuesto del simulador, para sustituir por datos de campo.
 
 ## 1. Qué es y qué protege
-- Los dientes, adaptadores y protectores (GET, *Ground Engaging Tools*) son las piezas de desgaste que van atornilladas o soldadas al labio del cazo. Lo protegen y son lo único que entra en contacto con el terreno (Wikipedia *Bucket*). Un cazo de limpieza va sin dientes. El cazo de uso general (GP) los lleva para trabajar en roca (Wikipedia *Excavator*).
+- Los dientes, adaptadores y protectores (GET, *Ground Engaging Tools*) son las piezas de desgaste que van atornilladas o soldadas al labio del cazo. Protegen el cazo en las zonas de contacto con el terreno (Wikipedia *Bucket*). Un cazo de limpieza va sin dientes. El cazo de uso general (GP) los lleva para trabajar en roca (Wikipedia *Excavator*).
 - Las partes son la punta (el diente), el adaptador (la nariz, soldada o mecánica al labio), el sistema de fijación (pasador o retén), los protectores entre dientes, los protectores laterales y los *wear caps* (D, catálogos).
 
 ## 2. Qué cambia al elegir un diente
@@ -16,10 +17,10 @@ Fuentes: web mtgcorp.com/es (páginas raspadas en `fuentes/web/`), catálogos MT
 | Afilado / penetración | Geometría autoafilable contra diente que se redondea | "Los diseños autoafilables garantizan … alto nivel de penetración a lo largo de su vida útil" (D). En el modelo, el diente MTG pierde un 10–12 % de penetración a lo largo de su vida y el convencional un 50 % (S) |
 
 Otros factores que también entran:
-- **Estabilidad del encaje.** En VEEMET la nariz es un 5 % más esbelta y el área de contacto un 80 % mayor. En COMET el área de contacto de la punta es un 30 % mayor que en KINGMET. Más contacto significa menos deformación plástica, menos holgura y menos pérdidas (D).
-- **Resistencia del pasador.** El de VEEMET es un 52 % más resistente al doblado (D).
+- **Estabilidad del encaje.** Según la [ficha de VEEMET](https://mtgcorp.com/es/construction/veemet), la nariz es un 5 % más esbelta y el área de contacto un 80 % mayor. La [ficha de COMET](https://mtgcorp.com/es/construction/comet) compara las orejetas del adaptador con KINGMET y declara un área de contacto media un 30 % mayor. Más contacto significa menos deformación plástica, menos holgura y menos pérdidas (D).
+- **Resistencia del pasador.** MTG declara que el anclaje VEEMET es un 52 % más resistente al doblado del pasador (D).
 - **Reversibles.** Los dientes COMET y TWINMET, y los intermedios TWINMET, se pueden girar: se aprovecha más material (D). El protector lateral PROMET tiene un ratio de material de desgaste del 70 % (D).
-- **Indicadores de desgaste.** Los *wear caps* VEEMET los llevan para cambiar en el momento justo (D). En el simulador es el umbral de cambio.
+- **Indicadores de desgaste.** Los *wear caps* VEEMET los llevan para cambiar en el momento justo (D). El umbral de retirada de los dientes se configura por separado en el simulador.
 - **Pérdida de un diente.** Digging Insights detecta el desprendimiento en menos de 3 s, con alerta visual y acústica, y permite intervenir para reducir el riesgo de que la pieza llegue a la trituradora. La probabilidad residual es un supuesto del ejercicio.
 - **Soldadura del adaptador o del labio.** Precalentar a 175 °C como mínimo y no pasar de 250 °C. Sumar 25 °C si hace menos de 5 °C o hay humedad (D, GEN.3.3.1).
 
@@ -27,19 +28,24 @@ Otros factores que también entran:
 | Sistema | Máquina | Rasgos |
 |---|---|---|
 | COMET | Excavadoras de 1,5–15 t | Dientes reversibles, fusible, se desmonta con destornillador, contacto +30 % |
-| STARMET | 1–20 t en construcción; en minería, excavadoras, cargadoras y dragalinas | Encaje con autoapriete, diseños Coal (C) e Impacto (I) |
+| STARMET | Obra y minería. El filtro de 1–250 t es una hipótesis del simulador | Encaje con autoapriete, diseños Coal (C) e Impacto (I) |
 | VEEMET (y RS) | Excavadoras de 15–250 t, cargadoras de 20–250 t | Encaje en V, contacto +80 %, pasador +52 %, cambio en dos pasos, wear caps con indicador |
 | TWINMET | Minería de 250–1.000 t (TM1 250–400, TM3 350–500, TM5/6 450–700, TM7 650–1.000), palas de cables y dragalinas | 2 o 3 piezas según la talla y el montaje. Dientes reversibles. El labio fundido es un 4 % más delgado y un 5 % más ligero y admite un 19 % más de carga según MTG. |
 | KINGMET / RIPMET / PROMET | Generación anterior, bulldozer / ripper, protectores | — |
 
-## 4. Diseños de diente: puntuación del catálogo (penetración / abrasión / impacto, escala 0–4)
-Las puntuaciones se extrajeron de los PDF con `extraer-puntos.py` y están en `ratings-extraidos.json`.
-- **VEEMET** (Constr. 2025 p.19): E 2/2/2 · EV 2/2/2 · EX 2/3/3 · F 2/2/2 · PR 2,5/1/4 · U 2/2/2 · V 3/1/1 · W 3/1/2
-- **STARMET** (p.21): C 3/0/1 · E1 2/2/2 · EX 2/3/2 · I 1/1/4 · P 2/1/3 · U 2/2/2 · V 3/1/1 · W 3/1/2
-- **COMET** (p.25): F 2/2,5/2 · L 2/1/3 · U 2/2/2 · V 3/1/1 · W 3/1/1
-- **TWINMET** (Minería 2024 p.23): E 2/2,5/2 · EX 1,5/3/3 · PR 2,5/1,5/4 · V 3/1/1 · I 3/1,5/4 · P 2,5/2/2 · U 2/2/2 · W 3/1/2
+## 4. Puntuaciones MTG para excavadoras
+Revisión del 2026-12-28. Se cotejaron los círculos llenos y los medios puntos de las tablas de [Construcción y Canteras 2025](https://mtgcorp.com/es/construction) y [Minería 2024](https://mtgcorp.com/es/mining/twinmet). Cada ficha enlaza la página del PDF que corresponde al perfil. La tabla de cargadoras se excluye.
 
-La regla que se lee en el catálogo: los diseños V y W (*vector*, en punta) penetran más pero tienen menos material. Los diseños X, EX y EXX llevan más masa y aguantan mejor la abrasión. PR, I y P están reforzados contra el impacto. U y E son el término medio.
+La lectura sigue el orden penetración / abrasión / impacto. Los máximos de MTG son **3 puntos, 3 puntos y 4 puntos**. Se conservan sin reescalar. Los códigos comunes de una misma familia coinciden en ambas ediciones.
+
+- **VEEMET** (obra p. 19 y minería p. 27) · E 2/2,5/2 · EV 2,5/2/2 · EX 2/3/3 · PR 2,5/1/4 · V 3/1/1 · W 3/1,5/2. Solo en obra aparecen F 2/2/2 y U 2/2/2.
+- **STARMET** (obra p. 21 y minería p. 29) · C 3/0,5/1 · EX 2/3/2 · I 1/1/4 · P 2,5/1/3 · U 2/2/2 · V 3/1/1 · W 3/1,5/2. En obra figura E1 2,5/2,5/2. En minería figuran E 2,5/2,5/2 y EXX 1/3/2.
+- **COMET** (obra p. 25) · F 2/2,5/2 · L 2/1,5/3 · U 2/2/2 · V 3/1/1 · W 3/1,5/1.
+- **TWINMET** (minería p. 23) · E 2/2,5/2 · EX 1,5/3/3 · PR 2,5/1,5/4 · V 3/1/1 · I 3/1,5/4 · P 2,5/2/2 · U 2/2/2 · W 3/1/2. La disponibilidad depende de la talla y el intermedio.
+
+**Interpretación.** Los perfiles y la exigencia estimada de los 13 materiales comparten la escala 3/3/4. Cada eje del radar llega al máximo de su magnitud. La abrasión máxima de arena y grava, granito, skarn y hematita es 3. La penetración máxima del terreno congelado es 3. El esfuerzo de corte y la severidad de desgaste son parámetros físicos supuestos independientes que conservan la carga del modelo previo. La regla de encaje, los umbrales de aviso y la conversión a horas, producción y riesgo son hipótesis. Un punto adicional carece de equivalencia física demostrada. Para tomar decisiones de compra hay que calibrar el modelo en el mismo frente.
+
+**Correcciones.** Se rectificaron 11 perfiles de los 31 de MTG. Afectan a VEEMET E, EV y W, STARMET C, E, E1, EXX, P y W, y COMET L y W. Los valores de TWINMET se conservaron. Los resultados calculados con las versiones anteriores deben recalcularse con las mismas condiciones.
 
 ## 5. El configurador MTG (configurator.mtgcorp.com)
 Su flujo, leído del JS público:
@@ -52,17 +58,18 @@ Los resultados vienen de `GET /api/app/machine-terrains/machine-terrain-results?
 
 **En el simulador se define el trabajo antes de elegir el equipo.** Se eligen país o mina, material y toneladas. Después se eligen excavadora, fijación y perfil. La puntuación de encaje es propia. El filtro por toneladas de máquina nunca certifica el montaje.
 
-## 6. Qué falta (pedir a MTG o medir en campo)
+## 6. Cómo validar una comparación en campo
 - Horas de vida reales por diseño y terreno, para calibrar `vida` en `model.js`.
 - Minutos reales de cambio por sistema y talla.
 - Tasas de pérdida y rotura por hora activa, medidas por separado a partir de los partes de incidentes y horas de exposición.
 - Precio por talla.
-- Acceso a la API del configurador, para obtener la tabla terreno → diseño recomendada.
+- Energía por tonelada con cada geometría, medida a igual carga, material y ángulo de giro al inicio, a mitad de vida y antes de retirar el juego.
+- Ensayos entre fabricantes con la misma máquina, condiciones de trabajo y criterio de retirada. Registrar geometría, talla, adaptador y cambios de labio para distinguir sustitución directa y conversión.
 
 
 ## 7. Interpretación de las campañas
 Las nueve referencias describen frentes a cielo abierto. Las cifras de planta y las flotas publicadas dan contexto histórico. Un frente representa una sola excavadora con disponibilidad continua de camiones. La duración, densidad suelta, exigencias del material, condiciones atmosféricas y maquinaria equivalente son parámetros del ejercicio. No se modelan el acarreo completo, colas, limitación del motor por altitud ni la producción de toda la mina.
-- La masa por pasada se calcula multiplicando volumen del cazo por factor de llenado y densidad suelta. Se recorta al espacio que queda en la caja y al objetivo por mover. Una palada parcial consume un ciclo completo.
+- La masa por pasada se calcula multiplicando volumen del cazo por factor de llenado y densidad suelta. Se limita por la carga neta si se conoce, el espacio disponible en la caja y el objetivo pendiente. Una palada parcial consume un ciclo completo.
 - El relevo por caja completa suma 35 s por defecto, ajustables. No se añade después del objetivo. Para mantenimiento se libera el frente con la carga parcial y la maniobra se incluye en la parada.
 - La vida del juego se mide en horas activas de corte. El modelo multiplica el desgaste de cada posición por 0,85 + 0,4 × u², donde u es la distancia al centro normalizada entre 0 y 1. La primera esquina que llegue al umbral determina el cambio completo. Los valores del perfil son ilustrativos.
 - El coste se calcula con el desgaste consumido de los juegos, incluidos los cambios y la parte usada del último, más máquina con operador durante corte, espera y mantenimiento, detección si se contrata y daños esperados en trituradora. La comparación contractual suma los portes de piezas y la conversión declarada. Las lesiones se presentan por separado.
@@ -74,15 +81,17 @@ Las nueve referencias describen frentes a cielo abierto. Las cifras de planta y 
 ESCO publica perfiles del sistema Ultralok para excavadoras de 6 a 75 t. El ejercicio incluye S, A, AP, P, T, R y H. Bradken publica tres familias Zenith Plate Lip para excavadoras hidráulicas, EP, EPL y EHD, y cita unos dos minutos por punta. La agrupación de 140 a 800 t para Zenith sirve para explorar las máquinas mineras del simulador. Hay que confirmar cada aplicación.
 Las puntuaciones de ESCO, Bradken y Cat se asignan por analogía de perfil. Los precios, tasas de fallo, retención de filo y vida en servicio se deben contrastar mediante ensayos con material, pala, turno y criterio de retirada comparables. Los valores de catálogo de MTG tampoco equivalen a horas de trabajo. La talla TWINMET se aproxima por peso. Las gamas se solapan y se debe confirmar el labio instalado. El catálogo de minería recoge un labio TM3 de cinco posiciones para PC4000. Para la R 9800 se usan seis como hipótesis de trabajo.
 
+**Sensibilidad de la comparación.** La frecuencia de pérdida por 100.000 horas activas de una punta parte de 40 para el genérico a martillo y 4 para VEEMET. Esta diferencia es una hipótesis editable en cada oferta. Las páginas de vendedores aportan referencias comerciales y no acreditan el precio negociado en mina. El intervalo de €/t cruza escenarios de oferta y tarifa con dos costes de daño en trituradora, cero y el configurado. La prueba de sensibilidad modifica una hipótesis cada vez y mide su efecto sobre la diferencia de costes A menos B. Las variaciones no se suman porque pueden solaparse.
+
 ## 9. Fotografías y producción nacional
-Las fichas de país muestran una explotación representativa y una estadística nacional independiente. La cuota divide la producción minera nacional estimada de 2024 entre el total mundial redondeado del mismo producto y año en Mineral Commodity Summaries 2025 del USGS. La ficha enlaza la tabla usada. La foto ampliada identifica al autor, la licencia y el original.
+Las fichas de país muestran una explotación representativa y una estadística nacional independiente. La cuota divide la producción minera nacional estimada de 2024 entre el total mundial redondeado del mismo producto y año en [USGS Mineral Commodity Summaries 2025](https://pubs.usgs.gov/publication/mcs2025). La ficha enlaza la tabla usada. La foto ampliada identifica al autor, la licencia y el original.
 Los datos de cada explotación sirven de contexto. El frente, la selección de maquinaria, las cargas, el clima y la campaña son ejercicios editables. El clima usa el perfil genérico del país. Las imágenes no determinan propiedades del material.
 
 ## 10. Carga, maniobras y detección
 La ficha de máquina estima la carga nominal al 90 % de llenado. El plan usa el llenado calculado con el perfil del diente. En ambos casos manda el menor valor entre masa por volumen, límite neto introducido y espacio disponible en el camión. El límite es opcional y debe proceder de la configuración real. El tiempo de maniobra adicional suma horas de máquina sin aumentar el desgaste.
 Se puede fijar una condición meteorológica para toda la campaña en lugar de la media del país. Los factores de ritmo son hipótesis. No se infieren precipitaciones ni humedad del material a partir del mes.
 MTG documenta sensores de campo magnético en las narices, con alerta de desprendimiento en menos de 3 s. El ejercicio permite simular VEEMET de talla 190 o superior y TWINMET preparado para MFS. La selección no certifica el montaje.
-El riesgo de llegada a trituradora se aplica por incidente. Como ejemplo se usa un 70 % sin detección y un 5 % con detección para pérdidas completas. Los fragmentos conservan el riesgo base. Ambos porcentajes son supuestos y deben contrastarse con registros de planta. Los sensores no alteran las tasas de pérdida, rotura ni lesión.
+El riesgo de llegada a trituradora se aplica por incidente. Como ejemplo se usa un 70 % sin detección y un 5 % con detección para pérdidas completas. Los fragmentos conservan el riesgo base. Con riesgo base cero se anula la exposición a trituradora tanto para las pérdidas como para los fragmentos. La tarifa de detección sigue contando si se ha contratado. Ambos porcentajes son supuestos y deben contrastarse con registros de planta. Los sensores no alteran las tasas de pérdida, rotura ni lesión.
 El saldo de detección es el daño esperado evitado menos la tarifa por las horas totales de máquina. El coste horario de equilibrio divide el daño esperado evitado entre esas horas. La tarifa inicial es cero por falta de cotización. Las búsquedas y falsas alarmas no generan paradas adicionales en el modelo.
 
 ## 11. Expediente del equipo y compras

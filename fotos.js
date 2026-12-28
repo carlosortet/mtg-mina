@@ -63,7 +63,9 @@ const produccion={
  no:['titanium-minerals','ilmenita en contenido de TiO₂',360,8900,'kt'],
  mx:['silver','plata',6300,25000,'t'],ma:['phosphate','roca fosfórica',30,240,'Mt']
 }
+const capitulo=slug=>'https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-'+slug+'.pdf#page=2'
+export const capitulosUSGS=()=>Array.from(new Map(Object.values(produccion).map(([slug,recurso])=>[capitulo(slug),recurso])))
 export function estadistica(id){
  const [slug,recurso,n,m,unidad]=produccion[id],fmt=x=>x.toLocaleString('es-ES')
- return `<div class="cuota"><strong>≈ ${(100*n/m).toFixed(1).replace('.',',')} %</strong><div>de la producción mundial de <b>${recurso}</b><small>País ${fmt(n)} ${unidad} · Mundo ${fmt(m)} ${unidad}</small><a target="_blank" rel="noopener" href="https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-${slug}.pdf#page=2">USGS · estimación 2024 ↗</a></div></div>`
+ return `<div class="cuota"><strong>≈ ${(100*n/m).toFixed(1).replace('.',',')} %</strong><div>de la producción mundial de <b>${recurso}</b><small>País ${fmt(n)} ${unidad} · Mundo ${fmt(m)} ${unidad}</small><a target="_blank" rel="noopener" href="${capitulo(slug)}">USGS · estimación 2024 ↗</a></div></div>`
 }

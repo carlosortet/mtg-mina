@@ -1,0 +1,80 @@
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalogo.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/competencia.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/compras.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/contrato.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/estudio.md
+  Cache-Control: public, max-age=31536000, immutable
+
+/faq.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/flota.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/fotos.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/galeria.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/idiomas.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/lugares.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/metodo.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/model.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/mundo.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/operacion.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/perfiles.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/plano.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/resumen.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/scene3d.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/style.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/taller.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/visual.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/locales/adicional.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/locales/operacion.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/locales/tecnica.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/locales/ui.json
+  Cache-Control: public, max-age=31536000, immutable

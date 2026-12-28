@@ -1,26 +1,28 @@
-import {consumo} from './operacion.js?v=3d7445ce9262'
-import {RIVALES} from './competencia.js?v=3d7445ce9262'
+import {consumo} from './operacion.js?v=e0aa982ce4a2'
+import {RIVALES} from './competencia.js?v=e0aa982ce4a2'
 // MTG Mina · modelo de trabajo de una excavadora con dientes MTG.
 // D = dato publicado por MTG (catálogos 2024/2025, flyers, web mtgcorp.com/es).
 // S = supuesto del modelo, editable: hay que sustituirlo por datos de campo.
 // El mismo paso() mueve la animación en vivo y la comparativa/optimizador.
 
-// ---- Terrenos: nivel requerido de penetración/abrasión/impacto (escala 0–4 de MTG) ----
-// Los niveles son lectura nuestra del tipo de terreno (S), salvo los dos testimonios (D).
+// ---- Terrenos: nivel requerido de penetración/abrasión/impacto (máximos 3/3/4) ----
+// Los niveles son hipótesis, incluso cuando hay testimonios cualitativos.
+// corte (0–1) y desgaste (0–3) conservan la carga física supuesta del modelo
+// anterior. Separarlos evita que cambiar el baremo modifique el ciclo nominal.
 export const TERRENOS={
-  tierra:   {nombre:'Tierra y zahorra',       pen:1,abr:1,imp:1,dens:1.6, nota:'Excavación general, baja exigencia'},
-  arcilla:  {nombre:'Arcilla compacta',       pen:3,abr:1,imp:1,dens:1.9, nota:'Pide penetración: dientes V / W'},
-  arena:    {nombre:'Arena y grava',          pen:1,abr:4,imp:1,dens:1.7, nota:'Muy abrasivo y suelto: diseños de abrasión'},
-  carbon:   {nombre:'Carbón',                 pen:3,abr:0,imp:1,dens:1.3, nota:'STARMET tiene diseño Coal (C) específico'},
-  caliza:   {nombre:'Caliza / dolomita volada',pen:2,abr:2,imp:3,dens:1.75,nota:'Testimonio MTG (Volvo EC700, España): impacto alto, abrasión media'},
-  granito:  {nombre:'Granito volado',         pen:2,abr:4,imp:4,dens:1.85,nota:'Testimonio MTG (CAT 385C): impacto alto, abrasión alta'},
-  kimberlita:{nombre:'Kimberlita (diamante)', pen:2,abr:3,imp:3,dens:1.8, nota:'Roca de la isla: abrasiva, con bolos'},
-  mineral:  {nombre:'Mineral de cobre / hierro',pen:2,abr:3,imp:3,dens:2.2,nota:'Minería metálica, alta densidad'},
-  sulfuros:{nombre:'Sulfuros de cobre',pen:2,abr:3,imp:3,dens:2.1,nota:'Roca volada. El contenido en cuarzo y los bolos condicionan el desgaste.'},
-  skarn:{nombre:'Skarn de cobre y zinc',pen:3,abr:4,imp:3,dens:2.25,nota:'Frente heterogéneo. Vigila los cambios de dureza entre contactos.'},
-  hematita:{nombre:'Hematita bandeada',pen:2,abr:4,imp:3,dens:2.65,nota:'Mineral denso y abrasivo. Comprueba la carga admisible del cazo.'},
-  dolerita:{nombre:'Dolerita aurífera',pen:2,abr:3,imp:4,dens:1.9,nota:'Roca competente volada. La fragmentación condiciona los impactos.'},
-  congelado:{nombre:'Terreno congelado',      pen:4,abr:2,imp:3,dens:1.9, nota:'Testimonio STARMET en terreno congelado'},
+  tierra:   {nombre:'Tierra y zahorra',       pen:1,abr:1,imp:1,corte:0.25,desgaste:0.75,dens:1.6, nota:'Excavación general, baja exigencia'},
+  arcilla:  {nombre:'Arcilla compacta',       pen:3,abr:1,imp:1,corte:0.75,desgaste:0.75,dens:1.9, nota:'Pide penetración: dientes V / W'},
+  arena:    {nombre:'Arena y grava',          pen:1,abr:3,imp:1,corte:0.25,desgaste:3,dens:1.7, nota:'Muy abrasivo y suelto: diseños de abrasión'},
+  carbon:   {nombre:'Carbón',                 pen:3,abr:0,imp:1,corte:0.75,desgaste:0,dens:1.3, nota:'STARMET tiene diseño Coal (C) específico'},
+  caliza:   {nombre:'Caliza / dolomita volada',pen:2,abr:2,imp:3,corte:0.5,desgaste:1.5,dens:1.75,nota:'Testimonio MTG (Volvo EC700, España): impacto alto, abrasión media'},
+  granito:  {nombre:'Granito volado',         pen:2,abr:3,imp:4,corte:0.5,desgaste:3,dens:1.85,nota:'Testimonio MTG (CAT 385C): impacto alto, abrasión alta'},
+  kimberlita:{nombre:'Kimberlita (diamante)', pen:2,abr:3,imp:3,corte:0.5,desgaste:2.25,dens:1.8, nota:'Roca de la isla: abrasiva, con bolos'},
+  mineral:  {nombre:'Mineral de cobre / hierro',pen:2,abr:3,imp:3,corte:0.5,desgaste:2.25,dens:2.2,nota:'Minería metálica, alta densidad'},
+  sulfuros:{nombre:'Sulfuros de cobre',pen:2,abr:3,imp:3,corte:0.5,desgaste:2.25,dens:2.1,nota:'Roca volada. El contenido en cuarzo y los bolos condicionan el desgaste.'},
+  skarn:{nombre:'Skarn de cobre y zinc',pen:3,abr:3,imp:3,corte:0.75,desgaste:3,dens:2.25,nota:'Frente heterogéneo. Vigila los cambios de dureza entre contactos.'},
+  hematita:{nombre:'Hematita bandeada',pen:2,abr:3,imp:3,corte:0.5,desgaste:3,dens:2.65,nota:'Mineral denso y abrasivo. Comprueba la carga admisible del cazo.'},
+  dolerita:{nombre:'Dolerita aurífera',pen:2,abr:3,imp:4,corte:0.5,desgaste:2.25,dens:1.9,nota:'Roca competente volada. La fragmentación condiciona los impactos.'},
+  congelado:{nombre:'Terreno congelado',      pen:3,abr:2,imp:3,corte:1,desgaste:1.5,dens:1.9, nota:'Testimonio STARMET en terreno congelado'},
 }
 
 
@@ -61,14 +63,14 @@ export function tiempoEn(pais,h){
   return es[0][0]
 }
 
-// ---- Diseños de diente para excavadora. [penetración, abrasión, impacto] 0–4 (D) ----
+// ---- Diseños de diente para excavadora. MTG [penetración /3, abrasión /3, impacto /4]. Las dos ediciones coinciden en los códigos compartidos de cada familia. ----
 const F='Catálogo Construcción y Canteras 2025'
 export const DISENOS={
-  veemet:{E:['Extra',2,2,2],EV:['Extra Vector',2,2,2],EX:['Extra X',2,3,3],F:['Flared',2,2,2],
-    PR:['Penetración-Rock',2.5,1,4],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,2]},
-  starmet:{E:['Extra',2,2,2],EXX:['Extra XX',1.5,3,3],C:['Coal',3,0,1],E1:['Extra',2,2,2],EX:['Extra X',2,3,2],I:['Impacto',1,1,4],
-    P:['Penetración',2,1,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,2]},
-  comet:{F:['Flared',2,2.5,2],L:['Largo',2,1,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1,1]},
+  veemet:{E:['Extra',2,2.5,2],EV:['Extra Vector',2.5,2,2],EX:['Extra X',2,3,3],F:['Flared',2,2,2],
+    PR:['Penetración-Rock',2.5,1,4],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1.5,2]},
+  starmet:{E:['Extra',2.5,2.5,2],EXX:['Extra XX',1,3,2],C:['Coal',3,.5,1],E1:['Extra',2.5,2.5,2],EX:['Extra X',2,3,2],I:['Impacto',1,1,4],
+    P:['Penetración',2.5,1,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1.5,2]},
+  comet:{F:['Flared',2,2.5,2],L:['Largo',2,1.5,3],U:['Universal',2,2,2],V:['Vector',3,1,1],W:['Doble Vector',3,1.5,1]},
   // Catálogo Minería 2024, p. 23. Gama por talla en DISENOS_TALLA.
   twinmet:{E:['Extra',2,2.5,2],EX:['Extra X',1.5,3,3],PR:['Penetración-Rock',2.5,1.5,4],V:['Vector',3,1,1],U:['Universal',2,2,2],W:['Doble Vector',3,1,2],
     I:['Impacto',3,1.5,4],P:['Penetración',2.5,2,2]},
@@ -80,7 +82,7 @@ export const FUENTE_DISENOS={advansys:'Cat PEDJ0339-03 · P/A/I estimados por an
   ultralok:'ESCO · perfiles de catálogo, puntuaciones estimadas',zenith:'Bradken · perfiles de catálogo, puntuaciones estimadas',twinmet:'Catálogo Minería 2024 p.23 · gama según talla (TM1/3/5/7)',martillo:'Supuesto (no MTG)'}
 
 // ---- Sistemas de fijación ----
-// rango: toneladas de máquina (D).
+// rango: filtro orientativo de toneladas de máquina. STARMET y Zenith usan límites del modelo.
 // min: minutos por diente (W, v14). MTG no publica tiempos. Referencias de mercado: sin martillo 45 s (WPA Super V,
 //   Feurst) – 1 min (Bradken Zenith) – 2 min (FieldFix); a martillo 3–5 min experto, 8–10 si el pasador se agarrota
 //   (FieldFix), 11 min de media medida (Bradken, 1.ª generación) y ≈12 min con pasador y resina (Feurst). Ver FUENTES_WEB.
@@ -91,11 +93,11 @@ export const FUENTE_DISENOS={advansys:'Cat PEDJ0339-03 · P/A/I estimados por an
 // afilado: pérdida de penetración del diente romo (0 = conserva 100 %). MTG: autoafilables (D).
 export const SISTEMAS={
   comet:  {nombre:'COMET',  rango:[1.5,15], min:1.5,riesgo:.0004,perdida:.00007,afilado:.12,prima:1.5,
-    hechos:['Sin martillo, desmontaje con destornillador','Área de contacto de la punta +30 % frente a KINGMET','Para excavadoras de 1,5–15 t']},
+    hechos:['Sin martillo, desmontaje con destornillador','Orejetas del adaptador con un 30 % más de área de contacto media que KINGMET','Para excavadoras de 1,5–15 t']},
   starmet:{nombre:'STARMET',rango:[1,250], min:2,  riesgo:.0004,perdida:.00007,afilado:.12,prima:1.5,
-    hechos:['Sin martillo, efecto de autoapriete del encaje','Diseños específicos: Coal (C), Impacto (I)','Construcción 1–20 t; minería excavadoras, cargadoras y dragalinas']},
+    hechos:['Sin martillo, efecto de autoapriete del encaje','Diseños específicos: Coal (C), Impacto (I)','Obra y minería · comprobar la talla con MTG']},
   veemet: {nombre:'VEEMET', rango:[15,250],min:1.5,riesgo:.0003,perdida:.00004,afilado:.10,prima:1.6,
-    hechos:['Cambio sin martillo en dos pasos con confirmación acústica','Encaje en V: área de contacto +80 %, nariz 5 % más esbelta','Pasador 52 % más resistente al doblado; wear caps con indicador de desgaste']},
+    hechos:['Cambio sin martillo en dos pasos con confirmación acústica','Encaje en V: área de contacto +80 %, nariz 5 % más esbelta','Anclaje un 52 % más resistente al doblado del pasador. Wear caps con indicador de desgaste']},
   twinmet:{nombre:'TWINMET',rango:[250,1000],min:3,riesgo:.0004,perdida:.00004,afilado:.10,prima:1.6,
     hechos:['Sistema sin martillo de 2 o 3 piezas para máquinas de 250–1000 t','Dientes e intermedios reversibles','Cast lip TWINMET: 4 % más delgado, 5 % más ligero, +19 % resistencia a carga']},
   ...RIVALES,
@@ -123,7 +125,20 @@ export function disenosPara(sistema,peso,c){
  if(sistema==='comet'&&+c.tallas?.comet===5)return ['L','U','V']
  return lista
 }
-export const origenPAI=(c,s=c.sistema,k=c.diseno)=>s==='starmet'&&['E','EXX'].includes(k)?'Minería MTG 2024 p. 29 · P/A/I estimados por analogía':aplicacion(c)==='mineria'&&['starmet','veemet'].includes(s)?'Gama Minería MTG 2024 · P/A/I del perfil homónimo de construcción':FUENTE_DISENOS[s]
+// El mapa permite abrir también perfiles de otra aplicación.
+export function paginaMineria(c,s=c.sistema,k=c.diseno){
+ if(s==='twinmet')return 23
+ const mina=aplicacion(c)==='mineria'
+ if(s==='veemet'&&mina&&!['F','U'].includes(k))return 27
+ if(s==='starmet'&&k!=='E1'&&(mina||['E','EXX'].includes(k)))return 29
+}
+export function origenPAI(c,s=c.sistema,k=c.diseno){
+ const pagina=paginaMineria(c,s,k)
+ return pagina&&s!=='twinmet'?'Catálogo Minería 2024 p.'+pagina:FUENTE_DISENOS[s]
+}
+// Un riesgo base nulo representa un frente sin trituración. Se conserva el
+// ajuste de detección para que al reactivar la planta no se pierda su valor.
+export const riesgoDetectado=c=>(c.riesgoBase??70)===0?0:(c.riesgoSensor??5)
 export function estadoSensor(c,s=c.sistema){
  const t=c.tallas?.[s]
  if(!['veemet','twinmet'].includes(s)||s==='veemet'&&t&&(!Number.isInteger(+t)||Number(t)<190))return 'No compatible'
@@ -175,9 +190,9 @@ export const TRITURADORA={ec750:25000,pc2000:50000,pc7000:110000,cliente:10000,c
 export const dimension=peso=>({cazo:+Math.max(.2,.055*peso).toFixed(1),n:peso<12?4:peso<30?5:peso<80?6:peso<200?7:peso<450?5:6,
   coste_diente:Math.round(25+3.2*peso**.85),coste_hora:Math.round(60+2.2*peso)})
 // Toneladas por pasada y ciclo nominal en el terreno elegido (para la ficha de la máquina)
-export const capacidad=(m,T)=>{const volumen=m.cazo*.9*T.dens,t=Math.min(volumen,m.limiteCarga||Infinity),seg=15+4*Math.sqrt(m.cazo)+T.pen/4*16/.9;return {t,seg,volumen,th:t*3600/(seg+(m.maniobra||0))*.83}}
+export const capacidad=(m,T)=>{const volumen=m.cazo*.9*T.dens,t=Math.min(volumen,m.limiteCarga||Infinity),seg=15+4*Math.sqrt(m.cazo)+T.corte*16/.9;return {t,seg,volumen,th:t*3600/(seg+(m.maniobra||0))*.83}}
 export const desdeMaquina=k=>{const m=MAQUINAS[k];return {maquina:k,equipo:{},energia:{},tallas:{},mfs:'',aplicacion:m.clase,limiteCarga:0,maniobra:0,insights:false,peso:m.peso,cazo:m.cazo,n:m.n,coste_hora:m.coste_hora,contenedor:m.camion.t,coste_diente:dimension(m.peso).coste_diente,coste_trituradora:TRITURADORA[k]}}
-export const clave=c=>[c.maquina,c.terreno,c.sistema,c.diseno,c.mina||c.pais,c.cazo,c.n,c.tallas?.[c.sistema]||'',c.sistema==='twinmet'?c.tallas?.inter||'':'',c.equipo?.id||'',c.equipo?.labio||'',c.equipo?.variante||'',c.equipo?.tipo||'',c.equipo?.adaptador||'',c.equipo?.accion||'',c.equipo?.brazo||'',c.equipo?.frontal||'',c.arranque||'Voladura',c.densidad,c.contenedor,c.maniobra,c.umbral,c.maquina==='cliente'?c.peso:''].map(x=>encodeURIComponent(x)).join('|')
+export const clave=c=>[c.maquina,aplicacion(c),c.terreno,c.sistema,c.diseno,c.mina||c.pais,c.cazo,c.n,c.tallas?.[c.sistema]||'',c.sistema==='twinmet'?c.tallas?.inter||'':'',c.equipo?.id||'',c.equipo?.labio||'',c.equipo?.variante||'',c.equipo?.tipo||'',c.equipo?.adaptador||'',c.equipo?.accion||'',c.equipo?.brazo||'',c.equipo?.frontal||'',c.arranque||'Voladura',c.densidad,c.contenedor,c.maniobra,c.umbral,c.maquina==='cliente'?c.peso:''].map(x=>encodeURIComponent(x)).join('|')
 export const medida=c=>c.medidas?.[clave(c)]||{}
 export const minutos=c=>medida(c).min??SISTEMAS[c.sistema].min
 export const densidad=c=>c.densidad??TERRENOS[c.terreno].dens
@@ -187,7 +202,7 @@ export const defecto={mina:'',relevo:35,medidas:{},densidad:TERRENOS.granito.den
 // ---- Cómo pasan las puntuaciones del catálogo a la física del modelo (S) ----
 export function diente(c){
   const [nombre,pen,abr,imp]=DISENOS[c.sistema][c.diseno]||Object.values(DISENOS[c.sistema])[0],T=TERRENOS[c.terreno],sys=SISTEMAS[c.sistema]
-  const vida=medida(c).vida??190*1.7**(abr-.75*T.abr)*(1+.004*c.peso**.8)          // horas hasta 100 % de desgaste
+  const vida=medida(c).vida??190*1.7**(abr-T.desgaste)*(1+.004*c.peso**.8)          // horas hasta 100 % de desgaste
   const rotura=.0005*Math.max(0,T.imp-imp)**1.6+.00002*T.imp     // prob./h·diente de partirse
   const penF=.72+.1*pen-.06*Math.max(0,T.pen-pen)                // capacidad de penetración en nuevo
   return {nombre,pen,abr,imp,vida,rotura,penF,min:minutos(c),coste:medida(c).precio??c.coste_diente*sys.prima,afilado:sys.afilado}
@@ -201,7 +216,7 @@ export function ciclo(c,s,d=diente(c)){
   const T=TERRENOS[c.terreno]
   const w=s.desgaste.reduce((a,b)=>a+b,0)/c.n/100
   const pen=d.penF*(1-d.afilado*w)                     // autoafilable: casi no pierde penetración
-  const duro=T.pen/4
+  const duro=T.corte
   const llenado=Math.max(.35,Math.min(1.05,.6+.42*pen-.3*duro))
   const clima=ritmo(c)
   const base=(15+4*Math.sqrt(c.cazo)+duro*16/pen)/clima
@@ -222,11 +237,11 @@ export function paso(c,s,rand=Math.random,d=diente(c),rep=reparto(c.n)){
     if(s.ton<c.objetivo){const espera=(c.relevo??35)/3600;s.t+=espera;s.espera+=espera}
   }
   // Los fragmentos por rotura conservan el riesgo base incluso con detección.
-  const aTrit=(c.riesgoBase??70)/100,riesgoPerdida=conSensor(c)?(c.riesgoSensor??5)/100:aTrit
+  const aTrit=(c.riesgoBase??70)/100,riesgoPerdida=conSensor(c)?riesgoDetectado(c)/100:aTrit
   let pr=0,pp=0
   for(let i=0;i<c.n;i++){
     s.desgaste[i]+=100*h*rep[i]/d.vida
-    pr+=d.rotura*h*rep[i];pp+=sys.perdida*h*rep[i]
+    pr+=d.rotura*h*rep[i];pp+=(c.tasaPerdida??sys.perdida)*h*rep[i]
   }
   const inc=pr+pp
   if(inc>0){ // cada incidente: cambio no planificado de un diente
@@ -275,7 +290,7 @@ export function resumen(c,s){
 }
 // Mantiene horas, penetración e incidencias idénticas en los dos escenarios.
 export function balanceSensor(c,r){
- const evitado=r.perdidos*(c.riesgoBase-c.riesgoSensor)/100*c.coste_trituradora
+ const evitado=r.perdidos*((c.riesgoBase??70)-riesgoDetectado(c))/100*c.coste_trituradora
  const neto=evitado-r.coste_sensor
  return {neto,equilibrio:r.horas?evitado/r.horas:0,sin:r.coste+neto,con:r.coste}
 }
@@ -335,6 +350,11 @@ export function encaje(c,sistema,diseno){
 }
 
 // Por qué un diseño no es adecuado para el terreno (lista vacía = adecuado)
+export function placaIncompatible(c,sistema=c.sistema){
+ if(sistema!=='twinmet'||c.equipo?.forma!=='Placa laminada')return false
+ const t=tallaTwinmet(c.peso,c),esp=Number(c.equipo.espesor)
+ return !['TM1','TM3'].includes(t)||!!esp&&!(t==='TM1'?[140]:[140,160]).includes(esp)
+}
 export function advertencias(c,sistema=c.sistema,diseno=c.diseno){
   const D=DISENOS[sistema]?.[diseno];if(!D)return ['Diseño no disponible en '+sistema]
   const [,p,a,i]=D,T=TERRENOS[c.terreno],out=[]
@@ -346,10 +366,7 @@ export function advertencias(c,sistema=c.sistema,diseno=c.diseno){
   else if(sistema==='twinmet'&&!disenosPara(sistema,c.peso,c).includes(diseno)){const t=tallaTwinmet(c.peso,c)
     out.push(`TWINMET ${D[0]} (${diseno}) no se fabrica en la talla ${t} (máquina de ${c.peso} t): en ${t} hay ${DISENOS_TALLA[t].join(', ')}`)}
   else if(!disenosPara(sistema,c.peso,c).includes(diseno))out.push('Perfil fuera de la aplicación o talla seleccionada')
-  if(sistema==='twinmet'&&c.equipo?.forma==='Placa laminada'){
-   const t=tallaTwinmet(c.peso,c),esp=c.equipo.espesor
-   if(!['TM1','TM3'].includes(t)||esp&&!(t==='TM1'?[140]:[140,160]).includes(esp))out.push('Montaje laminado fuera de la guía TM1 de 140 mm o TM3/2 de 140 y 160 mm.')
-  }
+  if(placaIncompatible(c,sistema))out.push('Montaje laminado fuera de la guía TM1 de 140 mm o TM3/2 de 140 y 160 mm.')
   if(c.equipo?.volvo&&c.densidad>c.equipo.densidadMax)out.push('Revisa el cazo para la nueva densidad en la tabla Volvo.')
   if(c.equipo?.getOEM&&c.densidad>1.8)out.push('Densidad superior a los 1,8 t/m³ de la ficha Komatsu seleccionada.')
   return out

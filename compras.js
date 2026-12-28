@@ -1,6 +1,6 @@
-import {referencia,partidas,funcion,idOferta,montaje,sensibilidad,cambio} from './contrato.js?v=3d7445ce9262'
-import {campos,leer,f,esc,$,lectura} from './taller.js?v=3d7445ce9262'
-import {SISTEMAS,origenPAI,diente,minutos,aplicacion,tallaTwinmet} from './model.js?v=3d7445ce9262'
+import {referencia,partidas,funcion,idOferta,montaje,sensibilidad,cambio} from './contrato.js?v=e0aa982ce4a2'
+import {campos,leer,f,esc,$,lectura} from './taller.js?v=e0aa982ce4a2'
+import {SISTEMAS,origenPAI,diente,minutos,aplicacion,tallaTwinmet} from './model.js?v=e0aa982ce4a2'
 const ofertas=new Map(),borradores=new Map(),txt='text',num='number',check='check'
 const service=['General','Abrasión','Impacto','Penetración','Fondo plano','Doble punta']
 const nombre=c=>SISTEMAS[c.sistema].nombre+' '+c.diseno
@@ -21,7 +21,8 @@ function formulario(c,o,b){
  ${grid([['proveedor','Proveedor',txt],['fecha','Fecha','date'],['validez','Válida hasta','date'],['moneda','Moneda',['EUR','USD','CAD','AUD','CLP','PEN','MXN','BRL','ZAR','GBP','CNY']],['fx','€ por unidad de divisa',num,.000001],['porte','Transporte total'],['plazo','Plazo · días',num,0,5000,1],['moq','Pedido mínimo · uds.',num,0,1e7,1],['stock','Existencias · uds.',num,0,1e7,1],['demanda','Consumo medido · uds./día'],['sigma','Desviación diaria · uds.'],['soporte','Soporte',txt],['garantia','Garantía',txt]])}
  <h4>03 · Sensibilidad del contrato</h4>
  <p>Importes en la moneda de oferta. La vida corresponde a horas activas hasta el umbral del juego. En blanco se toman las cifras centrales o el modelo. Precio simulado ${f(diente(c).coste)} € · ${f(minutos(c))} min por punta.</p>
- ${grid([...tramos('precio','Precio / punta',.000001),...tramos('vida','Vida observada · h',1,5000),...tramos('min','Cambio · min/punta',.1,240),...tramos('migracion','Conversión adicional'),['paro','Parada inicial · h',num,0,1e4],['confirma','Coste de conversión confirmado por el proveedor',check]])}
+ <p>Frecuencia de pérdidas por 100.000 horas activas de una punta. Supuesto de la familia · ${f(SISTEMAS[c.sistema].perdida*1e5)}. Introduce una tasa propia para esta oferta si tienes registros.</p>
+ ${grid([['perdidas100k','Pérdidas por 100.000 h',num,0,100000],...tramos('precio','Precio / punta',.000001),...tramos('vida','Vida observada · h',1,5000),...tramos('min','Cambio · min/punta',.1,240),...tramos('migracion','Conversión adicional'),['paro','Parada inicial · h',num,0,1e4],['confirma','Coste de conversión confirmado por el proveedor',check]])}
  <details><summary>Posiciones y lista de materiales</summary><p>Cada posición consume una punta por juego. El suplemento se suma a su precio base. Los campos vacíos de materiales se computan como cero. No repitas importes ya incluidos en la conversión.</p>
  ${Array.from({length:c.n},(_,i)=>grid([['pos'+i,'P'+(i+1)+' · Punta',txt],['ad'+i,'Adaptador',txt],['dif'+i,'Suplemento / punta']])).join('')}
  ${partidas.map((l,i)=>grid([['ref'+i,l,txt],['q'+i,'Unidades',num,0,10000,1],['p'+i,'Precio unitario'],['f'+i,'Frecuencia',[['inicio','Inicial'],['juego','Por juego']]]])).join('')}
@@ -42,11 +43,22 @@ export function evaluacion(c,a,b){
  const cruza=q.min<0&&q.max>0
  const umbral=q.umbral!=null&&q.umbral>=0?' · Equilibrio energético '+f(q.umbral,4)+' €/'+q.x.energia.u:''
  const escenarios=q.escenarios.map((par,j)=>`<tr><th>${['Favorable','Central','Adverso'][j]}</th>${par.map(x=>'<td>'+f(x.coste)+' €</td>').join('')}</tr>`).join('')
+ const diagnostico=`<p><b>Simulación exploratoria.</b> La comparación entre fabricantes requiere ensayos en las mismas condiciones.</p>
+ <table class="ab"><thead><tr><th>Oferta</th><th>Central · €/t</th><th>Rango simulado · €/t</th></tr></thead><tbody>${[q.x,q.y].map((r,i)=>{
+  const o=i?B:A,s=SISTEMAS[r.sistema],tasa=o.perdidas100k??s.perdida*1e5
+  return `<tr><th>${i?'B':'A'} · ${s.nombre} ${r.diseno}<small>${origenPAI(c,r.sistema,r.diseno)}</small></th><td>${f(r.eur_t,5)}<small>${f(tasa)} pérdidas / 100.000 h · ${o.perdidas100k==null?'supuesto':'dato introducido'}</small></td><td>${q.rangos[i].map(v=>f(v,5)).join(' – ')}</td></tr>`
+ }).join('')}</tbody></table>
+ <p>El rango combina las ofertas y tarifas introducidas con dos escenarios de daños en trituradora, cero y el valor configurado. No expresa una probabilidad.</p>
+ <details><summary>Qué supuestos cambian más el saldo A − B</summary>
+ <p>Se modifica un factor cada vez. Se muestra el mayor cambio en euros respecto al saldo central, con su signo. Los extremos de cada oferta se editan en Sensibilidad del contrato.</p>
+ <ul>${q.impacto.map(([k,v])=>`<li>${k} · <b>${v>0?'+':''}${f(v)} €</b></li>`).join('')}</ul>
+ <p>El modelo asigna 40 pérdidas por 100.000 h al genérico a martillo y 4 a VEEMET. La relación de diez a uno es una hipótesis sin validación industrial.</p></details>`
  const resumen=`<div class="lecturaContrato"><div><h3>${estado}</h3>
  <p>${estado==='Directo'?'Solo punta sobre el adaptador instalado.':estado==='Requiere conversión'?'Cambio de sistema con costes de adaptación.':'Confirma si se conserva el adaptador o se convierte el labio.'}</p>
  <p>${par?'Ensayo energético pareado aplicado.':'Sin atribución de ahorro energético al perfil.'}</p></div>
  <div><h3>Saldo A − B · ${f(q.min)}${q.max-q.min>.005?' a '+f(q.max):''} €</h3>
  <p>${cruza?'Cambia la oferta más económica. Realiza un ensayo pareado antes de adjudicar.':q.max-q.min<.005?'Escenario central. Introduce los extremos de cotización, vida, tiempo de cambio y tarifa para probar la sensibilidad.':'Rango calculado con los valores introducidos.'}${umbral}</p></div></div>
+ ${diagnostico}
  ${cb.misma?'<p>A y B comparten hipótesis de perfil. Introduce los precios y las condiciones de cada proveedor.</p>':''}
  ${faltan.length?`<details class="pendientes"><summary>Simulación exploratoria · ${faltan.length} comprobaciones pendientes</summary><ul>${faltan.map(t=>'<li>'+t+'</li>').join('')}</ul></details>`:'<p>Datos declarados completos para revisión de compras.</p>'}
  <details><summary>Escenarios y existencias</summary><table class="ab"><thead><tr><th>Escenario</th><th>A</th><th>B</th></tr></thead><tbody>${escenarios}</tbody></table>
